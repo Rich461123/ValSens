@@ -1,0 +1,21 @@
+# 可攜式開發環境（由 setup.ps1 下載）
+.tools/
+# 建置輸出
+bin/
+obj/
+build/
+publish/
+*.user
+.vs/
+# 使用者資料（測試紀錄、設定、日誌）— 不上傳
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+settings.json
+# 私密資料
+.env
+.env.*
+# 個人工作筆記
+prompt.txt

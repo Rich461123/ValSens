@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滑鼠輸入診斷 · Phase 1 Input Probe</title>
+<style>
+  :root {
+    --bg: #0d0f13; --panel: #151820; --line: #262b36; --text: #e6e8ec; --muted: #8a92a3;
+    --accent: #ff4655; --ok: #4ade80; --warn: #facc15; --bad: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 "Segoe UI", "Microsoft JhengHei", sans-serif; }
+  header { padding: 16px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 16px; }
+  header h1 { margin: 0; font-size: 18px; letter-spacing: .02em; }
+  header span { color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 16px; padding: 16px 24px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  h2 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  label { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; gap: 8px; }
+  input[type=number] { width: 110px; background: #0b0d11; border: 1px solid var(--line); color: var(--text); padding: 5px 8px; border-radius: 4px; font: inherit; text-align: right; }
+  button { background: var(--accent); color: #fff; border: 0; padding: 8px 14px; border-radius: 4px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.secondary { background: #2a303c; }
+  button:disabled { opacity: .4; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td { padding: 4px 0; border-bottom: 1px solid var(--line); }
+  td:last-child { text-align: right; font-family: Consolas, monospace; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); } .muted { color: var(--muted); }
+  #pad { height: 300px; border: 1px dashed var(--line); border-radius: 8px; display: grid; place-items: center; text-align: center; cursor: crosshair; position: relative; overflow: hidden; background: radial-gradient(circle at center, #1a1e28, #0d0f13); }
+  #pad.locked { border-color: var(--accent); cursor: none; }
+  #pad canvas { position: absolute; inset: 0; }
+  #padMsg { position: relative; z-index: 1; color: var(--muted); pointer-events: none; }
+  #calStatus { font-size: 15px; margin: 8px 0; min-height: 22px; }
+  .note { font-size: 12px; color: var(--muted); }
+  ol { margin: 6px 0; padding-left: 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>滑鼠輸入診斷 Input Probe</h1>
+  <span>Phase 1：驗證瀏覽器能否取得可信的原始滑鼠 counts。本工具與 VALORANT 完全獨立，不讀取、不修改遊戲任何資料。</span>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>目前設定</h2>
+      <label>Mouse DPI <input id="dpi" type="number" value="800" min="50" step="50"></label>
+      <label>VALORANT Sensitivity <input id="sens" type="number" value="0.35" min="0.001" step="0.001"></label>
+      <label>Polling Rate (Hz) <input id="poll" type="number" value="1000" min="125" step="125"></label>
+      <table id="derived"></table>
+    </section>
+    <section>
+      <h2>環境檢查</h2>
+      <table id="env"></table>
+    </section>
+    <section>
+      <h2>DPI 實測校準</h2>
+      <label>每次移動距離 (cm) <input id="calCm" type="number" value="10" min="1" step="0.5"></label>
+      <ol class="note">
+        <li>將尺貼在滑鼠墊上，滑鼠對齊 0 cm 處。</li>
+        <li>點擊右側區域鎖定游標。</li>
+        <li>按 <b>空白鍵</b> 開始，水平移動到指定刻度，再按 <b>空白鍵</b> 結束。</li>
+        <li>重複至少 3 次（可左右交替）。按 Esc 離開鎖定。</li>
+      </ol>
+      <div id="calStatus" class="muted">尚未開始</div>
+      <table id="calTable"></table>
+      <div class="row"><button class="secondary" id="calReset">清除校準</button></div>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>輸入區域</h2>
+      <div id="pad"><canvas id="cv"></canvas><div id="padMsg">點擊此處鎖定游標（Pointer Lock）<br><span class="note">鎖定後自由移動滑鼠 3–5 秒以量測回報率</span></div></div>
+      <div class="row">
+        <button class="secondary" id="resetStats">重設統計</button>
+        <button class="secondary" id="exportJson">匯出原始事件 JSON</button>
+      </div>
+    </section>
+    <section>
+      <h2>即時輸入統計</h2>
+      <table id="live"></table>
+      <p class="note">判讀方式：<b>Unadjusted Movement</b> 必須為「已啟用」；<b>所有 delta 為整數</b> 必須為「是」；
+        估計回報率應接近滑鼠設定的 Polling Rate（瀏覽器通常可達 1000 Hz，更高回報率可能被合併）；
+        DPI 實測偏差在 ±3% 內即可信。任何一項不符合，本機瀏覽器的量測結果僅能作為參考。</p>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import * as S from '../core/sensitivity.js';
+import * as A from '../core/inputAnalysis.js';
+
+const $ = (id) => document.getElementById(id);
+const pad = $('pad'), cv = $('cv'), ctx = cv.getContext('2d');
+
+const state = {
+  locked: false,
+  unadjusted: 'unknown',     // 'enabled' | 'unsupported' | 'unknown'
+  source: null,              // 'pointerrawupdate' | 'pointermove+coalesced'
+  events: [],                // { t, dx, dy }
+  maxEvents: 200000,
+  cumX: 0, cumY: 0,
+  cal: { active: false, startIdx: 0, trials: [] },
+  dot: { x: 0, y: 0 },
+};
+
+const fmt = (v, d = 3) => (Number.isFinite(v) ? v.toFixed(d) : '—');
+const rows = (pairs) => pairs.map(([k, v, cls = '']) => `<tr><td>${k}</td><td class="${cls}">${v}</td></tr>`).join('');
+const settings = () => ({ dpi: +$('dpi').value, sens: +$('sens').value, poll: +$('poll').value });
+
+function renderDerived() {
+  const { dpi, sens } = settings();
+  try {
+    const p = S.deriveProfile({ dpi, sens });
+    $('derived').innerHTML = rows([
+      ['eDPI', fmt(p.edpi, 1)],
+      ['cm / 360°', fmt(p.cmPer360, 2)],
+      ['cm / 180°', fmt(p.cmPer360 / 2, 2)],
+      ['每 count 角度', `${fmt(p.degPerCountX, 4)}°`],
+      ['每 cm counts', fmt(p.countsPerCm, 1)],
+      ...p.warnings.map((w) => ['⚠', w, 'warn']),
+    ]);
+  } catch (e) {
+    $('derived').innerHTML = rows([['錯誤', e.message, 'bad']]);
+  }
+}
+
+function renderEnv() {
+  const hasRaw = 'onpointerrawupdate' in window;
+  $('env').innerHTML = rows([
+    ['Secure Context', window.isSecureContext ? '是' : '否（需 https 或 localhost）', window.isSecureContext ? 'ok' : 'bad'],
+    ['Pointer Lock API', 'requestPointerLock' in Element.prototype ? '支援' : '不支援', 'requestPointerLock' in Element.prototype ? 'ok' : 'bad'],
+    ['pointerrawupdate', hasRaw ? '支援' : '不支援（改用 coalesced events）', hasRaw ? 'ok' : 'warn'],
+    ['Unadjusted Movement', { enabled: '已啟用', unsupported: '不支援（受系統加速影響）', unknown: '鎖定後檢查' }[state.unadjusted],
+      { enabled: 'ok', unsupported: 'bad', unknown: 'muted' }[state.unadjusted]],
+    ['事件來源', state.source ?? '—'],
+    ['devicePixelRatio', fmt(devicePixelRatio, 2), devicePixelRatio === 1 ? '' : 'muted'],
+    ['瀏覽器', navigator.userAgentData?.brands?.map((b) => `${b.brand} ${b.version}`).filter((s) => !/Not/.test(s)).join(', ') || navigator.userAgent.slice(0, 60)],
+  ]);
+}
+
+function renderLive() {
+  const { dpi, sens, poll } = settings();
+  const recent = state.events.slice(-3000);
+  const rate = A.eventRateStats(recent);
+  const integ = A.integrality(state.events);
+  const hzCls = !Number.isFinite(rate.estimatedHz) ? 'muted'
+    : rate.estimatedHz >= Math.min(poll, 1000) * 0.85 ? 'ok' : 'warn';
+  $('live').innerHTML = rows([
+    ['已記錄事件數', state.events.length.toLocaleString()],
+    ['估計回報率', Number.isFinite(rate.estimatedHz) ? `${fmt(rate.estimatedHz, 0)} Hz（中位間隔 ${fmt(rate.medianIntervalMs, 3)} ms）` : '移動滑鼠以量測', hzCls],
+    ['間隔 P10 / P90', `${fmt(rate.p10IntervalMs, 3)} / ${fmt(rate.p90IntervalMs, 3)} ms`],
+    ['同時間戳比例', `${fmt(rate.zeroIntervalRatio * 100, 1)}%`, rate.zeroIntervalRatio > 0.05 ? 'warn' : ''],
+    ['所有 delta 為整數', integ.nonZeroValues === 0 ? '—' : integ.allIntegers ? '是' : `否（${integ.fractionalValues} 筆小數）`,
+      integ.nonZeroValues === 0 ? 'muted' : integ.allIntegers ? 'ok' : 'bad'],
+    ['累計 counts X / Y', `${state.cumX} / ${state.cumY}`],
+    ['依宣稱 DPI 換算距離 X', `${fmt(S.countsToCm(state.cumX, dpi), 2)} cm`],
+    ['依目前 sens 換算轉向 X', `${fmt(S.countsToDegrees(state.cumX, sens), 2)}°`],
+  ]);
+}
+
+function renderCal() {
+  const { dpi } = settings();
+  const r = A.estimateDpi(state.cal.trials, dpi);
+  const trialRows = state.cal.trials.map((t, i) => [`第 ${i + 1} 次（${t.distanceCm} cm）`, `${t.counts} counts → ${fmt((Math.abs(t.counts) / t.distanceCm) * 2.54, 0)} DPI`]);
+  if (r) {
+    const dev = r.deviationFromDeclared;
+    trialRows.push(['平均實測 DPI', `${fmt(r.meanDpi, 0)} ± ${fmt(r.sdDpi, 0)}`]);
+    trialRows.push(['與宣稱 DPI 偏差', `${dev >= 0 ? '+' : ''}${fmt(dev * 100, 1)}%`, Math.abs(dev) <= 0.03 ? 'ok' : Math.abs(dev) <= 0.08 ? 'warn' : 'bad']);
+    trialRows.push(['校準可信度', { high: '高', medium: '中', low: '低（請多做幾次）' }[r.confidence], { high: 'ok', medium: 'warn', low: 'bad' }[r.confidence]]);
+  }
+  $('calTable').innerHTML = rows(trialRows);
+}
+
+// ---------- 輸入擷取 ----------
+function record(t, dx, dy) {
+  if (dx === 0 && dy === 0) return;
+  if (state.events.length >= state.maxEvents) state.events.shift();
+  state.events.push({ t, dx, dy });
+  state.cumX += dx; state.cumY += dy;
+  state.dot.x += dx; state.dot.y += dy;
+}
+
+function onRaw(e) { if (state.locked) record(e.timeStamp, e.movementX, e.movementY); }
+function onMoveCoalesced(e) {
+  if (!state.locked) return;
+  const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+  for (const c of (list.length ? list : [e])) record(c.timeStamp, c.movementX, c.movementY);
+}
+
+async function lock() {
+  try {
+    const p = pad.requestPointerLock({ unadjustedMovement: true });
+    if (p && typeof p.then === 'function') await p;
+    // 舊版瀏覽器回傳 undefined：無法確認 unadjusted 是否生效
+    state.unadjusted = p ? 'enabled' : 'unsupported';
+  } catch (err) {
+    // 不支援 unadjustedMovement 時退回一般鎖定，並明確標示
+    state.unadjusted = 'unsupported';
+    try { await pad.requestPointerLock(); } catch { /* 使用者拒絕 */ }
+  }
+  renderEnv();
+}
+
+document.addEventListener('pointerlockchange', () => {
+  state.locked = document.pointerLockElement === pad;
+  pad.classList.toggle('locked', state.locked);
+  $('padMsg').innerHTML = state.locked
+    ? '已鎖定 · 移動滑鼠 · 空白鍵＝校準開始/結束 · Esc 離開'
+    : '點擊此處鎖定游標（Pointer Lock）<br><span class="note">鎖定後自由移動滑鼠 3–5 秒以量測回報率</span>';
+  if (!state.locked && state.cal.active) { state.cal.active = false; $('calStatus').textContent = '鎖定中斷，本次校準取消'; }
+});
+document.addEventListener('pointerlockerror', () => { $('padMsg').textContent = 'Pointer Lock 失敗，請再點一次'; });
+
+if ('onpointerrawupdate' in window) {
+  state.source = 'pointerrawupdate';
+  pad.addEventListener('pointerrawupdate', onRaw);
+} else {
+  state.source = 'pointermove+coalesced';
+  pad.addEventListener('pointermove', onMoveCoalesced);
+}
+pad.addEventListener('click', () => { if (!state.locked) lock(); });
+
+document.addEventListener('keydown', (e) => {
+  if (!state.locked || e.code !== 'Space') return;
+  e.preventDefault();
+  if (e.repeat) return;
+  const cal = state.cal;
+  if (!cal.active) {
+    cal.active = true;
+    cal.startX = state.cumX; cal.startY = state.cumY;
+    $('calStatus').innerHTML = `<span class="warn">量測中… 移動 ${$('calCm').value} cm 後按空白鍵</span>`;
+  } else {
+    cal.active = false;
+    const counts = state.cumX - cal.startX;
+    const drift = state.cumY - cal.startY;
+    cal.trials.push({ distanceCm: +$('calCm').value, counts, driftY: drift });
+    $('calStatus').innerHTML = `<span class="ok">已記錄：${counts} counts（垂直漂移 ${drift}）</span>`;
+    renderCal();
+  }
+});
+
+$('calReset').onclick = () => { state.cal.trials = []; $('calStatus').textContent = '已清除'; renderCal(); };
+$('resetStats').onclick = () => { state.events = []; state.cumX = state.cumY = 0; state.dot = { x: 0, y: 0 }; renderLive(); };
+$('exportJson').onclick = () => {
+  const blob = new Blob([JSON.stringify({
+    exportedAt: new Date().toISOString(),
+    settings: settings(),
+    environment: { unadjusted: state.unadjusted, source: state.source, ua: navigator.userAgent, devicePixelRatio },
+    calibration: state.cal.trials,
+    events: state.events,
+  })], { type: 'application/json' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `input-probe-${Date.now()}.json` });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+for (const id of ['dpi', 'sens', 'poll']) $(id).addEventListener('input', () => { renderDerived(); renderLive(); renderCal(); });
+
+// ---------- 視覺化：以 counts 繪製移動軌跡 ----------
+const trail = [];
+function draw() {
+  const w = pad.clientWidth, h = pad.clientHeight;
+  if (cv.width !== w * devicePixelRatio) { cv.width = w * devicePixelRatio; cv.height = h * devicePixelRatio; }
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  // 點在畫面內循環（以 0.25 px / count 顯示）
+  const scale = 0.25;
+  const px = ((state.dot.x * scale) % w + w * 1.5) % w, py = ((state.dot.y * scale) % h + h * 1.5) % h;
+  trail.push([px, py]); if (trail.length > 120) trail.shift();
+  ctx.strokeStyle = 'rgba(255,70,85,.5)'; ctx.lineWidth = 2; ctx.beginPath();
+  trail.forEach(([x, y], i) => {
+    if (i && Math.hypot(x - trail[i - 1][0], y - trail[i - 1][1]) > w / 2) ctx.moveTo(x, y); else ctx[i ? 'lineTo' : 'moveTo'](x, y);
+  });
+  ctx.stroke();
+  ctx.fillStyle = '#ff4655'; ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+setInterval(renderLive, 250);
+renderDerived(); renderEnv(); renderLive(); renderCal();
+</script>
+</body>
+</html>

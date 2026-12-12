@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Unit Tests</title>
+<style>
+  body { font: 14px/1.6 ui-monospace, Consolas, monospace; background: #0f1115; color: #d7dae0; padding: 24px; }
+  #summary { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+  .ok { color: #4ade80; } .fail { color: #f87171; }
+</style>
+</head>
+<body>
+<div id="summary">Running…</div>
+<div id="out"></div>
+<script type="module">
+  import { report } from './runner.js';
+  import './sensitivity.test.js';
+  import './projection.test.js';
+  import './inputAnalysis.test.js';
+  report();
+</script>
+</body>
+</html>

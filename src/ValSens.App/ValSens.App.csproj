@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>ValSens</AssemblyName>
+    <RootNamespace>ValSens.App</RootNamespace>
+    <Version>0.7.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Raylib-cs" Version="8.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ValSens.Core\ValSens.Core.csproj" />
+    <ProjectReference Include="..\ValSens.Data\ValSens.Data.csproj" />
+    <ProjectReference Include="..\ValSens.Input.Windows\ValSens.Input.Windows.csproj" />
+  </ItemGroup>
+
+</Project>
