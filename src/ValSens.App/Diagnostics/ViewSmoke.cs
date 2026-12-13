@@ -19,6 +19,12 @@ internal sealed class ViewSmoke : ISmokeDriver
     {
         this.app = app;
         Ui.Gui.AuditLayout = true;
+        // 空的資料夾：先建立一組基準（與 --smoke 相同），否則設定以外的畫面都無法開啟
+        if (app.Baseline == null)
+        {
+            app.Db(db => db.InsertBaseline(db.InsertProfile(new Core.Domain.UserProfile { Name = "smoke" }), new Core.Domain.BaselineSettings(800, 0.35, 1, 1000)));
+            app.Reload();
+        }
         var s = app.Profile == null ? null : app.Db(db => db.GetSessions(app.Profile.Id, "optimization")).FirstOrDefault();
         _report = s == null ? "沒有最佳化紀錄" : $"session {s.Id} completed {s.Completed}";
         Step("home", () => app.Go(new HomeScreen(app)));

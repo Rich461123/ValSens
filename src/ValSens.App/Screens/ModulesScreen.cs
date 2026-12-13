@@ -38,7 +38,7 @@ internal sealed class ModulesScreen : IScreen
     public ModulesScreen(AppHost app)
     {
         _app = app;
-        var sessions = app.Db(db => db.GetSessions(app.Profile!.Id, "baseline"));
+        var sessions = app.Profile == null ? [] : app.Db(db => db.GetSessions(app.Profile.Id, "baseline"));
         _last = Entries.ToDictionary(e => e.Module, e => sessions.FirstOrDefault(s => s.Module == e.Module && s.Completed));
     }
 
