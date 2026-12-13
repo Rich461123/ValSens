@@ -284,6 +284,7 @@ Esc：先離開　·　空白鍵：繼續	Esc: leave for now　·　Space: conti
 （不顯著）	 (not significant)	（不显着）	（有意でない）	(유의하지 않음)	 (no significativo)	 (não significativo)	 (незначимо)
 。後段分數明顯下降，後段候選可能被低估。	. Scores clearly dropped later on; later candidates may be underrated. 	。後段分数明显下降，後段候选可能被低估。					
 。	. 						
+趨勢顯著，各候選分數已依測試時間校正（見方向訊號）。	The trend is significant, so every candidate's score has been corrected for when it was tested (see direction signals). 	趋势显着，各候选分数已依测试时间校正（见方向信号）。					
 資料太少	Too little data	数据太少	データ不足	데이터 부족	Pocos datos	Poucos dados	Мало данных
 適應中：前半過頭、後半變準	Adapting: overshoot early, accurate later	适应中：前半过头、後半变准	適応中：前半オーバー、後半は正確	적응 중: 전반 과다, 후반 정확	Adaptándose: se pasa al principio, preciso después	Adaptando: passa no início, preciso depois	Адаптация: сначала перелёт, потом точно
 適應中：後半變準	Adapting: more accurate later	适应中：後半变准	適応中：後半で正確に	적응 중: 후반에 정확해짐	Adaptándose: más preciso después	Adaptando: mais preciso depois	Адаптация: к концу точнее
@@ -299,9 +300,11 @@ Esc：先離開　·　空白鍵：繼續	Esc: leave for now　·　Space: conti
 過頭拉回	Overshoot & back	过头拉回	オーバーして戻す	과다 후 되돌림	Pasado y vuelta	Passou e voltou	Перелёт и возврат
 不足補	Undershoot & add	不足补	不足して足す	부족 후 보충	Corto y ajuste	Curto e completou	Недолёт и добор
 上下修正	Vertical fix		上下の修正	상하 수정	Ajuste vertical	Ajuste vertical	Верт. коррекция
+點擊偏移	Click drift	点击偏移	クリック時のブレ	클릭 흔들림	Desvío al clic	Desvio no clique	Сдвиг при клике
 判讀	Reading	判读	判定	판정	Lectura	Leitura	Вывод
 （1 組，僅供參考）	(1 set, reference only)	（1 组，仅供参考）	（1 セット、参考のみ）	(1세트, 참고용)	(1 serie, solo referencia)	(1 série, só referência)	(1 серия, только для справки)
 偏差 = 第一段移動距離 / 目標距離 - 1（+ 過頭、- 不足）。上下修正 = 第一段方向偏上 / 偏下，需要垂直補一下。	Bias = first movement distance / target distance - 1 (+ overshoot, - undershoot). Vertical fix = the first movement went too high / low and needed a vertical correction. 	偏差 = 第一段移动距离 / 目标距离 - 1（+ 过头、- 不足）。上下修正 = 第一段方向偏上 / 偏下，需要垂直补一下。					
+點擊偏移 = 點擊前已停下時，按下左鍵那一瞬間準心移動的距離（中位數，以目標半徑的 % 表示）；超過 20% 標黃。	Click drift = how far the crosshair moves at the instant you press the left button, measured only when you had already stopped (median, as % of target radius); above 20% is shown in yellow. 	点击偏移 = 点击前已停下时，按下左键那一瞬间准星移动的距离（中位数，以目标半径的 % 表示）；超过 20% 标黄。					
 最佳化進行中。每組結束時都可以按 R 作廢那一組並重測；最佳化完成後，這裡可以替任何候選加測一組。	Optimization in progress. After each set you can press R to void and redo it; after the optimization is complete you can add an extra set for any candidate here. 	最佳化进行中。每组结束时都可以按 R 作废那一组并重测；最佳化完成後，这里可以替任何候选加测一组。					
 如果某個候選有一組明顯失常（誤點、分心、手滑），可以替它加測一組。新的一組會用新的盲測代號，	If one set of a candidate was clearly off (misclick, distraction, slip), you can add an extra set for it. The new set gets a new blind code, 	如果某个候选有一组明显失常（误点、分心、手滑），可以替它加测一组。新的一组会用新的盲测代号，					
 和原本的資料合併後重新計算所有建議。每組分數差很多（例如 60 和 35）通常代表有一組失常。	and all recommendations are recomputed with the old data. Very different set scores (e.g. 60 and 35) usually mean one set went wrong. 	和原本的数据合并後重新计算所有建议。每组分数差很多（例如 60 和 35）通常代表有一组失常。					
@@ -311,7 +314,8 @@ Esc：先離開　·　空白鍵：繼續	Esc: leave for now　·　Space: conti
 加測一組	Add a set	加测一组	1 セット追加	1세트 추가	Añadir una serie	Adicionar uma série	Добавить серию
 • 本工具不會修改遊戲設定。若要嘗試，請自行在 VALORANT 設定 → 一般 → 滑鼠靈敏度輸入 {0:0.###}（③ 建議使用；DPI 維持 {1:0}）。\n	• This tool never changes game settings. To try it, enter {0:0.###} yourself under VALORANT Settings → General → Mouse sensitivity (③ Recommended; keep DPI at {1:0}).\n	• 本工具不会修改游戏设置。若要尝试，请自行在 VALORANT 设置 → 一般 → 鼠标灵敏度输入 {0:0.###}（③ 建议使用；DPI 维持 {1:0}）。\n					
 • 三層建議怎麼選：① 是這次測試中分數最高的；② 是把所有候選的分數連成曲線後推算的頂點（可能落在兩個測過的值之間）；	• Which tier to choose: ① is the highest score in this test; ② is the peak of a curve fitted through all candidates (it may lie between two tested values); 	• 三层建议怎麽选：① 是这次测试中分数最高的；② 是把所有候选的分数连成曲线後推算的顶点（可能落在两个测过的值之间）；					
-③ 是在表現相近的候選中，挑過頭 / 不足最少、一次到位最多、分數最穩定、而且離原始最近的值。不確定就用 ③。\n	③ is the value among the similar performers with the least overshoot / undershoot, most one-step hits, the most stable scores and closest to your original. If unsure, use ③.\n	③ 是在表现相近的候选中，挑过头 / 不足最少、一次到位最多、分数最稳定、而且离原始最近的值。不确定就用 ③。\n					
+③ 是在表現相近的候選中，挑過頭 / 不足最少、一次到位最多、點擊偏移最小、分數最穩定、而且離原始最近的值。不確定就用 ③。\n	③ is, among candidates with similar performance, the one with the least overshoot / undershoot, the most first-try hits, the least click drift, the most stable scores and the closest to your original. If unsure, use ③.\n	③ 是在表现相近的候选中，挑过头 / 不足最少、一次到位最多、点击偏移最小、分数最稳定、而且离原始最近的值。不确定就用 ③。\n					
+• 熱身 / 疲勞：原始靈敏度會在不同時間重測多次；如果分數隨時間明顯上升或下降，各候選分數會依測試時間校正，避免先測或後測的候選吃虧。\n	• Warm-up / fatigue: your original sensitivity is retested several times. If its score clearly rises or falls over time, every candidate's score is corrected for when it was tested, so candidates tested early or late are not disadvantaged.\n	• 热身 / 疲劳：原始灵敏度会在不同时间重测多次；如果分数随时间明显上升或下降，各候选分数会依测试时间校正，避免先测或後测的候选吃亏。\n					
 • 計分：各項 0-100 分。定位（甩槍＋小目標）/ 微調 = 一半準確度 + 一半速度×準度（以你原始靈敏度為 50 分）；權重 定位 50、微調 35、追蹤 15；任何一項比原始低 10 分以上會扣分。一致性與修正次數只顯示、不重複計分。\n	• Scoring: each item 0-100. Positioning (flick + small targets) / micro = half accuracy + half speed × accuracy (your original sensitivity = 50 pts); weights: positioning 50, micro 35, tracking 15; any item 10+ points below the original is penalized. Consistency and correction count are shown but not scored twice.\n	• 计分：各项 0-100 分。定位（甩枪＋小目标）/ 微调 = 一半准确度 + 一半速度×准度（以你原始灵敏度为 50 分）；权重 定位 50、微调 35、追踪 15；任何一项比原始低 10 分以上会扣分。一致性与修正次数只显示、不重复计分。\n					
 • 換靈敏度後通常需要幾天適應。建議先在練習場和死鬥用 3–7 天，再決定是否保留；不習慣隨時可以改回原始值。\n	• A new sensitivity usually takes a few days to get used to. Try it in the range and deathmatch for 3–7 days before deciding; you can always switch back.\n	• 换灵敏度後通常需要几天适应。建议先在练习场和死斗用 3–7 天，再决定是否保留；不习惯随时可以改回原始值。\n					
 • 信心為「低（表現相近）」時，代表 {0:0.###}–{1:0.###} 之間的差異在統計上分不出來。選你覺得順手的即可，不必勉強改。\n	• Confidence "low (similar performance)" means the differences between {0:0.###} and {1:0.###} cannot be told apart statistically. Pick what feels comfortable; no need to force a change.\n	• 信心为「低（表现相近）」时，代表 {0:0.###}–{1:0.###} 之间的差异在统计上分不出来。选你觉得顺手的即可，不必勉强改。\n					
@@ -526,6 +530,8 @@ VALORANT 每 count 轉 sens × 0.07°（社群量測值）。目前每 count = {
 上	high						
 下	low						
 10° 以內的小角度平均來回 {0:0.0} 次；45° 以上的大角度平均修正 {1:0.0} 次。	Small angles under 10° average {0:0.0} back-and-forth moves; large angles over 45° average {1:0.0} corrections. 	10° 以内的小角度平均来回 {0:0.0} 次；45° 以上的大角度平均修正 {1:0.0} 次。					
+點擊瞬間準心中位偏移 {0:0.00}°（目標半徑的 {1:0}%，{2} 次點擊前已停下的樣本），其中 {3} 次因此偏出目標。	Median crosshair drift at the moment of clicking: {0:0.00}° ({1:0}% of target radius, from {2} clicks made after stopping); {3} of them pushed the shot off the target. 	点击瞬间准星中位偏移 {0:0.00}°（目标半径的 {1:0}%，{2} 次点击前已停下的样本），其中 {3} 次因此偏出目标。					
+偏移明顯：同樣的按鍵力道，靈敏度越高偏得越多，可以試著放輕按鍵力道。	The drift is noticeable: with the same click force, a higher sensitivity drifts further. Try clicking more lightly. 	偏移明显：同样的按键力道，灵敏度越高偏得越多，可以试着放轻按键力道。					
 以上為單一靈敏度的基準觀察；是否該調整，需在之後比較不同靈敏度的實測結果才能判斷。	These are baseline observations for one sensitivity; whether to adjust can only be judged by comparing measured results at different sensitivities later. 	以上为单一灵敏度的基准观察；是否该调整，需在之後比较不同灵敏度的实测结果才能判断。					
 一次定位成功率	One-step success rate		一段エイム成功率	1단 조준 성공률	Tasa de éxito en un paso	Taxa de sucesso em um passo	Успех с первого движения
 第一段移動直接停在頭上	First movement stops right on the head	第一段移动直接停在头上	最初の動きでそのまま頭に止まる	첫 움직임이 바로 머리에 멈춤	El primer movimiento se detiene en la cabeza	O primeiro movimento para na cabeça	Первое движение останавливается на голове
@@ -589,6 +595,9 @@ VALORANT 每 count 轉 sens × 0.07°（社群量測值）。目前每 count = {
 空槍偏多：準心還沒停穩就開槍。先停、再點，整體反而更快。	Many missed shots: you fire before the crosshair has stopped. Stop first, then click — it ends up faster overall. 	空枪偏多：准星还没停稳就开枪。先停、再点，整体反而更快。					
 轉移幾乎和第一槍一樣慢：明明目標很近卻花了不少時間，練習擊殺後直接把準心帶到下一個頭的高度。	Switching is almost as slow as the first shot even though the targets are close: practise moving the crosshair straight to the next head at head height after each kill. 	转移几乎和第一枪一样慢：明明目标很近却花了不少时间，练习击杀後直接把准星带到下一个头的高度。					
 轉移快、到位穩、空槍少：多目標處理得很好。	Fast switches, clean stops, few missed shots: great multi-target handling. 	转移快、到位稳、空枪少：多目标处理得很好。					
+後段比前段準確 {0:0} 分（前 1/3 平均 {1:0}、後 1/3 平均 {2:0}）：前幾題可能還沒熱身，正式測試前建議先暖身 1–2 分鐘。	The last part was {0:0} pts more accurate than the first (first third {1:0}, last third {2:0}): you were probably not warmed up yet. Warm up for 1–2 minutes before testing. 	後段比前段准确 {0:0} 分（前 1/3 平均 {1:0}、後 1/3 平均 {2:0}）：前几题可能还没热身，正式测试前建议先暖身 1–2 分钟。					
+後段比前段下降 {0:0} 分（前 1/3 平均 {1:0}、後 1/3 平均 {2:0}）：可能疲勞或專注度下降，建議休息後再測。	The last part was {0:0} pts lower than the first (first third {1:0}, last third {2:0}): probably fatigue or loss of focus. Rest before testing again. 	後段比前段下降 {0:0} 分（前 1/3 平均 {1:0}、後 1/3 平均 {2:0}）：可能疲劳或专注度下降，建议休息後再测。					
+前後段表現穩定，沒有明顯的熱身或疲勞效應。	Performance was stable from start to finish, with no clear warm-up or fatigue effect. 	前後段表现稳定，没有明显的热身或疲劳效应。					
 準心平均落後目標約 {0:0} ms（人類視覺追蹤通常 100–200 ms）。	The crosshair trails the target by about {0:0} ms on average (human visual tracking is usually 100–200 ms). 	准星平均落後目标约 {0:0} ms（人类视觉追踪通常 100–200 ms）。					
 準心速度平均是目標的 {0:0.00} 倍：傾向跟過頭再拉回。	Crosshair speed is {0:0.00}× the target on average: tends to overshoot and pull back. 	准星速度平均是目标的 {0:0.00} 倍：倾向跟过头再拉回。					
 準心速度平均只有目標的 {0:0.00} 倍：傾向跟不上。	Crosshair speed is only {0:0.00}× the target on average: tends to fall behind. 	准星速度平均只有目标的 {0:0.00} 倍：倾向跟不上。					
@@ -613,6 +622,9 @@ Polling Rate {0} Hz 不是常見值	Polling rate {0} Hz is not a common value	Po
 驗證：目前最佳與對照組（原始靈敏度；若原始就是最佳，則與第二名比較）以 ABBA 順序盲測，抵銷順序與疲勞效應。	Validation: the current best and a control (the original sensitivity, or the runner-up if the original is the best) are blind-tested in ABBA order to cancel order and fatigue effects. 	验证：目前最佳与对照组（原始灵敏度；若原始就是最佳，则与第二名比较）以 ABBA 顺序盲测，抵销顺序与疲劳效应。					
 低（表現相近）	Low (similar performance)	低（表现相近）	低（差が小さい）	낮음(성능 비슷)	Baja (rendimiento similar)	Baixa (desempenho semelhante)	Низкая (результаты близки)
 候選不足，無法比較。	Not enough candidates to compare. 	候选不足，无法比较。					
+原始靈敏度的分數隨時間{0}（每 10 分鐘 {1:+0.0;-0.0} 分），各候選分數已依測試時間校正（最多 ±{2:0} 分）。	The score of your original sensitivity {0} over time ({1:+0.0;-0.0} pts per 10 min), so every candidate's score has been corrected for when it was tested (at most ±{2:0} pts). 	原始灵敏度的分数随时间{0}（每 10 分钟 {1:+0.0;-0.0} 分），各候选分数已依测试时间校正（最多 ±{2:0} 分）。					
+上升（熱身）	rose (warm-up)	上升（热身）	上昇（ウォームアップ）	상승 (워밍업)	subió (calentamiento)	subiu (aquecimento)	рос (разминка)
+下降（疲勞）	fell (fatigue)	下降（疲劳）	低下（疲労）	하락 (피로)	bajó (fatiga)	caiu (fadiga)	падал (усталость)
 基準完成：總分 {0:0.0}（{1} 個 block），平均誤差 {2:0.00}°。	Baseline done: total {0:0.0} ({1} blocks), mean error {2:0.00}°. 	基准完成：总分 {0:0.0}（{1} 个 block），平均误差 {2:0.00}°。					
 目前最佳 {0}：{1:0.0} 分（95% CI {2:0.0}–{3:0.0}）；	Current best {0}: {1:0.0} pts (95% CI {2:0.0}–{3:0.0}); 						
 最差 {0}：{1:0.0} 分。	worst {0}: {1:0.0} pts. 						
@@ -628,6 +640,7 @@ Polling Rate {0} Hz 不是常見值	Polling rate {0} Hz is not a common value	Po
 分數曲線的高點就在目前最佳附近。	The peak of the score curve is right around the current best. 	分数曲线的高点就在目前最佳附近。					
 微調時的來回次數隨靈敏度升高而增加，最佳候選平均 {0:0.0} 次，比低靈敏度多（sens 偏高的典型徵狀）。	Back-and-forth in micro increases with sensitivity; the best candidate averages {0:0.0}, more than lower sensitivities (a typical sign of sens too high). 	微调时的来回次数随灵敏度升高而增加，最佳候选平均 {0:0.0} 次，比低灵敏度多（sens 偏高的典型徵状）。					
 大角度甩槍的修正次數隨靈敏度降低而增加，最佳候選平均 {0:0.0} 次，比高靈敏度多（sens 偏低的典型徵狀）。	Corrections on large flicks increase as sensitivity drops; the best candidate averages {0:0.0}, more than higher sensitivities (a typical sign of sens too low). 	大角度甩枪的修正次数随灵敏度降低而增加，最佳候选平均 {0:0.0} 次，比高灵敏度多（sens 偏低的典型徵状）。					
+點擊瞬間準心會偏移，而且靈敏度越高偏越多；最佳候選中位偏移是目標半徑的 {0:0}%（sens 偏高的徵狀）。	The crosshair drifts when you click, and more so at higher sensitivity; at the best candidate the median drift is {0:0}% of the target radius (a sign the sensitivity is too high). 	点击瞬间准星会偏移，而且灵敏度越高偏越多；最佳候选中位偏移是目标半径的 {0:0}%（sens 偏高的徵状）。					
 在最佳候選下，第一段甩槍整體{0} {1:0}%（扣除距離效應後仍顯著）。	At the best candidate, first flicks are {0} by {1:0}% overall (still significant after removing the distance effect). 	在最佳候选下，第一段甩枪整体{0} {1:0}%（扣除距离效应後仍显着）。					
 偏長	long	偏长					
 偏短	short						
@@ -638,6 +651,9 @@ Polling Rate {0} Hz 不是常見值	Polling rate {0} Hz is not a common value	Po
 比{0}高 {1:0.0} 分，但 95% CI {2:+0.0;-0.0} 到 {3:+0.0;-0.0} 包含 0：差異不顯著。	{1:0.0} pts above {0}, but the 95% CI {2:+0.0;-0.0} to {3:+0.0;-0.0} includes 0: not significant. 	比{0}高 {1:0.0} 分，但 95% CI {2:+0.0;-0.0} 到 {3:+0.0;-0.0} 包含 0：差异不显着。					
 {0:0.###}–{1:0.###} 之間的表現相近，選你覺得順手的即可。	Performance between {0:0.###} and {1:0.###} is similar; pick whichever feels comfortable. 	{0:0.###}–{1:0.###} 之间的表现相近，选你觉得顺手的即可。					
 定位	Positioning		位置合わせ	위치 잡기	Posicionamiento	Posicionamento	Позиционирование
+注意：點擊瞬間準心中位偏移 {0:0.00}°（目標半徑的 {1:0}%），有 {2} 次因此偏出目標。	Note: the median crosshair drift when clicking is {0:0.00}° ({1:0}% of target radius); {2} shots were pushed off the target by it. 	注意：点击瞬间准星中位偏移 {0:0.00}°（目标半径的 {1:0}%），有 {2} 次因此偏出目标。					
+表現相近的 {0:0.###} 偏移較小（{1:0}%），可以考慮。	{0:0.###} performs similarly with less drift ({1:0}%) and is worth considering. 	表现相近的 {0:0.###} 偏移较小（{1:0}%），可以考虑。					
+可以試著放輕按鍵力道。	Try clicking more lightly. 	可以试着放轻按键力道。					
 候選少於 3 個，無法擬合分數曲線；暫時與表現最佳相同。	Fewer than 3 candidates, cannot fit a score curve; same as best in test for now. 	候选少於 3 个，无法拟合分数曲线；暂时与表现最佳相同。					
 另外，在這附近適應後的第一段{0} {1:0}%，	Also, after adaptation the first movement around here is {0} by {1:0}%, 	另外，在这附近适应後的第一段{0} {1:0}%，					
 單看手感會指向 {0:0.###}（僅供參考）。	so feel alone would point to {0:0.###} (reference only). 	单看手感会指向 {0:0.###}（仅供参考）。					
@@ -647,6 +663,7 @@ Polling Rate {0} Hz 不是常見值	Polling rate {0} Hz is not a common value	Po
 {0:0.###}–{1:0.###} 都在高點的誤差範圍內。	{0:0.###}–{1:0.###} are all within the peak's error range. 	{0:0.###}–{1:0.###} 都在高点的误差范围内。					
 適應後第一段偏差 {0:+0;-0}%（越接近 0 越「一甩就到」）	Adapted first movement bias {0:+0;-0}% (closer to 0 = lands in one flick)	适应後第一段偏差 {0:+0;-0}%（越接近 0 越「一甩就到」）					
 一次到位 {0:0}%	One-step {0:0}%						
+點擊偏移 {0:0}%（目標半徑）	click drift {0:0}% (of target radius)	点击偏移 {0:0}%（目标半径）	クリック時のブレ {0:0}%（ターゲット半径比）	클릭 흔들림 {0:0}% (목표 반지름 대비)	desvío al clic {0:0}% (del radio del objetivo)	desvio no clique {0:0}% (do raio do alvo)	сдвиг при клике {0:0}% (от радиуса цели)
 {0} 組分數 {1}	{0} set scores {1}	{0} 组分数 {1}					
 {0} 個候選的分數差不多（{1:0.###}–{2:0.###}）。	{0} candidates score about the same ({1:0.###}–{2:0.###}). 	{0} 个候选的分数差不多（{1:0.###}–{2:0.###}）。					
 其中 {0:0.###} 的實際動作最穩：{1}。	Of these, {0:0.###} has the steadiest movement: {1}. 	其中 {0:0.###} 的实际动作最稳：{1}。					

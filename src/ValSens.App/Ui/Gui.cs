@@ -169,20 +169,29 @@ internal static class Gui
         var cy = y;
         foreach (var para in text.Split('\n'))
         {
-            var line = "";
+            var cur = new List<string>();
             foreach (var tok in Tokens(para))
             {
-                var test = line + tok;
-                // 行首避頭：標點不換到下一行開頭（允許稍微超出寬度）
-                if (Measure(test.TrimEnd(), size).X > width && line.Length > 0 && !NoLineStart.Contains(tok[0]))
+                var line = string.Concat(cur);
+                if (Measure((line + tok).TrimEnd(), size).X <= width || cur.Count == 0)
                 {
-                    if (draw) Text(line.TrimEnd(), x, cy, size, color);
-                    cy += lineH;
-                    line = tok.TrimStart();
+                    cur.Add(tok);
+                    continue;
                 }
-                else line = test;
+                // 行首避頭：標點不放在下一行開頭。把上一行最後一個字一起帶到下一行（只剩一個字時才允許超出）
+                var carry = new List<string>();
+                if (NoLineStart.Contains(tok[0]))
+                {
+                    if (cur.Count < 2) { cur.Add(tok); continue; }
+                    carry.Add(cur[^1]);
+                    cur.RemoveAt(cur.Count - 1);
+                }
+                if (draw) Text(string.Concat(cur).TrimEnd(), x, cy, size, color);
+                cy += lineH;
+                cur = [.. carry, tok];
+                if (cur.Count > 0) cur[0] = cur[0].TrimStart();
             }
-            if (draw) Text(line.TrimEnd(), x, cy, size, color);
+            if (draw) Text(string.Concat(cur).TrimEnd(), x, cy, size, color);
             cy += lineH;
         }
         return cy - y;

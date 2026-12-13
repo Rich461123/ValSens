@@ -77,10 +77,11 @@ Each set uses one candidate sensitivity: flick 18 (+3 adaptation), micro 12, sma
 - **Three-tier recommendation**:
   1. *Best in test*: the highest-scoring verified candidate, with the 95% CI of its difference from the control. If the CI includes 0, the result is labelled "similar performance".
   2. *Model estimate*: peak of a GP curve fitted to all sets (may fall between tested values).
-  3. *Recommended to use*: among similar candidates, the one with the smallest adapted first-flick bias, most one-step hits, most stable between sets and closest to the original.
+  3. *Recommended to use*: among similar candidates, the one with the smallest adapted first-flick bias, most one-step hits, least click drift, most stable between sets and closest to the original.
 - **Feel analysis**: each candidate's flicks are split into first and second half. Overshooting only in the first half means you were still adapting; overshooting throughout means the sensitivity is too fast for you.
 - **Re-tests**: Backspace voids the last trial, R voids a whole set, and after completion any candidate can get an extra set.
-- **Fatigue**: the original sensitivity is re-tested as an anchor; a 15% drop suggests a break. A break reminder appears every 8 minutes.
+- **Warm-up / fatigue correction**: the original sensitivity is re-tested as an anchor. If its score changes significantly over time (|slope| > 2 SE), every candidate's score is corrected to the same point in time (at most ±6 points), so candidates tested early or late are not favoured. A 15% drop suggests a break; a break reminder appears every 8 minutes.
+- **Direction signals** (a direction needs at least two agreeing votes): score-curve slope, adapted first-flick bias, micro reversals rising with sensitivity, large-angle corrections rising at lower sensitivity, and click drift rising with sensitivity.
 
 ### Metrics
 
@@ -88,6 +89,8 @@ Each set uses one candidate sensitivity: flick 18 (+3 adaptation), micro 12, sma
 - **Gain**: first-movement distance ÷ target distance (> 1 overshoot, < 1 undershoot), modelled as g = a + b·ln(D/Dref).
 - **Throughput** (Fitts effective throughput, ISO 9241-9, bits/s): combines speed and accuracy; effective width = 4.133 × SD of the endpoint along the movement direction.
 - **Tracking**: time on target, RMS error, lag (ms), speed ratio, overshoot at direction changes.
+- **Click drift**: crosshair movement in the last 40 ms before the click, counted only when you had already stopped (path ≤ 15% of target radius from 120 to 40 ms before). Shown as % of target radius; "pushed out" = on target 40 ms before the click but off target when it fired.
+- **Warm-up / fatigue in a single test**: accuracy of the first third vs the last third of trials (Welch SE, significant at > 2 SE).
 - **Multi-target**: all-killed rate, double / triple kill time, transfer time vs first shot, transfer one-step rate, misses per kill.
 
 ## Languages and translations

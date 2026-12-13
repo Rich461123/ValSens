@@ -99,7 +99,7 @@ internal sealed class RecommendationScreen : IScreen
             case 1: DrawReasons(px, py, pw); break;
             case 2: DrawMotor(px, py, pw, panel.Y + panel.Height - 16 * s); break;
             case 3: DrawRetest(px, py, pw, panel.Y + panel.Height - 16 * s); break;
-            default: DrawUsage(px, py, pw); break;
+            default: DrawUsage(px, py, pw, panel.Y + panel.Height - 16 * s); break;
         }
     }
 
@@ -199,7 +199,8 @@ internal sealed class RecommendationScreen : IScreen
             ? L.T("錨點不足，無法估計疲勞或熱身效應。")
             : L.F("疲勞 / 熱身：原始靈敏度測了 {0} 次，分數 {1} → {2}", _drift.Anchors, Gui.F(_drift.FirstScore, "0.0"), Gui.F(_drift.LastScore, "0.0")) +
               (double.IsFinite(_drift.SlopePerMinute) ? L.F("，每分鐘 {0:+0.00;-0.00} 分{1}", _drift.SlopePerMinute, (_drift.Significant ? L.T("（顯著）") : L.T("（不顯著）"))) : "") +
-              (_drift.Fatigued ? L.T("。後段分數明顯下降，後段候選可能被低估。") : L.T("。"));
+              (_drift.Fatigued ? L.T("。後段分數明顯下降，後段候選可能被低估。") : L.T("。")) +
+              (_drift.Significant && _drift.Anchors >= 3 ? L.T("趨勢顯著，各候選分數已依測試時間校正（見方向訊號）。") : "");
         Gui.Wrapped(drift, px, py, pw, Gui.Small, _drift.Fatigued ? Theme.Warn : Theme.Muted);
     }
 
@@ -222,9 +223,9 @@ internal sealed class RecommendationScreen : IScreen
         py += Gui.Wrapped(L.T("過頭不一定代表靈敏度太高：如果只在前半段過頭、後半段就準了，是還不習慣這個靈敏度（適應中）；") +
                           L.T("如果整組都過頭、而且要往回修正，才是真的偏快。下表把每個候選的甩槍分成前半 / 後半，並統計修正方式。") +
                           L.T("方向判斷與「② 綜合推算」只採用適應後的資料。"), px, py, pw, Gui.Small, Theme.Muted) + 18 * s;
-        string[] cols = ["sens", L.T("前半 偏差"), L.T("後半 偏差"), L.T("一次到位"), L.T("過頭拉回"), L.T("不足補"), L.T("上下修正"), L.T("判讀")];
-        float[] at = [0, 0.09f, 0.19f, 0.29f, 0.38f, 0.47f, 0.55f, 0.64f];
-        for (var i = 0; i < cols.Length; i++) Gui.Text(cols[i], px + at[i] * pw, py, Gui.Small, Theme.Muted);
+        string[] cols = ["sens", L.T("前半 偏差"), L.T("後半 偏差"), L.T("一次到位"), L.T("過頭拉回"), L.T("不足補"), L.T("上下修正"), L.T("點擊偏移"), L.T("判讀")];
+        float[] at = [0, 0.09f, 0.18f, 0.27f, 0.35f, 0.43f, 0.51f, 0.59f, 0.68f];
+        Gui.Header(cols, [.. at.Select(a => px + a * pw)], px + pw, py, Gui.Small, Theme.Muted);
         py += 40 * s;
         static string Bias(double b) => double.IsFinite(b) ? $"{b * 100:+0;-0;0}%" : "—";
         static string P(double v) => double.IsFinite(v) ? $"{v * 100:0}%" : "—";
@@ -240,11 +241,14 @@ internal sealed class RecommendationScreen : IScreen
             Gui.Text(P(m.OverCorrectRate), px + at[4] * pw, py, Gui.Small, Theme.Text);
             Gui.Text(P(m.UnderCorrectRate), px + at[5] * pw, py, Gui.Small, Theme.Text);
             Gui.Text(P(m.LateralCorrectRate), px + at[6] * pw, py, Gui.Small, Theme.Text);
-            Gui.Text(Verdict(m) + (c.Blocks < 2 ? L.T("（1 組，僅供參考）") : ""), px + at[7] * pw, py, Gui.Small, m.Adapting ? Theme.Good : Math.Abs(m.LateBias) > 0.06 ? Theme.Warn : Theme.Muted);
+            var cd = c.ClickDrift;
+            Gui.Text(cd.Settled >= 5 ? $"{cd.MedianRatio * 100:0}%" : "—", px + at[7] * pw, py, Gui.Small, cd.Noticeable ? Theme.Warn : Theme.Text);
+            Gui.TextFit(Verdict(m) + (c.Blocks < 2 ? L.T("（1 組，僅供參考）") : ""), px + at[8] * pw, py, pw * (1 - at[8]), Gui.Small, m.Adapting ? Theme.Good : Math.Abs(m.LateBias) > 0.06 ? Theme.Warn : Theme.Muted);
             py += rowH;
         }
         py += 12 * s;
-        Gui.Wrapped(L.T("偏差 = 第一段移動距離 / 目標距離 - 1（+ 過頭、- 不足）。上下修正 = 第一段方向偏上 / 偏下，需要垂直補一下。"),
+        Gui.Wrapped(L.T("偏差 = 第一段移動距離 / 目標距離 - 1（+ 過頭、- 不足）。上下修正 = 第一段方向偏上 / 偏下，需要垂直補一下。") +
+                    L.T("點擊偏移 = 點擊前已停下時，按下左鍵那一瞬間準心移動的距離（中位數，以目標半徑的 % 表示）；超過 20% 標黃。"),
             px, py, pw, Gui.Small, Theme.Muted);
     }
 
@@ -281,19 +285,20 @@ internal sealed class RecommendationScreen : IScreen
         }
     }
 
-    private void DrawUsage(float px, float py, float pw)
+    private void DrawUsage(float px, float py, float pw, float bottom)
     {
         var overall = _recs.FirstOrDefault(r => r.Kind == "practical") ?? _recs[0];
-        Gui.Wrapped(
+        Gui.WrappedFit(
             L.F("• 本工具不會修改遊戲設定。若要嘗試，請自行在 VALORANT 設定 → 一般 → 滑鼠靈敏度輸入 {0:0.###}（③ 建議使用；DPI 維持 {1:0}）。\n", overall.Sens, _run.Dpi) +
             L.T("• 三層建議怎麼選：① 是這次測試中分數最高的；② 是把所有候選的分數連成曲線後推算的頂點（可能落在兩個測過的值之間）；") +
-            L.T("③ 是在表現相近的候選中，挑過頭 / 不足最少、一次到位最多、分數最穩定、而且離原始最近的值。不確定就用 ③。\n") +
+            L.T("③ 是在表現相近的候選中，挑過頭 / 不足最少、一次到位最多、點擊偏移最小、分數最穩定、而且離原始最近的值。不確定就用 ③。\n") +
+            L.T("• 熱身 / 疲勞：原始靈敏度會在不同時間重測多次；如果分數隨時間明顯上升或下降，各候選分數會依測試時間校正，避免先測或後測的候選吃虧。\n") +
             L.T("• 計分：各項 0-100 分。定位（甩槍＋小目標）/ 微調 = 一半準確度 + 一半速度×準度（以你原始靈敏度為 50 分）；權重 定位 50、微調 35、追蹤 15；任何一項比原始低 10 分以上會扣分。一致性與修正次數只顯示、不重複計分。\n") +
             L.T("• 換靈敏度後通常需要幾天適應。建議先在練習場和死鬥用 3–7 天，再決定是否保留；不習慣隨時可以改回原始值。\n") +
             L.F("• 信心為「低（表現相近）」時，代表 {0:0.###}–{1:0.###} 之間的差異在統計上分不出來。選你覺得順手的即可，不必勉強改。\n", overall.RangeLow, overall.RangeHigh) +
             L.T("• 結果是在本工具的測試場景中量得，不等於實戰表現，也不保證提升勝率或爆頭率。\n") +
             L.T("• 測試場景使用與遊戲相同的換算（counts × sens × 0.07°）和水平 103° 視角，但畫面、目標、壓力都和實戰不同。\n") +
             L.T("• 想更確定：過幾天再做一次最佳化。兩次結果相近，就比較可信。"),
-            px, py, pw, Gui.Body, Theme.Text);
+            px, py, pw, bottom - py, Gui.Body, Theme.Text);
     }
 }

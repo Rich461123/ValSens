@@ -31,7 +31,29 @@ public sealed record CandidateResult(
     /// <summary>各 block 的總分（看 block 間的穩定性）。</summary>
     IReadOnlyList<double> BlockScores,
     /// <summary>適應與修正型態。Gain 只用適應後的資料擬合。</summary>
-    MotorProfile Motor);
+    MotorProfile Motor)
+{
+    /// <summary>點擊瞬間的準心偏移（甩槍 + 微調 + 小目標中點擊前已停下的 trial）。</summary>
+    public ClickDriftSummary ClickDrift { get; init; } = ClickDriftSummary.Empty;
+    /// <summary>
+    /// 測試時間校正（分）：錨點分數隨時間顯著上升（熱身）或下降（疲勞）時，
+    /// 依這個候選的平均測試時間把 Overall / CI / BlockScores 校正到同一時間點。0 = 沒有校正。
+    /// </summary>
+    public double TimeAdjust { get; init; }
+    /// <summary>校正前的實測總分。</summary>
+    public double RawOverall { get; init; } = double.NaN;
+}
+
+/// <summary>錨點（原始靈敏度）分數隨時間的線性趨勢；只有顯著時才用來校正。</summary>
+public sealed record TimeTrend(double SlopePerMinute, double CenterMinutes)
+{
+    public static readonly TimeTrend None = new(0, 0);
+    /// <summary>單一候選的校正上限（分）：避免少數錨點的雜訊造成過度校正。</summary>
+    public const double MaxAdjust = 6;
+    public bool Active => SlopePerMinute != 0;
+    /// <summary>把在 minutes 時測得的分數校正到中心時間點。</summary>
+    public double AdjustAt(double minutes) => System.Math.Clamp(-SlopePerMinute * (minutes - CenterMinutes), -MaxAdjust, MaxAdjust);
+}
 
 public static class Evaluation
 {
@@ -41,8 +63,11 @@ public static class Evaluation
     public const double RegressionPenaltyFactor = 0.5;
 
     public static CandidateResult Evaluate(double sens, IReadOnlyList<BlockData> blocks, ScoreReference reference, ScoreWeights w,
-        ModuleScores? baseline = null, int seed = 12345)
+        ModuleScores? baseline = null, int seed = 12345, IReadOnlyList<double>? minutes = null, TimeTrend? trend = null)
     {
+        trend ??= TimeTrend.None;
+        var blockAdj = blocks.Select((_, i) => trend.Active && minutes != null && i < minutes.Count ? trend.AdjustAt(minutes[i]) : 0).ToList();
+        var adj = blockAdj.Count > 0 ? blockAdj.Average() : 0;
         var merged = BlockData.Merge(blocks);
         var scores = Scoring.Score(merged, reference);
         var overall = scores.Overall(w);
@@ -53,10 +78,12 @@ public static class Evaluation
         var motor = MotorProfile.Of(blocks);
         // 方向判斷用「適應後」的第一段：剛換靈敏度時的過頭 / 不足多半是不習慣，不代表靈敏度不合
         var gain = motor.Adapted.Count >= 6 ? GainModel.Fit(motor.Adapted) : GainModel.Fit(targets);
+        var raw = overall;
+        overall += adj;
         return new CandidateResult(
             sens, blocks.Count, merged.TrialCount, scores, overall,
             boot.Length == 0 ? new ConfidenceInterval(overall, double.NaN, double.NaN, 0.95)
-                : new ConfidenceInterval(overall, Statistics.Percentile(boot, 0.025), Statistics.Percentile(boot, 0.975), 0.95),
+                : new ConfidenceInterval(overall, Statistics.Percentile(boot, 0.025) + adj, Statistics.Percentile(boot, 0.975) + adj, 0.95),
             overall - penalty, penalty, false,
             targets.Count > 0 ? targets.Count(t => t.Overshoot) / (double)targets.Count : double.NaN,
             targets.Count > 0 ? targets.Count(t => t.Undershoot) / (double)targets.Count : double.NaN,
@@ -65,8 +92,13 @@ public static class Evaluation
             merged.Micro.Count > 0 ? merged.Micro.Average(t => (double)t.AlongAxisReversals) : double.NaN,
             large.Count > 0 ? large.Average(t => (double)t.CorrectionCount) : double.NaN,
             large.Count > 0 ? Statistics.Median(large.Select(t => t.TotalDurationMs).ToArray()) : double.NaN,
-            blocks.Select(b => Scoring.Score(b, reference).Overall(w)).ToList(),
-            motor);
+            blocks.Select((b, i) => Scoring.Score(b, reference).Overall(w) + blockAdj[i]).ToList(),
+            motor)
+        {
+            ClickDrift = ClickDriftSummary.Of(merged.Flick.Concat(merged.Micro).Concat(merged.Precision)),
+            TimeAdjust = adj,
+            RawOverall = raw,
+        };
     }
 
     /// <summary>依 sens 分組評估所有候選，並標記被 Pareto 支配的候選。</summary>
@@ -74,10 +106,24 @@ public static class Evaluation
     {
         var reference = ReferenceOf(blocks, sens0);
         var baseScores = Scoring.Score(BlockData.Merge(blocks.Where(b => SameSens(b.Sens, sens0)).Select(b => b.Data)), reference);
+        var trend = TrendOf(blocks, sens0, reference, w);
         var list = blocks.GroupBy(b => System.Math.Round(b.Sens, 4)).OrderBy(g => g.Key)
-            .Select(g => Evaluate(g.Key, g.Select(b => b.Data).ToList(), reference, w, SameSens(g.Key, sens0) ? null : baseScores, seed))
+            .Select(g => Evaluate(g.Key, g.Select(b => b.Data).ToList(), reference, w, SameSens(g.Key, sens0) ? null : baseScores, seed,
+                g.Select(b => b.Minutes).ToList(), trend))
             .ToList();
         return list.Select(c => c with { Dominated = list.Any(o => !ReferenceEquals(o, c) && Dominates(o.Scores, c.Scores)) }).ToList();
+    }
+
+    /// <summary>
+    /// 熱身 / 疲勞的時間趨勢：錨點（原始靈敏度，至少 3 組）分數對時間的斜率顯著（|斜率| &gt; 2 SE）才採用。
+    /// 候選是在不同時間測的（粗搜在前、精搜在後），不校正的話，熱身會讓後測的候選佔便宜、疲勞則相反。
+    /// 驗證階段的 ABBA 順序本身已抵銷時間效應，這裡的校正主要影響搜尋與排序。
+    /// </summary>
+    public static TimeTrend TrendOf(IReadOnlyList<CompletedBlock> blocks, double sens0, ScoreReference reference, ScoreWeights w)
+    {
+        var d = DriftAnalysis.Of(blocks, sens0, reference, w);
+        if (!d.Significant || !double.IsFinite(d.SlopePerMinute) || blocks.Count == 0) return TimeTrend.None;
+        return new TimeTrend(d.SlopePerMinute, blocks.Average(b => b.Minutes));
     }
 
     /// <summary>速度基準 = 原始靈敏度（錨點）所有 block 的吞吐量。</summary>
@@ -132,14 +178,15 @@ public static class Evaluation
     }
 
     /// <summary>兩候選總分差（a - b）的 bootstrap 信賴區間。</summary>
-    public static ConfidenceInterval DifferenceCi(BlockData a, BlockData b, ScoreReference r, ScoreWeights w, int seed = 777)
+    /// <param name="shift">加到差值上的固定量（例如兩者時間校正的差）。</param>
+    public static ConfidenceInterval DifferenceCi(BlockData a, BlockData b, ScoreReference r, ScoreWeights w, int seed = 777, double shift = 0)
     {
-        var est = Scoring.Score(a, r).Overall(w) - Scoring.Score(b, r).Overall(w);
+        var est = Scoring.Score(a, r).Overall(w) - Scoring.Score(b, r).Overall(w) + shift;
         var ba = Bootstrap(a, r, w, seed);
         var bb = Bootstrap(b, r, w, seed + 1);
         var n = System.Math.Min(ba.Length, bb.Length);
         if (n == 0) return new ConfidenceInterval(est, double.NaN, double.NaN, 0.95);
-        var diff = Enumerable.Range(0, n).Select(i => ba[i] - bb[i]).ToArray();
+        var diff = Enumerable.Range(0, n).Select(i => ba[i] - bb[i] + shift).ToArray();
         return new ConfidenceInterval(est, Statistics.Percentile(diff, 0.025), Statistics.Percentile(diff, 0.975), 0.95);
     }
 

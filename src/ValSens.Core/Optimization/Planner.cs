@@ -248,6 +248,10 @@ public static class Planner
         var best = ranked[0];
         var worst = c.OrderBy(x => x.RankScore).First();
         var (dir, signals) = Direction(ctx, c, best);
+        var trend = Evaluation.TrendOf(done, ctx.Sens0, reference, ctx.Weights);
+        if (trend.Active)
+            signals.Insert(0, L.F("原始靈敏度的分數隨時間{0}（每 10 分鐘 {1:+0.0;-0.0} 分），各候選分數已依測試時間校正（最多 ±{2:0} 分）。",
+                trend.SlopePerMinute > 0 ? L.T("上升（熱身）") : L.T("下降（疲勞）"), trend.SlopePerMinute * 10, TimeTrend.MaxAdjust));
         var reason = stage == OptStage.Baseline
             ? L.F("基準完成：總分 {0:0.0}（{1} 個 block），平均誤差 {2:0.00}°。", best.Overall, best.Blocks, best.MeanError)
             : c.Count < 2
@@ -262,8 +266,9 @@ public static class Planner
         => done.LastOrDefault(b => Evaluation.SameSens(b.Sens, sens))?.BlindCode is { Length: > 0 } code ? L.F("候選 {0}", code) : $"sens {sens:0.###}";
 
     /// <summary>
-    /// 方向判斷：綜合 4 個訊號，多數一致才給方向。
-    /// 1. 分數曲線在最佳點附近的斜率 2. 主移動增益的系統性偏差 3. 微調來回次數隨 sens 的變化 4. 大角度修正成本隨 sens 的變化。
+    /// 方向判斷：綜合 5 個訊號，多數一致才給方向。
+    /// 1. 分數曲線在最佳點附近的斜率 2. 主移動增益的系統性偏差 3. 微調來回次數隨 sens 的變化 4. 大角度修正成本隨 sens 的變化
+    /// 5. 點擊瞬間的準心偏移隨 sens 的變化。
     /// </summary>
     public static (int Direction, List<string> Signals) Direction(OptimizationContext ctx, IReadOnlyList<CandidateResult> c, CandidateResult best)
     {
@@ -319,6 +324,17 @@ public static class Planner
                     signals.Add(L.F("大角度甩槍的修正次數隨靈敏度降低而增加，最佳候選平均 {0:0.0} 次，比高靈敏度多（sens 偏低的典型徵狀）。", best.LargeAngleCorrections));
                 }
             }
+            // 5. 點擊偏移：同樣的按鍵力道，sens 越高轉出的角度越大。隨 sens 顯著上升且最佳候選已明顯偏移 → sens 偏高
+            var click = c.Where(x => x.ClickDrift.Settled >= 5).ToList();
+            if (click.Count >= 3 && best.ClickDrift.Noticeable)
+            {
+                var fit = Statistics.LinearRegression(click.Select(x => ctx.ToX(x.Sens)).ToArray(), click.Select(x => x.ClickDrift.MedianRatio).ToArray());
+                if (fit.Slope > 0 && fit.Slope > 2 * fit.SlopeSe)
+                {
+                    votes -= 1;
+                    signals.Add(L.F("點擊瞬間準心會偏移，而且靈敏度越高偏越多；最佳候選中位偏移是目標半徑的 {0:0}%（sens 偏高的徵狀）。", best.ClickDrift.MedianRatio * 100));
+                }
+            }
         }
         var g = best.Gain;
         if (g.Sufficient && g.BiasSignificant)
@@ -349,7 +365,9 @@ public static class Planner
         }
         var dataBest = BlockData.Merge(done.Where(b => Evaluation.SameSens(b.Sens, vBest)).Select(b => b.Data));
         var dataOther = BlockData.Merge(done.Where(b => Evaluation.SameSens(b.Sens, vOther)).Select(b => b.Data));
-        var diff = Evaluation.DifferenceCi(dataBest, dataOther, reference, ctx.Weights);
+        // 兩者若在不同時間測（熱身 / 疲勞），差值要加上時間校正的差
+        var shift = (c.FirstOrDefault(x => Evaluation.SameSens(x.Sens, vBest))?.TimeAdjust ?? 0) - (c.FirstOrDefault(x => Evaluation.SameSens(x.Sens, vOther))?.TimeAdjust ?? 0);
+        var diff = Evaluation.DifferenceCi(dataBest, dataOther, reference, ctx.Weights, shift: shift);
         var similar = c.Where(x => double.IsFinite(x.OverallCi.High) && x.OverallCi.High >= best.OverallCi.Low).Select(x => x.Sens).ToList();
         if (similar.Count == 0) similar.Add(best.Sens);
 
@@ -373,6 +391,7 @@ public static class Planner
                   L.F("{0:0.###}–{1:0.###} 之間的表現相近，選你覺得順手的即可。", similar.Min(), similar.Max());
         }
 
+        why += ClickNote(c, best, similar);
         var list = new List<Recommendation>
         {
             new("overall", best.Sens, best.Overall, best.OverallCi, similar.Min(), similar.Max(), confidence, why),
@@ -383,6 +402,16 @@ public static class Planner
         list.Add(ModuleRecommendation("micro", L.T("微調"), c, x => x.Scores.Micro));
         list.Add(ModuleRecommendation("flick", L.T("定位"), c, x => x.Scores.Flick));
         return list;
+    }
+
+    /// <summary>點擊偏移明顯時的提醒：若表現相近的範圍內有較低、偏移較小的靈敏度，指出來。</summary>
+    public static string ClickNote(IReadOnlyList<CandidateResult> c, CandidateResult best, IReadOnlyList<double> similar)
+    {
+        if (!best.ClickDrift.Noticeable) return "";
+        var calmer = c.Where(x => x.Sens < best.Sens && similar.Any(s => Evaluation.SameSens(s, x.Sens)) && x.ClickDrift.Settled >= 5
+                                  && x.ClickDrift.MedianRatio < best.ClickDrift.MedianRatio - 0.05).OrderByDescending(x => x.Sens).FirstOrDefault();
+        return L.F("注意：點擊瞬間準心中位偏移 {0:0.00}°（目標半徑的 {1:0}%），有 {2} 次因此偏出目標。", best.ClickDrift.MedianDeg, best.ClickDrift.MedianRatio * 100, best.ClickDrift.PushedOut) +
+               (calmer != null ? L.F("表現相近的 {0:0.###} 偏移較小（{1:0}%），可以考慮。", calmer.Sens, calmer.ClickDrift.MedianRatio * 100) : L.T("可以試著放輕按鍵力道。"));
     }
 
     /// <summary>
@@ -451,17 +480,20 @@ public static class Planner
             var bias = double.IsFinite(x.Motor.LateBias) ? System.Math.Abs(x.Motor.LateBias) : 0.1;
             var first = Shrink(double.IsFinite(x.Motor.FirstShotRate) ? x.Motor.FirstShotRate : firstMean, firstMean, n);
             var spread = n >= 2 ? Statistics.StdDev(x.BlockScores.Where(double.IsFinite).ToArray()) : 4;
+            // 點擊偏移超過目標半徑 15% 的部分扣分：同樣表現下，點擊比較穩的靈敏度實戰更不容易「瞄到了卻沒打中」
+            var click = x.ClickDrift.Settled >= 5 ? 40 * System.Math.Max(0, x.ClickDrift.MedianRatio - 0.15) : 0;
             var score = x.Overall - x.Penalty;
             if (gp != null && double.IsFinite(score)) score = Shrink(score, gp.Predict(ctx.ToX(x.Sens)).Mean, n);
             // 偏差 2% 以內視為「剛好」（量測雜訊）；換靈敏度有重新適應的成本：每 ln 單位 25 分（改 16% ≈ 4 分）
             return -100 * System.Math.Max(0, bias - 0.02) + 20 * first - 0.5 * spread - 25 * System.Math.Abs(System.Math.Log(x.Sens / ctx.Sens0))
-                   + 0.3 * score - (n < 2 ? 4 : 0);
+                   + 0.3 * score - (n < 2 ? 4 : 0) - click;
         }
         var pick = pool.MaxBy(Practical)!;
         var m = pick.Motor;
         var reasons = new List<string>();
         if (double.IsFinite(m.LateBias)) reasons.Add(L.F("適應後第一段偏差 {0:+0;-0}%（越接近 0 越「一甩就到」）", m.LateBias * 100));
         if (double.IsFinite(m.FirstShotRate)) reasons.Add(L.F("一次到位 {0:0}%", m.FirstShotRate * 100));
+        if (pick.ClickDrift.Settled >= 5) reasons.Add(L.F("點擊偏移 {0:0}%（目標半徑）", pick.ClickDrift.MedianRatio * 100));
         if (pick.BlockScores.Count(double.IsFinite) >= 2) reasons.Add(L.F("{0} 組分數 {1}", pick.Blocks, string.Join(" / ", pick.BlockScores.Where(double.IsFinite).Select(v => v.ToString("0", System.Globalization.CultureInfo.InvariantCulture)))));
         var why = L.F("{0} 個候選的分數差不多（{1:0.###}–{2:0.###}）。", pool.Count, pool.Min(x => x.Sens), pool.Max(x => x.Sens)) +
                   L.F("其中 {0:0.###} 的實際動作最穩：{1}。", pick.Sens, string.Join(L.T("、"), reasons)) +

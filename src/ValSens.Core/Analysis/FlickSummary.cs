@@ -118,6 +118,11 @@ public sealed record FlickSummary(
             var corrLarge = large.Average(t => (double)t.CorrectionCount);
             list.Add(L.F("10° 以內的小角度平均來回 {0:0.0} 次；45° 以上的大角度平均修正 {1:0.0} 次。", revSmall, corrLarge));
         }
+        var click = ClickDriftSummary.Of(trials);
+        if (click.Settled >= 5)
+            list.Add(L.F("點擊瞬間準心中位偏移 {0:0.00}°（目標半徑的 {1:0}%，{2} 次點擊前已停下的樣本），其中 {3} 次因此偏出目標。", click.MedianDeg, click.MedianRatio * 100, click.Settled, click.PushedOut) +
+                     (click.Noticeable ? L.T("偏移明顯：同樣的按鍵力道，靈敏度越高偏得越多，可以試著放輕按鍵力道。") : ""));
+        if (SessionTrend.Of(trials.Select(t => t.AccuracyScore).ToList()).Describe() is { } trend) list.Add(trend);
         list.Add(L.T("以上為單一靈敏度的基準觀察；是否該調整，需在之後比較不同靈敏度的實測結果才能判斷。"));
         return list;
     }

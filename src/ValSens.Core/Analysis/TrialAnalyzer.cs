@@ -78,6 +78,11 @@ public sealed record TrialMetrics
     public required double AccuracyScore { get; init; }
 
     public bool Hit => RadialError <= TargetRadius;
+
+    /// <summary>點擊前最後 40 ms 的準心偏移（度）；點擊前仍在移動或沒有點擊時為 NaN。見 <see cref="ClickDrift"/>。</summary>
+    public double ClickDriftDeg { get; init; } = double.NaN;
+    /// <summary>點擊前 40 ms 準心還在目標內，點擊時卻偏出目標（被點擊動作推出去）。</summary>
+    public bool ClickPushedOut { get; init; }
 }
 
 /// <summary>
@@ -109,6 +114,15 @@ public static class TrialAnalyzer
     private enum PrimaryEnd { TrialEnd, Stop, Reversal, Overlap }
 
     public static TrialMetrics Analyze(TrialInput input)
+    {
+        var m = AnalyzeMotion(input);
+        var c = ClickDrift.Measure(input.Events, input.Sens, input.StartUs, input.EndUs, input.TargetRadiusDeg, m.FinalYaw, m.FinalPitch);
+        if (!c.Settled) return m;
+        var preErr = System.Math.Sqrt(System.Math.Pow(c.PreYaw - m.TargetYaw, 2) + System.Math.Pow(c.PrePitch - m.TargetPitch, 2));
+        return m with { ClickDriftDeg = c.DriftDeg, ClickPushedOut = preErr <= m.TargetRadius && !m.Hit };
+    }
+
+    private static TrialMetrics AnalyzeMotion(TrialInput input)
     {
         if (input.TargetRadiusDeg <= 0) throw new ArgumentOutOfRangeException(nameof(input), "TargetRadiusDeg 必須 > 0");
         var tr = AngleTrajectory.Build(input.Events, input.Sens, input.StartUs, input.EndUs);

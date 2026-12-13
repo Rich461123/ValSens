@@ -35,7 +35,8 @@ internal sealed class ActiveBattery(PlannedBlock block, int batteryIndex, BlockB
 /// </summary>
 internal sealed class OptimizationRun
 {
-    public const int AlgorithmVersion = 1;
+    /// <summary>2：加入時間校正（熱身 / 疲勞）與點擊偏移訊號。</summary>
+    public const int AlgorithmVersion = 2;
     public const double RestEveryMinutes = 8;
     /// <summary>兩個 battery 間隔超過此分鐘數，視為「中途休息過」，疲勞時間軸不累加整段空白。</summary>
     private const double GapCapMinutes = 3;
