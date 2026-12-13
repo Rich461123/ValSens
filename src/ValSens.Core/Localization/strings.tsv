@@ -14,16 +14,23 @@ zh-TW	en	zh-CN	ja	ko	es	pt-BR	ru
 紅（預設）	Red (default)	红（默认）	赤（デフォルト）	빨강(기본)	Rojo (predeterminado)	Vermelho (padrão)	Красный (по умолчанию)
 紫	Purple		紫	보라	Morado	Roxo	Фиолетовый
 青	Cyan		シアン	시안	Cian	Ciano	Голубой
+完成 {0} 題。	{0} trials done. 	完成 {0} 题。	{0} 問完了。	{0}문제 완료. 	{0} intentos completados. 	{0} tentativas concluídas. 	Попыток завершено: {0}. 
+太久沒有點擊，重來這一題	No click for too long; this one restarts	太久没有点击，重来这一题					
+這次輸入無效，重來這一題	This input was invalid; this one restarts	这次输入无效，重来这一题					
+暖身 · 	Warm-up · 		ウォームアップ · 	워밍업 · 	Calentamiento · 	Aquecimento · 	Разминка · 
+抖動 {0:0.0} counts · 點擊帶動 {1:0.0} counts	Jitter {0:0.0} counts · click push {1:0.0} counts	抖动 {0:0.0} counts · 点击带动 {1:0.0} counts					
+保持滑鼠靜止…	Keep the mouse still…	保持鼠标静止…	マウスを静止してください…	마우스를 멈추세요…	Mantén el ratón quieto…	Mantenha o mouse parado…	Не двигайте мышь…
+準心對準點，像在守點一樣自然握著滑鼠，不要動	Keep the crosshair on the dot, holding the mouse naturally as if holding an angle. Don't move.	准星对准点，像在守点一样自然握着鼠标，不要动					
+變綠了：點擊！	Green: click!	变绿了：点击！	緑になった：クリック！	초록색: 클릭!	¡Verde: haz clic!	Verde: clique!	Зелёная: кликайте!
+暖身	Warm-up		ウォームアップ	워밍업	Calentamiento	Aquecimento	Разминка
 完成 {0} 波。	{0} waves done. 		{0} ウェーブ完了。	{0}개 웨이브 완료. 	{0} oleadas completadas. 	{0} ondas concluídas. 	Волн завершено: {0}. 
 這次輸入無效，重測同一波	Invalid input this time, repeating the same wave	这次输入无效，重测同一波	今回の入力は無効です。同じウェーブをやり直します	이번 입력은 무효입니다. 같은 웨이브를 다시 합니다	Entrada no válida, se repite la misma oleada	Entrada inválida, repetindo a mesma onda	Ввод недействителен, повтор той же волны
-暖身 · 	Warm-up · 		ウォームアップ · 	워밍업 · 	Calentamiento · 	Aquecimento · 	Разминка · 
 {0} 殺  ·  {1:0} ms	{0} kills  ·  {1:0} ms	{0} 杀  ·  {1:0} ms	{0} キル  ·  {1:0} ms	{0}킬  ·  {1:0} ms	{0} bajas  ·  {1:0} ms	{0} abates  ·  {1:0} ms	Убийств: {0}  ·  {1:0} мс
 逾時：{0} / {1} 殺	Timed out: {0} / {1} kills	逾时：{0} / {1} 杀	タイムアウト：{0} / {1} キル	시간 초과: {0} / {1}킬	Tiempo agotado: {0} / {1} bajas	Tempo esgotado: {0} / {1} abates	Время вышло: {0} / {1} убийств
 已作廢上一波，馬上重測	Previous wave voided, repeating it now	已作废上一波，马上重测	前のウェーブを無効にしました。すぐにやり直します	이전 웨이브를 무효화했습니다. 바로 다시 합니다	Oleada anterior anulada, se repite ahora	Onda anterior anulada, repetindo agora	Предыдущая волна отменена, повтор
 保持滑鼠靜止，目標會成群出現	Keep the mouse still, targets appear in a group	保持鼠标静止，目标会成群出现	マウスを静止してください。ターゲットがまとめて出現します	마우스를 멈추세요. 타깃이 무리로 나타납니다	Mantén el ratón quieto, los objetivos aparecen en grupo	Mantenha o mouse parado, os alvos aparecem em grupo	Не двигайте мышь, цели появятся группой
 剩 {0}  ·  空槍 {1}	{0} left  ·  missed shots {1}	剩 {0}  ·  空枪 {1}	残り {0}  ·  空撃ち {1}	남음 {0}  ·  빗나감 {1}	Quedan {0}  ·  disparos fallados {1}	Restam {0}  ·  tiros errados {1}	Осталось {0}  ·  промахов {1}
 誤點了？按 Backspace 作廢上一波並重測	Misclick? Press Backspace to void the last wave and redo it	误点了？按 Backspace 作废上一波并重测	誤クリック？ Backspace で前のウェーブを無効にしてやり直し	잘못 클릭했나요? Backspace로 이전 웨이브를 무효화하고 다시 하기	¿Clic por error? Pulsa Retroceso para anular la última oleada y repetirla	Clique errado? Pressione Backspace para anular a última onda e refazê-la	Ошиблись? Backspace — отменить последнюю волну и повторить
-暖身	Warm-up		ウォームアップ	워밍업	Calentamiento	Aquecimento	Разминка
 甩槍	Flick	甩枪	フリック	플릭	Flick	Flick	Флик
 微調	Micro	微调	微調整	미세 조정	Microajuste	Microajuste	Микрокоррекция
 小目標	Small targets	小目标	小さいターゲット	작은 타깃	Objetivos pequeños	Alvos pequenos	Маленькие цели
@@ -35,7 +42,6 @@ zh-TW	en	zh-CN	ja	ko	es	pt-BR	ru
 盲測驗證	Blind validation	盲测验证	ブラインド検証	블라인드 검증	Validación a ciegas	Validação às cegas	Слепая проверка
 完成	Done		完了	완료	Listo	Concluído	Готово
  下一步：	 Next: 						
-完成 {0} 題。	{0} trials done. 	完成 {0} 题。	{0} 問完了。	{0}문제 완료. 	{0} intentos completados. 	{0} tentativas concluídas. 	Попыток завершено: {0}. 
 這次輸入無效，重測同一題	Invalid input this time, repeating the same trial	这次输入无效，重测同一题	今回の入力は無効です。同じ問題をやり直します	이번 입력은 무효입니다. 같은 문제를 다시 합니다	Entrada no válida, se repite el mismo intento	Entrada inválida, repetindo a mesma tentativa	Ввод недействителен, повтор той же попытки
 爆頭	Headshot	爆头	ヘッドショット	헤드샷	Headshot	Headshot	Хедшот
 逾時	Timed out	逾时	タイムアウト	시간 초과	Tiempo agotado	Tempo esgotado	Время вышло
@@ -55,6 +61,9 @@ zh-TW	en	zh-CN	ja	ko	es	pt-BR	ru
 移動	Movement	移动	移動	이동	Movimiento	Movimento	Движение
 一次 / 二次定位	One-step / two-step aim		一段 / 二段エイム	1단 / 2단 조준	Apuntado en uno / dos pasos	Mira em um / dois passos	Наведение в один / два шага
 \n\n目標是人形（身體 + 頭），出現在 6°–45° 外，只有打在頭上才算命中。4 秒未點擊視為逾時。	\n\nThe target is a humanoid (body + head) 6°–45° away; only head hits count. No click within 4 s counts as a timeout. 	\n\n目标是人形（身体 + 头），出现在 6°–45° 外，只有打在头上才算命中。4 秒未点击视为逾时。					
+大角度轉身	Large turns	大角度转身	大きな振り向き	큰 각도 회전	Giros amplios	Giros amplos	Большие развороты
+目標出現在背後（120°–180°），畫面邊緣有箭頭指示方向。用你平常被繞後時的方式轉過去點擊。	The target appears behind you (120°–180°); an arrow at the screen edge shows the direction. Turn and click the way you normally react to being flanked. 	目标出现在背後（120°–180°），画面边缘有箭头指示方向。用你平常被绕後时的方式转过去点击。					
+轉身	turn	转身	振り向き	회전	giro	giro	разворот
 快速定位	Speed aim		スピードエイム	빠른 조준	Apuntado rápido	Mira rápida	Быстрое наведение
 \n\n目標是頭部大小的圓點，只出現一小段時間就消失；時間會依你的表現自動調整。	\n\nThe target is a head-sized dot that disappears after a short time; the time adapts to your performance. 	\n\n目标是头部大小的圆点，只出现一小段时间就消失；时间会依你的表现自动调整。					
 完成 {0} 個有效目標（補測 {1} 次）。	{0} valid targets done ({1} retakes). 	完成 {0} 个有效目标（补测 {1} 次）。	有効ターゲット {0} 個完了（再テスト {1} 回）。	유효 타깃 {0}개 완료(재측정 {1}회). 	{0} objetivos válidos completados ({1} repeticiones). 	{0} alvos válidos concluídos ({1} repetições). 	Действительных целей: {0} (повторов: {1}). 
@@ -71,7 +80,6 @@ zh-TW	en	zh-CN	ja	ko	es	pt-BR	ru
 第一段不足	First movement undershot		最初の動きが不足	첫 움직임 부족	Primer movimiento corto	Primeiro movimento ficou curto	Первое движение с недолётом
 第一段準確	First movement accurate	第一段准确	最初の動きが正確	첫 움직임 정확	Primer movimiento preciso	Primeiro movimento preciso	Первое движение точное
 {0}誤差 {1:0.00}°  ·  {2}  ·  修正 {3} 次	{0}error {1:0.00}°  ·  {2}  ·  {3} corrections	{0}误差 {1:0.00}°  ·  {2}  ·  修正 {3} 次	{0}誤差 {1:0.00}°  ·  {2}  ·  修正 {3} 回	{0}오차 {1:0.00}°  ·  {2}  ·  수정 {3}회	{0}error {1:0.00}°  ·  {2}  ·  {3} correcciones	{0}erro {1:0.00}°  ·  {2}  ·  {3} correções	{0}ошибка {1:0.00}°  ·  {2}  ·  коррекций: {3}
-保持滑鼠靜止…	Keep the mouse still…	保持鼠标静止…	マウスを静止してください…	마우스를 멈추세요…	Mantén el ratón quieto…	Mantenha o mouse parado…	Не двигайте мышь…
 已作廢上一段，馬上重測	Previous segment voided, repeating it now	已作废上一段，马上重测	前の区間を無効にしました。すぐにやり直します	이전 구간을 무효화했습니다. 바로 다시 합니다	Segmento anterior anulado, se repite ahora	Segmento anterior anulado, repetindo agora	Предыдущий отрезок отменён, повтор
 完成 {0} 段追蹤。	{0} tracking segments done. 	完成 {0} 段追踪。	トラッキング {0} 区間完了。	트래킹 {0}구간 완료. 	{0} segmentos de seguimiento completados. 	{0} segmentos de tracking concluídos. 	Отрезков трекинга: {0}. 
 這段輸入無效，會重測	Invalid input in this segment, it will be repeated	这段输入无效，会重测	この区間の入力は無効です。やり直します	이 구간의 입력은 무효입니다. 다시 합니다	Entrada no válida en este segmento, se repetirá	Entrada inválida neste segmento, será repetido	Ввод на этом отрезке недействителен, будет повтор
@@ -151,12 +159,18 @@ Raw Input · DPI 未校準	Raw Input · DPI not calibrated	Raw Input · DPI 未�
 移動滑鼠以偵測	Move the mouse to detect	移动鼠标以侦测	マウスを動かして検出	마우스를 움직여 감지	Mueve el ratón para detectarla	Mova o mouse para detectar	Подвигайте мышью для определения
 本工具只讀取滑鼠原始輸入（與遊戲讀取相同的 counts），不讀寫遊戲記憶體、不注入、不修改任何遊戲設定。	This tool only reads raw mouse input (the same counts the game reads). It does not read or write game memory, inject anything, or change any game setting. 	本工具只读取鼠标原始输入（与游戏读取相同的 counts），不读写游戏内存、不注入、不修改任何游戏设置。					
 結果是在本工具中的測量，不保證提升勝率或爆頭率。	Results are measured in this tool and do not guarantee a better win rate or headshot rate. 	结果是在本工具中的测量，不保证提升胜率或爆头率。					
+靈敏度上下限檢查	Sensitivity limits check	灵敏度上下限检查	感度の上限・下限チェック	감도 상한·하한 검사	Comprobación de límites de sensibilidad	Verificação de limites de sensibilidade	Проверка границ чувствительности
+兩部分，共約 1.5 分鐘：\n① 持槍穩定 {0} 題：準心對準一個點保持不動，點變綠時點擊。量手的微小抖動與按鍵帶動，決定靈敏度的上限。\n	Two parts, about 1.5 minutes:\n① Hold steady, {0} trials: keep the crosshair still on a dot and click when it turns green. Measures small hand jitter and the push of the click, which set the upper limit.\n	两部分，共约 1.5 分钟：\n① 持枪稳定 {0} 题：准星对准一个点保持不动，点变绿时点击。量手的微小抖动与按键带动，决定灵敏度的上限。\n					
+② 大角度轉身 {0} 題：目標出現在背後 120°–180°，用平常被繞後的方式轉過去點擊。量是否需要中途提起滑鼠，決定靈敏度的下限。\n\n	② Large turns, {0} trials: the target appears 120°–180° behind you; turn and click the way you normally react to being flanked. Measures whether you need to lift the mouse midway, which sets the lower limit.\n\n	② 大角度转身 {0} 题：目标出现在背後 120°–180°，用平常被绕後的方式转过去点击。量是否需要中途提起鼠标，决定灵敏度的下限。\n\n					
+用你平常的握法與滑鼠墊位置。結果會用來限制最佳化的搜尋範圍；換滑鼠、滑鼠墊或 DPI 後請重新檢查。\n\n	Use your normal grip and mousepad position. The result limits the optimization search range; check again after changing mouse, mousepad or DPI.\n\n	用你平常的握法与鼠标垫位置。结果会用来限制最佳化的搜寻范围；换鼠标、鼠标垫或 DPI 後请重新检查。\n\n					
 3°–90° 的目標，測第一段甩槍的距離感與修正。	Targets at 3°–90°: distance judgement of the first flick and the correction. 	3°–90° 的目标，测第一段甩枪的距离感与修正。					
 約 2 分鐘	About 2 min	约 2 分钟	約 2 分	약 2분	Unos 2 min	Cerca de 2 min	Около 2 мин
 0.2°–3° 的小目標、任意方向，測細微控制。	Small targets at 0.2°–3° in any direction: fine control. 	0.2°–3° 的小目标、任意方向，测细微控制。	0.2°–3° の小さいターゲット、任意の方向：細かい操作。	0.2°–3°의 작은 타깃, 임의 방향: 미세한 제어. 	Objetivos pequeños de 0.2°–3° en cualquier dirección: control fino. 	Alvos pequenos de 0.2°–3° em qualquer direção: controle fino. 	Маленькие цели 0.2°–3° в любом направлении: тонкий контроль. 
 約 1.5 分鐘	About 1.5 min	约 1.5 分钟	約 1.5 分	약 1.5분	Unos 1.5 min	Cerca de 1.5 min	Около 1.5 мин
 左右急停變速的移動目標，測跟槍。跟不上可調慢。	A moving target with stops and speed changes: tracking. Can be slowed down. 	左右急停变速的移动目标，测跟枪。跟不上可调慢。					
 約 1 分鐘	About 1 min	约 1 分钟	約 1 分	약 1분	Unos 1 min	Cerca de 1 min	Около 1 мин
+上下限檢查	Limits check	上下限检查	上限・下限チェック	상한·하한 검사	Comprobación de límites	Verificação de limites	Проверка границ
+持槍抖動與 180° 轉身：找出適合你的靈敏度範圍，最佳化前先做。	Hand jitter and 180° turns: finds the sensitivity range that suits you. Do it before optimizing. 	持枪抖动与 180° 转身：找出适合你的灵敏度范围，最佳化前先做。	手のブレと 180° 振り向き：自分に合う感度の範囲を調べます。最適化の前に実施してください。	손 떨림과 180° 회전: 나에게 맞는 감도 범위를 찾습니다. 최적화 전에 먼저 하세요. 	Temblor de la mano y giros de 180°: encuentra tu rango de sensibilidad. Hazlo antes de optimizar. 	Tremor da mão e giros de 180°: encontra sua faixa de sensibilidade. Faça antes de otimizar. 	Дрожание руки и развороты на 180°: подходящий диапазон чувствительности. Пройдите перед оптимизацией. 
 預瞄	Pre-aim	预瞄	プリエイム	프리에임	Pre-aim	Pre-aim	Преэйм
 牆角預瞄：敵人探出時準心離頭多遠、反應多快。	Corner pre-aim: how far the crosshair is from the head when the enemy peeks, and how fast you react. 	墙角预瞄：敌人探出时准星离头多远、反应多快。					
 人形目標只算爆頭：第一下能否直接到頭、修到頭上要多久。	Humanoid target, headshots only: can you land on the head directly, and how long does correcting take. 	人形目标只算爆头：第一下能否直接到头、修到头上要多久。					
@@ -182,7 +196,8 @@ Esc：離開（進度已保存，可從首頁接續）	Esc: leave (progress is s
 接續靈敏度最佳化	Continue sensitivity optimization	接续灵敏度最佳化	感度の最適化を続ける	감도 최적화 이어서 하기	Continuar optimización de sensibilidad	Continuar otimização de sensibilidade	Продолжить оптимизацию чувствительности
 已完成 {0} 組，目前階段：{1}（{2} / {3}）。\n	{0} sets done, current stage: {1} ({2} / {3}).\n	已完成 {0} 组，目前阶段：{1}（{2} / {3}）。\n	{0} セット完了、現在の段階：{1}（{2} / {3}）。\n	{0}세트 완료, 현재 단계: {1}({2} / {3}).\n	{0} series completadas, etapa actual: {1} ({2} / {3}).\n	{0} séries concluídas, etapa atual: {1} ({2} / {3}).\n	Серий пройдено: {0}, текущий этап: {1} ({2} / {3}).\n
 中斷時沒做完的那一組會整組重測。	A set that was interrupted will be redone completely. 	中断时没做完的那一组会整组重测。	中断時に終わっていないセットは最初からやり直します。	중단 시 끝나지 않은 세트는 처음부터 다시 합니다. 	La serie interrumpida se repetirá completa. 	A série interrompida será refeita por completo. 	Прерванная серия будет повторена целиком. 
-從你的原始靈敏度 {0:0.###} 出發，在 {1:0.###}–{2:0.###} 之間找出你表現最好的值（DPI 固定 {3:0}）。\n\n	Starting from your original sensitivity {0:0.###}, find the value you perform best with between {1:0.###} and {2:0.###} (DPI fixed at {3:0}).\n\n	从你的原始灵敏度 {0:0.###} 出发，在 {1:0.###}–{2:0.###} 之间找出你表现最好的值（DPI 固定 {3:0}）。\n\n					
+從你的原始靈敏度 {0:0.###} 出發，在 {1:0.###}–{2:0.###} 之間找出你表現最好的值（DPI 固定 {3:0}）。	Starting from your original sensitivity {0:0.###}, finds the value you perform best with between {1:0.###} and {2:0.###} (DPI fixed at {3:0}). 	从你的原始灵敏度 {0:0.###} 出发，在 {1:0.###}–{2:0.###} 之间找出你表现最好的值（DPI 固定 {3:0}）。					
+建議先到「測試模組」做「上下限檢查」（約 1.5 分鐘），搜尋範圍會依你的手部穩定度與滑鼠墊空間調整。	Tip: do the "Limits check" in Test modules first (about 1.5 minutes); the search range is then adjusted to your hand steadiness and mousepad space. 	建议先到「测试模组」做「上下限检查」（约 1.5 分钟），搜寻范围会依你的手部稳定度与鼠标垫空间调整。					
 • 每組約 90 秒：甩槍 → 微調 → 小目標 → 追蹤，同一組用同一個靈敏度。全部約 19 組（30–40 分鐘），可以分兩次做。\n	• Each set takes about 90 s: flick → micro → small targets → tracking, all with the same sensitivity. About 19 sets in total (30–40 min); you can split it into two sessions.\n	• 每组约 90 秒：甩枪 → 微调 → 小目标 → 追踪，同一组用同一个灵敏度。全部约 19 组（30–40 分钟），可以分两次做。\n					
 • 盲測：每組只顯示代號（例如「候選 K」），不告訴你數值，避免先入為主。全部完成後才揭曉。\n	• Blind test: each set only shows a code (e.g. "Candidate K"), never the value, to avoid bias. Values are revealed at the end.\n	• 盲测：每组只显示代号（例如「候选 K」），不告诉你数值，避免先入为主。全部完成後才揭晓。\n					
 • 流程：基準 → 粗搜（5 個候選）→ 縮小範圍 → 精搜 → 盲測驗證（ABBA 順序）。\n	• Flow: baseline → coarse search (5 candidates) → narrowing → fine search → blind validation (ABBA order).\n	• 流程：基准 → 粗搜（5 个候选）→ 缩小范围 → 精搜 → 盲测验证（ABBA 顺序）。\n					
@@ -322,6 +337,7 @@ Esc：先離開　·　空白鍵：繼續	Esc: leave for now　·　Space: conti
 • 結果是在本工具的測試場景中量得，不等於實戰表現，也不保證提升勝率或爆頭率。\n	• Results are measured in this tool's test scene; they are not real match performance and do not guarantee a better win rate or headshot rate.\n	• 结果是在本工具的测试场景中量得，不等於实战表现，也不保证提升胜率或爆头率。\n					
 • 測試場景使用與遊戲相同的換算（counts × sens × 0.07°）和水平 103° 視角，但畫面、目標、壓力都和實戰不同。\n	• The test scene uses the same conversion as the game (counts × sens × 0.07°) and a 103° horizontal FOV, but the visuals, targets and pressure differ from real matches.\n	• 测试场景使用与游戏相同的换算（counts × sens × 0.07°）和水平 103° 视角，但画面、目标、压力都和实战不同。\n					
 • 想更確定：過幾天再做一次最佳化。兩次結果相近，就比較可信。	• To be more certain: run the optimization again in a few days. If both results are close, they are more trustworthy. 	• 想更确定：过几天再做一次最佳化。两次结果相近，就比较可信。					
+上下限	Limits		上限・下限	상한·하한	Límites	Limites	Границы
 小目標（舊）	Small targets (old)	小目标（旧）	小さいターゲット（旧）	작은 타깃(구)	Objetivos pequeños (antiguo)	Alvos pequenos (antigo)	Маленькие цели (старое)
 A–B 來回（舊）	A–B repeat (old)	A–B 来回（旧）	A–B 往復（旧）	A–B 왕복(구)	Ida y vuelta A–B (antiguo)	Vai e volta A–B (antigo)	Туда-обратно A–B (старое)
 一次定位（舊）	One-step aim (old)	一次定位（旧）	一段エイム（旧）	1단 조준(구)	Apuntado en un paso (antiguo)	Mira em um passo (antigo)	Наведение в один шаг (старое)
@@ -511,6 +527,9 @@ VALORANT 每 count 轉 sens × 0.07°（社群量測值）。目前每 count = {
 準心擺放（crosshair placement）：敵人從牆角探出前，準心是否已經放在頭的高度、牆邊附近。	Crosshair placement: before an enemy peeks around the corner, is your crosshair already at head height next to the wall edge. 	准星摆放（crosshair placement）：敌人从墙角探出前，准星是否已经放在头的高度、墙边附近。					
 看敵人出現瞬間準心離頭多遠（水平 / 高度）、反應時間、點擊時間與爆頭率。準心擺得越好，出現後需要的修正越小。	Measures how far the crosshair is from the head at the moment the enemy appears (horizontal / height), reaction time, click time and headshot rate. Better placement means smaller corrections after the peek. 	看敌人出现瞬间准星离头多远（水平 / 高度）、反应时间、点击时间与爆头率。准星摆得越好，出现後需要的修正越小。					
 畫面會出現一面牆。把準心移到牆邊、頭的高度（地平線）等著；敵人探出後立刻爆頭。等待時可以微調，但不要一直晃。	A wall appears. Move the crosshair to the wall edge at head height (the horizon) and wait; headshot the enemy as soon as they peek. Small adjustments while waiting are fine, but do not keep swinging. 	画面会出现一面墙。把准星移到墙边、头的高度（地平线）等着；敌人探出後立刻爆头。等待时可以微调，但不要一直晃。					
+找出適合你的靈敏度範圍：手保持不動時的微小抖動與按鍵帶動（太高的靈敏度會把它放大成準心晃動），以及 180° 轉身是否要中途提起滑鼠（太低的靈敏度需要更大的滑鼠墊）。	Finds the sensitivity range that suits you: small hand jitter and click push while holding still (too high a sensitivity magnifies them into crosshair shake), and whether a 180° turn needs a mouse lift midway (too low a sensitivity needs a larger mousepad). 	找出适合你的灵敏度范围：手保持不动时的微小抖动与按键带动（太高的灵敏度会把它放大成准星晃动），以及 180° 转身是否要中途提起鼠标（太低的灵敏度需要更大的鼠标垫）。					
+不計分。抖動以 counts（滑鼠回報的物理距離）計算，換算到各靈敏度；上限 = 抖動 + 點擊帶動不超過 0.1°。轉身有 25% 以上要提起滑鼠時，以提起前的移動距離當可用空間，下限 = 轉 180° 剛好用完這段距離。	Not scored. Jitter is measured in counts (the physical distance reported by the mouse) and converted to each sensitivity; the upper limit keeps jitter + click push within 0.1°. If 25% or more of the turns need a lift, the distance moved before lifting is taken as your usable space, and the lower limit is the sensitivity whose 180° turn uses exactly that distance. 	不计分。抖动以 counts（鼠标回报的物理距离）计算，换算到各灵敏度；上限 = 抖动 + 点击带动不超过 0.1°。转身有 25% 以上要提起鼠标时，以提起前的移动距离当可用空间，下限 = 转 180° 刚好用完这段距离。					
+用平常的握法。持槍時自然握著不要刻意出力；轉身時用平常被繞後的方式，不要為了測試刻意不提滑鼠。	Use your normal grip. Hold the mouse naturally without tensing; turn the way you normally would when flanked, and don't avoid lifting the mouse just for the test. 	用平常的握法。持枪时自然握着不要刻意出力；转身时用平常被绕後的方式，不要为了测试刻意不提鼠标。					
 重點：{0}\n計分：{1}\n要求：{2}	Focus: {0}\nScoring: {1}\nGoal: {2}	重点：{0}\n计分：{1}\n要求：{2}	ポイント：{0}\n採点：{1}\nやること：{2}	핵심: {0}\n채점: {1}\n요구 사항: {2}	Enfoque: {0}\nPuntuación: {1}\nObjetivo: {2}	Foco: {0}\nPontuação: {1}\nMeta: {2}	Суть: {0}\nОценка: {1}\nЗадача: {2}
 0° 起點	0° start	0° 起点	0° 起点	0° 시작점	0° inicio	0° início	0° старт
 90° 右	90° right		90° 右	90° 오른쪽	90° derecha	90° direita	90° вправо
@@ -533,6 +552,27 @@ VALORANT 每 count 轉 sens × 0.07°（社群量測值）。目前每 count = {
 點擊瞬間準心中位偏移 {0:0.00}°（目標半徑的 {1:0}%，{2} 次點擊前已停下的樣本），其中 {3} 次因此偏出目標。	Median crosshair drift at the moment of clicking: {0:0.00}° ({1:0}% of target radius, from {2} clicks made after stopping); {3} of them pushed the shot off the target. 	点击瞬间准星中位偏移 {0:0.00}°（目标半径的 {1:0}%，{2} 次点击前已停下的样本），其中 {3} 次因此偏出目标。					
 偏移明顯：同樣的按鍵力道，靈敏度越高偏得越多，可以試著放輕按鍵力道。	The drift is noticeable: with the same click force, a higher sensitivity drifts further. Try clicking more lightly. 	偏移明显：同样的按键力道，灵敏度越高偏得越多，可以试着放轻按键力道。					
 以上為單一靈敏度的基準觀察；是否該調整，需在之後比較不同靈敏度的實測結果才能判斷。	These are baseline observations for one sensitivity; whether to adjust can only be judged by comparing measured results at different sensitivities later. 	以上为单一灵敏度的基准观察；是否该调整，需在之後比较不同灵敏度的实测结果才能判断。					
+持槍抖動	Hand jitter	持枪抖动	手のブレ	손 떨림	Temblor de la mano	Tremor da mão	Дрожание руки
+目前靈敏度下（{0} counts，約 {1} mm）	at current sensitivity ({0} counts, about {1} mm)	目前灵敏度下（{0} counts，约 {1} mm）					
+穩定度上限	Steadiness limit	稳定度上限	安定性の上限	안정성 상한	Límite de estabilidad	Limite de estabilidade	Предел стабильности
+無	None	无	なし	없음	Ninguno	Nenhum	Нет
+抖動不超過 {0:0.0#}° 的最高靈敏度（目前的 {1:0.0}×）	highest sensitivity keeping jitter within {0:0.0#}° ({1:0.0}× current)	抖动不超过 {0:0.0#}° 的最高灵敏度（目前的 {1:0.0}×）					
+手非常穩，不限制上限	very steady hand, no upper limit	手非常稳，不限制上限					
+轉身需提滑鼠	Turns needing a lift	转身需提鼠标	マウスの持ち上げ	마우스 들기 필요	Giros con levantamiento	Giros com levantamento	Развороты с подъёмом
+120°–180° 轉身；目前 180° 需 {0} cm	120°–180° turns; 180° currently takes {0} cm	120°–180° 转身；目前 180° 需 {0} cm					
+滑鼠墊下限	Mousepad limit	鼠标垫下限	マウスパッドの下限	마우스패드 하한	Límite de la alfombrilla	Limite do mousepad	Предел коврика
+可用距離約 {0} cm（提起前的移動距離）	usable distance about {0} cm (moved before lifting)	可用距离约 {0} cm（提起前的移动距离）					
+轉 180° 不需要提起，空間足夠	no lift needed for 180°, enough space	转 180° 不需要提起，空间足够					
+保持時抖動 P95	Jitter while holding (P95)	保持时抖动 P95	静止時のブレ（P95）	정지 시 떨림 (P95)	Temblor en reposo (P95)	Tremor parado (P95)	Дрожание в покое (P95)
+點擊帶動（點擊前 40 ms）	Click push (40 ms before click)	点击带动（点击前 40 ms）	クリック時の押し出し（クリック前 40 ms）	클릭 밀림 (클릭 전 40 ms)	Empuje del clic (40 ms antes)	Empurrão do clique (40 ms antes)	Сдвиг от клика (40 мс до)
+轉身用時（中位數）	Turn time (median)	转身用时（中位数）	振り向き時間（中央値）	회전 시간 (중앙값)	Tiempo de giro (mediana)	Tempo de giro (mediana)	Время разворота (медиана)
+樣本	Samples	样本	サンプル	표본	Muestras	Amostras	Выборка
+保持 {0} 題、轉身 {1} 題	{0} holds, {1} turns	保持 {0} 题、转身 {1} 题	静止 {0} 回、振り向き {1} 回	정지 {0}회, 회전 {1}회	{0} de reposo, {1} giros	{0} paradas, {1} giros	покой: {0}, развороты: {1}
+目前靈敏度已超過穩定度上限：保持不動時準心抖動約 {0:0.000}°，對遠距離的頭來說偏大。最佳化會以目前靈敏度為上限，不再往上搜尋。	Your current sensitivity is already above the steadiness limit: the crosshair jitters about {0:0.000}° while holding still, which is large for distant heads. Optimization will use your current sensitivity as the upper limit and not search higher. 	目前灵敏度已超过稳定度上限：保持不动时准星抖动约 {0:0.000}°，对远距离的头来说偏大。最佳化会以目前灵敏度为上限，不再往上搜寻。					
+最佳化搜尋範圍的上限會限制在 {0:0.###} 以內（再高的話，手的抖動與點擊帶動會讓準心晃出遠距離的頭）。	The optimization search range is capped at {0:0.###} (any higher and hand jitter plus click push would shake the crosshair off distant heads). 	最佳化搜寻范围的上限会限制在 {0:0.###} 以内（再高的话，手的抖动与点击带动会让准星晃出远距离的头）。					
+目前靈敏度轉 180° 常要提起滑鼠（{0:0}%）。最佳化不會再往更低的靈敏度搜尋。	At your current sensitivity a 180° turn often needs a lift ({0:0}%). Optimization will not search lower sensitivities. 	目前灵敏度转 180° 常要提起鼠标（{0:0}%）。最佳化不会再往更低的灵敏度搜寻。					
+最佳化搜尋範圍的下限會限制在 {0:0.###} 以上（再低的話，轉 180° 需要中途提起滑鼠）。	The optimization search range starts at {0:0.###} (any lower and a 180° turn would need a mouse lift). 	最佳化搜寻范围的下限会限制在 {0:0.###} 以上（再低的话，转 180° 需要中途提起鼠标）。					
+這兩個限制只影響最佳化的搜尋範圍；換滑鼠、滑鼠墊或 DPI 後請重新檢查。	These limits only affect the optimization search range; check again after changing mouse, mousepad or DPI. 	这两个限制只影响最佳化的搜寻范围；换鼠标、鼠标垫或 DPI 後请重新检查。					
 一次定位成功率	One-step success rate		一段エイム成功率	1단 조준 성공률	Tasa de éxito en un paso	Taxa de sucesso em um passo	Успех с первого движения
 第一段移動直接停在頭上	First movement stops right on the head	第一段移动直接停在头上	最初の動きでそのまま頭に止まる	첫 움직임이 바로 머리에 멈춤	El primer movimiento se detiene en la cabeza	O primeiro movimento para na cabeça	Первое движение останавливается на голове
 最終爆頭率	Final headshot rate	最终爆头率	最終ヘッドショット率	최종 헤드샷률	Tasa final de headshots	Taxa final de headshots	Итоговый процент хедшотов
@@ -651,6 +691,9 @@ Polling Rate {0} Hz 不是常見值	Polling rate {0} Hz is not a common value	Po
 比{0}高 {1:0.0} 分，但 95% CI {2:+0.0;-0.0} 到 {3:+0.0;-0.0} 包含 0：差異不顯著。	{1:0.0} pts above {0}, but the 95% CI {2:+0.0;-0.0} to {3:+0.0;-0.0} includes 0: not significant. 	比{0}高 {1:0.0} 分，但 95% CI {2:+0.0;-0.0} 到 {3:+0.0;-0.0} 包含 0：差异不显着。					
 {0:0.###}–{1:0.###} 之間的表現相近，選你覺得順手的即可。	Performance between {0:0.###} and {1:0.###} is similar; pick whichever feels comfortable. 	{0:0.###}–{1:0.###} 之间的表现相近，选你觉得顺手的即可。					
 定位	Positioning		位置合わせ	위치 잡기	Posicionamiento	Posicionamento	Позиционирование
+下限 {0:0.###}（滑鼠墊空間：轉 180° 不必提起滑鼠）	minimum {0:0.###} (mousepad space: no lift for a 180° turn)	下限 {0:0.###}（鼠标垫空间：转 180° 不必提起鼠标）					
+上限 {0:0.###}（手部穩定度：抖動與點擊帶動不超過 0.1°）	maximum {0:0.###} (hand steadiness: jitter and click push within 0.1°)	上限 {0:0.###}（手部稳定度：抖动与点击带动不超过 0.1°）					
+搜尋範圍依上下限檢查限制為{0}。	The search range is limited by the limits check: {0}. 	搜寻范围依上下限检查限制为{0}。					
 注意：點擊瞬間準心中位偏移 {0:0.00}°（目標半徑的 {1:0}%），有 {2} 次因此偏出目標。	Note: the median crosshair drift when clicking is {0:0.00}° ({1:0}% of target radius); {2} shots were pushed off the target by it. 	注意：点击瞬间准星中位偏移 {0:0.00}°（目标半径的 {1:0}%），有 {2} 次因此偏出目标。					
 表現相近的 {0:0.###} 偏移較小（{1:0}%），可以考慮。	{0:0.###} performs similarly with less drift ({1:0}%) and is worth considering. 	表现相近的 {0:0.###} 偏移较小（{1:0}%），可以考虑。					
 可以試著放輕按鍵力道。	Try clicking more lightly. 	可以试着放轻按键力道。					

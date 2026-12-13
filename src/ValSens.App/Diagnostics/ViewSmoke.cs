@@ -40,13 +40,14 @@ internal sealed class ViewSmoke : ISmokeDriver
         }
         Step("modules_basic", () => { ModulesScreen.SelectGroup(0); app.Go(new ModulesScreen(app)); });
         Step("modules_scenario", () => { ModulesScreen.SelectGroup(1); app.Go(new ModulesScreen(app)); });
-        foreach (var m in new[] { "flick", "micro", "tracking", "preaim", "twostep", "speed", "multi" })
+        foreach (var m in new[] { "flick", "micro", "tracking", "limits", "preaim", "twostep", "speed", "multi" })
             Step("results_" + m, () => app.Go(new ResultsScreen(app, null, m)));
         Step("setup", () => app.Go(new SetupScreen(app)));
         Step("calibration", () => app.Go(new CalibrationScreen(app)));
         Step("intro_flick", () => app.Go(new TargetTestScreen(app, Drills.TargetModule.Flick)));
         Step("intro_micro", () => app.Go(new TargetTestScreen(app, Drills.TargetModule.Micro)));
         Step("intro_tracking", () => app.Go(new TrackingScreen(app)));
+        Step("intro_limits", () => app.Go(new LimitsScreen(app)));
         Step("intro_preaim", () => app.Go(new PreAimScreen(app)));
         Step("intro_twostep", () => app.Go(new TargetTestScreen(app, Drills.TargetModule.TwoStep)));
         Step("intro_speed", () => app.Go(new TargetTestScreen(app, Drills.TargetModule.Speed)));

@@ -28,6 +28,7 @@ internal sealed class Smoke(AppHost app, string? only = null) : ISmokeDriver
         ("flick", 27, a => new TargetTestScreen(a, TargetModule.Flick)),
         ("micro", 24, a => new TargetTestScreen(a, TargetModule.Micro)),
         ("tracking", 4, a => new TrackingScreen(a)),
+        ("limits", HoldPlan.Measured + 10, a => new LimitsScreen(a)),
         ("preaim", 16, a => new PreAimScreen(a)),
         ("twostep", 20, a => new TargetTestScreen(a, TargetModule.TwoStep)),
         ("speed", 24, a => new TargetTestScreen(a, TargetModule.Speed)),
@@ -157,6 +158,8 @@ internal sealed class Smoke(AppHost app, string? only = null) : ISmokeDriver
         {
             var hits = measured.Select(t => TrialAnalyzer.Analyze(t.Input)).Count(m => m.Hit);
             detail = $"hits {hits}/{measured.Count}";
+            if (module == "limits" && Reanalysis.Limits(app, sessionId) is { } lim)
+                detail += $", jitter {lim.JitterCounts:0.0} counts, lift rate {lim.LiftRate:P0}, max {lim.MaxSens?.ToString("0.###") ?? "-"}, min {lim.MinSens?.ToString("0.###") ?? "-"}";
             pass = measured.Count == expected && hits == measured.Count;
         }
         pass &= events > 0;

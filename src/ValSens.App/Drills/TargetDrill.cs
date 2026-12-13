@@ -37,6 +37,10 @@ internal sealed record TargetModule(
         ModuleGuide.TwoStep.Text + L.T("\n\n目標是人形（身體 + 頭），出現在 6°–45° 外，只有打在頭上才算命中。4 秒未點擊視為逾時。"),
         L.T("甩槍"), seed => ScenarioPlans.TwoStep(seed), 4_000_000, false) { Scenario = true, Humanoid = true };
 
+    public static TargetModule Turn => new("turn", L.T("大角度轉身"),
+        L.T("目標出現在背後（120°–180°），畫面邊緣有箭頭指示方向。用你平常被繞後時的方式轉過去點擊。"),
+        L.T("轉身"), seed => TurnPlan.Create(seed), 6_000_000, false);
+
     public static TargetModule Speed => new("speed", L.T("快速定位"),
         ModuleGuide.Speed.Text + L.T("\n\n目標是頭部大小的圓點，只出現一小段時間就消失；時間會依你的表現自動調整。"),
         L.T("甩槍"), seed => ScenarioPlans.Speed(seed), 2_500_000, false) { Scenario = true, TimeLimited = true };
@@ -78,6 +82,8 @@ internal sealed class TargetDrill : Drill
     /// <summary>有效、非暖身 trial 的分析結果（依完成順序）。</summary>
     public List<TrialMetrics> Results { get; } = [];
     public int Retries { get; private set; }
+    /// <summary>trial 編號的起點：同一個 block 裡接在其他測驗之後時使用（例如上下限檢查的轉身接在持槍穩定之後）。</summary>
+    public int SeqBase { init => _seq = value; }
     /// <summary>回饋文字是否顯示 over / under 判定（盲測時仍可顯示，因為不透露 sens）。</summary>
     public bool ShowFeedback { get; init; } = true;
 

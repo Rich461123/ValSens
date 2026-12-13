@@ -44,6 +44,11 @@ internal sealed record ModuleGuide(string Name, string Focus, string Scoring, st
         L.T("看敵人出現瞬間準心離頭多遠（水平 / 高度）、反應時間、點擊時間與爆頭率。準心擺得越好，出現後需要的修正越小。"),
         L.T("畫面會出現一面牆。把準心移到牆邊、頭的高度（地平線）等著；敵人探出後立刻爆頭。等待時可以微調，但不要一直晃。"));
 
+    public static ModuleGuide Limits => new(L.T("上下限檢查"),
+        L.T("找出適合你的靈敏度範圍：手保持不動時的微小抖動與按鍵帶動（太高的靈敏度會把它放大成準心晃動），以及 180° 轉身是否要中途提起滑鼠（太低的靈敏度需要更大的滑鼠墊）。"),
+        L.T("不計分。抖動以 counts（滑鼠回報的物理距離）計算，換算到各靈敏度；上限 = 抖動 + 點擊帶動不超過 0.1°。轉身有 25% 以上要提起滑鼠時，以提起前的移動距離當可用空間，下限 = 轉 180° 剛好用完這段距離。"),
+        L.T("用平常的握法。持槍時自然握著不要刻意出力；轉身時用平常被繞後的方式，不要為了測試刻意不提滑鼠。"));
+
     public static readonly ModuleGuide[] Battery = [Flick, Micro, Precision, Tracking];
 
     public string Text => L.F("重點：{0}\n計分：{1}\n要求：{2}", Focus, Scoring, Goal);

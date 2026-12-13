@@ -133,3 +133,26 @@ public static class PrecisionPlan
     public static IReadOnlyList<TargetSpec> Create(int seed, int repetitions = 4) =>
         TargetPlan.Create(seed, new TargetPlanOptions(StandardAngles, repetitions, [6, 10], _ => RadiusDeg));
 }
+
+/// <summary>上下限檢查的轉身：120°–180°，左右各半，幾乎沒有高低差。目標放大（1°），重點是轉身距離不是準度。</summary>
+public static class TurnPlan
+{
+    public static readonly IReadOnlyList<double> StandardAngles = [120, 135, 150, 165, 180];
+    public const double RadiusDeg = 1.0;
+
+    public static IReadOnlyList<TargetSpec> Create(int seed, int repetitions = 2) =>
+        TargetPlan.Create(seed, new TargetPlanOptions(StandardAngles, repetitions, [100], _ => RadiusDeg, MaxElevationDeg: 1, ElevationFraction: 0.01));
+}
+
+/// <summary>上下限檢查的持槍穩定度：每題保持 2.5–3.5 秒（隨機，避免預判變綠的時間）。</summary>
+public static class HoldPlan
+{
+    public const int Measured = 6;
+    public const int Warmup = 1;
+
+    public static IReadOnlyList<(double HoldMs, bool IsWarmup)> Create(int seed)
+    {
+        var rng = new Random(seed);
+        return Enumerable.Range(0, Warmup + Measured).Select(i => (2500 + rng.NextDouble() * 1000, i < Warmup)).ToList();
+    }
+}

@@ -236,6 +236,8 @@ internal sealed class OptimizationScreen : IScreen
 
     private string Progress => L.F("第 {0} 組 / 約 {1} 組", _run.BatteriesDone + 1, _run.BatteriesEstimate);
 
+    private bool? _hasLimits;
+
     private void DrawIntro(float tx, float ty, float tw)
     {
         var s = Gui.S;
@@ -247,7 +249,10 @@ internal sealed class OptimizationScreen : IScreen
             text = L.F("已完成 {0} 組，目前階段：{1}（{2} / {3}）。\n", _run.BatteriesDone, OptimizationRun.StageName(_run.Stage), _run.StageProgress, _run.Plan.Blocks.Count) +
                    L.T("中斷時沒做完的那一組會整組重測。");
         else
-            text = L.F("從你的原始靈敏度 {0:0.###} 出發，在 {1:0.###}–{2:0.###} 之間找出你表現最好的值（DPI 固定 {3:0}）。\n\n", c.Sens0, c.MinSens, c.MaxSens, _run.Dpi) +
+            text = L.F("從你的原始靈敏度 {0:0.###} 出發，在 {1:0.###}–{2:0.###} 之間找出你表現最好的值（DPI 固定 {3:0}）。", c.Sens0, c.MinSens, c.MaxSens, _run.Dpi) +
+                   (Planner.LimitsNote(c) is { Length: > 0 } ln ? ln
+                       : (_hasLimits ??= Drills.Reanalysis.LatestLimits(_app) != null) ? ""
+                       : L.T("建議先到「測試模組」做「上下限檢查」（約 1.5 分鐘），搜尋範圍會依你的手部穩定度與滑鼠墊空間調整。")) + "\n\n" +
                    L.T("• 每組約 90 秒：甩槍 → 微調 → 小目標 → 追蹤，同一組用同一個靈敏度。全部約 19 組（30–40 分鐘），可以分兩次做。\n") +
                    L.T("• 盲測：每組只顯示代號（例如「候選 K」），不告訴你數值，避免先入為主。全部完成後才揭曉。\n") +
                    L.T("• 流程：基準 → 粗搜（5 個候選）→ 縮小範圍 → 精搜 → 盲測驗證（ABBA 順序）。\n") +

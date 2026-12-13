@@ -19,7 +19,7 @@ internal sealed class ResultsScreen : IScreen
     // 「精準」「A–B 來回」「一次定位（舊版）」已從測試清單移除，只有在有舊紀錄時才顯示分頁
     private static readonly string[] Legacy = ["precision", "repeated", "oneshot"];
     private (string Module, string Name)[] BasicTabs =>
-        [.. new[] { ("flick", L.T("甩槍")), ("micro", L.T("微調")), ("tracking", L.T("追蹤")), ("precision", L.T("小目標（舊）")), ("repeated", L.T("A–B 來回（舊）")) }
+        [.. new[] { ("flick", L.T("甩槍")), ("micro", L.T("微調")), ("tracking", L.T("追蹤")), ("limits", L.T("上下限")), ("precision", L.T("小目標（舊）")), ("repeated", L.T("A–B 來回（舊）")) }
             .Where(t => !Legacy.Contains(t.Item1) || _hasData.Contains(t.Item1))];
     private (string Module, string Name)[] ScenarioTabs =>
         [.. new[] { ("preaim", L.T("預瞄")), ("twostep", L.T("一次 / 二次定位")), ("speed", L.T("快速定位")), ("multi", L.T("多目標")), ("oneshot", L.T("一次定位（舊）")) }
@@ -104,6 +104,9 @@ internal sealed class ResultsScreen : IScreen
                     .Select(t => (t, j: Json(t.ExtraJson)))
                     .Select(x => new MultiKill((int)Num(x.j, "wave"), (int)Num(x.j, "count"), (int)Num(x.j, "order"), TrialAnalyzer.Analyze(x.t.Input),
                         (int)Num(x.j, "misses"), Num(x.j, "since_spawn_ms"), x.t.TimedOut)).ToList());
+                break;
+            case "limits":
+                _scenario = Drills.Reanalysis.Limits(_app, _info.Id)?.Summary();
                 break;
             case "preaim":
                 _scenario = ScenarioSummary.PreAim(stored.Where(t => t.Valid && !t.IsWarmup).Select(t => Json(t.ExtraJson))
@@ -312,6 +315,7 @@ internal sealed class ResultsScreen : IScreen
         {
             "preaim" => ModuleGuide.PreAim,
             "multi" => ModuleGuide.Multi,
+            "limits" => ModuleGuide.Limits,
             "twostep" or "oneshot" => ModuleGuide.TwoStep,
             _ => ModuleGuide.Speed,
         };

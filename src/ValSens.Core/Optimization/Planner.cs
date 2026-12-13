@@ -5,18 +5,43 @@ namespace ValSens.Core.Optimization;
 /// <summary>最佳化設定。MinSens / MaxSens 為搜尋範圍（已含個人化限制）。</summary>
 public sealed record OptimizationContext(double Sens0, double MinSens, double MaxSens, ScoreWeights Weights, int Seed)
 {
-    /// <summary>預設範圍 sens0 × [0.6, 1.6]；若提供可用移動距離（cm）與 DPI，限制 cm/180° 不超過可用距離。</summary>
-    public static OptimizationContext Create(double sens0, int seed, ScoreWeights? weights = null, double? usableCm = null, double? dpi = null)
+    /// <summary>範圍是否被「上下限檢查」限制（說明用）。</summary>
+    public bool FloorFromLimits { get; init; }
+    public bool CeilingFromLimits { get; init; }
+
+    /// <summary>
+    /// 預設範圍 sens0 × [0.6, 1.6]。個人化限制（原始靈敏度永遠在範圍內，因為它是錨點）：
+    /// 1. 「上下限檢查」的穩定度上限與滑鼠墊下限（實測，優先）；
+    /// 2. 沒有實測下限時，用設定中填的可用移動距離：轉 180° 所需距離不超過它。
+    /// </summary>
+    public static OptimizationContext Create(double sens0, int seed, ScoreWeights? weights = null, double? usableCm = null, double? dpi = null,
+        Analysis.SensLimits? limits = null)
     {
         var min = sens0 * 0.6;
         var max = sens0 * 1.6;
-        if (usableCm is > 0 && dpi is > 0)
+        var floorFromLimits = false;
+        var ceilingFromLimits = false;
+        if (limits?.MinSens is { } lf)
+        {
+            floorFromLimits = lf > min;
+            min = System.Math.Max(min, System.Math.Min(lf, sens0));
+        }
+        else if (usableCm is > 0 && dpi is > 0)
         {
             // cm/180 = cm/360 / 2 ≤ usable → sens ≥ SensForCmPer360(dpi, 2 × usable)
             var floor = SensitivityModel.SensForCmPer360(dpi.Value, 2 * usableCm.Value);
             min = System.Math.Max(min, System.Math.Min(floor, sens0));
         }
-        return new OptimizationContext(sens0, System.Math.Round(SensitivityModel.RoundToGameStep(min), 4), System.Math.Round(SensitivityModel.RoundToGameStep(max), 4), weights ?? new ScoreWeights(), seed);
+        if (limits?.MaxSens is { } lc)
+        {
+            ceilingFromLimits = lc < max;
+            max = System.Math.Min(max, System.Math.Max(lc, sens0));
+        }
+        return new OptimizationContext(sens0, System.Math.Round(SensitivityModel.RoundToGameStep(min), 4), System.Math.Round(SensitivityModel.RoundToGameStep(max), 4), weights ?? new ScoreWeights(), seed)
+        {
+            FloorFromLimits = floorFromLimits,
+            CeilingFromLimits = ceilingFromLimits,
+        };
     }
 
     public double ToX(double sens) => System.Math.Log(sens / Sens0);
@@ -248,6 +273,7 @@ public static class Planner
         var best = ranked[0];
         var worst = c.OrderBy(x => x.RankScore).First();
         var (dir, signals) = Direction(ctx, c, best);
+        if (LimitsNote(ctx) is { Length: > 0 } limitsNote) signals.Insert(0, limitsNote);
         var trend = Evaluation.TrendOf(done, ctx.Sens0, reference, ctx.Weights);
         if (trend.Active)
             signals.Insert(0, L.F("原始靈敏度的分數隨時間{0}（每 10 分鐘 {1:+0.0;-0.0} 分），各候選分數已依測試時間校正（最多 ±{2:0} 分）。",
@@ -404,6 +430,16 @@ public static class Planner
         return list;
     }
 
+    /// <summary>搜尋範圍被「上下限檢查」限制時的說明。</summary>
+    public static string LimitsNote(OptimizationContext ctx)
+    {
+        if (!ctx.FloorFromLimits && !ctx.CeilingFromLimits) return "";
+        var parts = new List<string>();
+        if (ctx.FloorFromLimits) parts.Add(L.F("下限 {0:0.###}（滑鼠墊空間：轉 180° 不必提起滑鼠）", ctx.MinSens));
+        if (ctx.CeilingFromLimits) parts.Add(L.F("上限 {0:0.###}（手部穩定度：抖動與點擊帶動不超過 0.1°）", ctx.MaxSens));
+        return L.F("搜尋範圍依上下限檢查限制為{0}。", string.Join(L.T("、"), parts));
+    }
+
     /// <summary>點擊偏移明顯時的提醒：若表現相近的範圍內有較低、偏移較小的靈敏度，指出來。</summary>
     public static string ClickNote(IReadOnlyList<CandidateResult> c, CandidateResult best, IReadOnlyList<double> similar)
     {
@@ -495,7 +531,7 @@ public static class Planner
         if (double.IsFinite(m.FirstShotRate)) reasons.Add(L.F("一次到位 {0:0}%", m.FirstShotRate * 100));
         if (pick.ClickDrift.Settled >= 5) reasons.Add(L.F("點擊偏移 {0:0}%（目標半徑）", pick.ClickDrift.MedianRatio * 100));
         if (pick.BlockScores.Count(double.IsFinite) >= 2) reasons.Add(L.F("{0} 組分數 {1}", pick.Blocks, string.Join(" / ", pick.BlockScores.Where(double.IsFinite).Select(v => v.ToString("0", System.Globalization.CultureInfo.InvariantCulture)))));
-        var why = L.F("{0} 個候選的分數差不多（{1:0.###}–{2:0.###}）。", pool.Count, pool.Min(x => x.Sens), pool.Max(x => x.Sens)) +
+        var why = L.F("{0} 個候選的分數差不多（{1:0.###}–{2:0.###}）。", pool.Count, pool.Min(x => x.Sens), pool.Max(x => x.Sens)) + LimitsNote(ctx) +
                   L.F("其中 {0:0.###} 的實際動作最穩：{1}。", pick.Sens, string.Join(L.T("、"), reasons)) +
                   (Evaluation.SameSens(pick.Sens, ctx.Sens0) ? L.T("它就是你的原始靈敏度，不需要重新適應。")
                       : L.F("相對原始 {0:+0;-0}%，", (pick.Sens / ctx.Sens0 - 1) * 100) + (m.Adapting ? L.T("測試中你還在適應它，實際用幾天後通常會更好。") : L.T("測試中已經適應。")));

@@ -35,8 +35,8 @@ internal sealed class ActiveBattery(PlannedBlock block, int batteryIndex, BlockB
 /// </summary>
 internal sealed class OptimizationRun
 {
-    /// <summary>2：加入時間校正（熱身 / 疲勞）與點擊偏移訊號。</summary>
-    public const int AlgorithmVersion = 2;
+    /// <summary>2：加入時間校正（熱身 / 疲勞）與點擊偏移訊號。3：搜尋範圍依上下限檢查限制。</summary>
+    public const int AlgorithmVersion = 3;
     public const double RestEveryMinutes = 8;
     /// <summary>兩個 battery 間隔超過此分鐘數，視為「中途休息過」，疲勞時間軸不累加整段空白。</summary>
     private const double GapCapMinutes = 3;
@@ -92,9 +92,11 @@ internal sealed class OptimizationRun
     {
         var b = app.Baseline!;
         var seed = Environment.TickCount & 0x3FFFFFFF;
-        var ctx = OptimizationContext.Create(b.Sens, seed, usableCm: app.Profile?.UsableDistanceCm, dpi: app.MeasuredDpi ?? b.Dpi);
+        var limits = Reanalysis.LatestLimits(app);
+        var ctx = OptimizationContext.Create(b.Sens, seed, usableCm: app.Profile?.UsableDistanceCm, dpi: app.MeasuredDpi ?? b.Dpi, limits: limits);
         var level = app.Settings.TrackingLevel;
-        var notes = JsonSerializer.Serialize(new { sens0 = ctx.Sens0, min = ctx.MinSens, max = ctx.MaxSens, dpi = b.Dpi, quick, algorithm = AlgorithmVersion, tracking_level = (int)level });
+        var notes = JsonSerializer.Serialize(new { sens0 = ctx.Sens0, min = ctx.MinSens, max = ctx.MaxSens, dpi = b.Dpi, quick, algorithm = AlgorithmVersion, tracking_level = (int)level,
+            limits_floor = ctx.FloorFromLimits, limits_ceiling = ctx.CeilingFromLimits });
         var quality = app.CurrentQuality();
         var id = app.Db(db => db.InsertSession(new SessionRecord(app.Profile!.Id, "optimization", RawInputCapture.BackendName, quality,
             AppHost.AppVersion, seed, DateTimeOffset.UtcNow)
@@ -128,7 +130,12 @@ internal sealed class OptimizationRun
         var root = doc.RootElement;
         double Get(string k, double fb) => root.TryGetProperty(k, out var v) ? v.GetDouble() : fb;
         var sens0 = Get("sens0", app.Baseline!.Sens);
-        var ctx = new OptimizationContext(sens0, Get("min", sens0 * 0.6), Get("max", sens0 * 1.6), new ScoreWeights(), (int)seed);
+        bool Flag(string k) => root.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.True;
+        var ctx = new OptimizationContext(sens0, Get("min", sens0 * 0.6), Get("max", sens0 * 1.6), new ScoreWeights(), (int)seed)
+        {
+            FloorFromLimits = Flag("limits_floor"),
+            CeilingFromLimits = Flag("limits_ceiling"),
+        };
         var quick = root.TryGetProperty("quick", out var q) && q.GetBoolean();
         // 舊版（沒有記錄追蹤速度）使用的是「快」
         var run = new OptimizationRun(app, sessionId, ctx, Get("dpi", app.Baseline.Dpi), quick) { TrackingLevel = (TrackingLevel)(int)Get("tracking_level", (int)TrackingLevel.Fast) };

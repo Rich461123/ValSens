@@ -21,7 +21,7 @@ internal interface IScreen
 /// <summary>全域狀態：資料庫、輸入擷取、目前設定檔、畫面切換。</summary>
 internal sealed class AppHost : IDisposable
 {
-    public const string AppVersion = "0.7.0";
+    public const string AppVersion = "0.8.0";
 
     private readonly ValSensDatabase _db;
     private readonly object _dbLock = new();

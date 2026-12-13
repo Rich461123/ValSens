@@ -43,6 +43,7 @@ If you already have the .NET 10 SDK installed you can also run `dotnet run --pro
 |---|---|---|---|
 | Basic | Flick | 3°–90° targets: distance judgement of the first flick and correction | ~2 min |
 | Basic | Micro | 0.2°–3° targets in any direction: fine control | ~1.5 min |
+| Basic | Limits check | Hand jitter and click push while holding still (sets the upper limit), and whether 120°–180° turns need a mouse lift (sets the lower limit). Not scored; limits the optimization search range | ~1.5 min |
 | Basic | Tracking | Strafing target with stops and speed changes (slow / medium / fast, up to 12 / 18 / 30°/s) | ~1 min |
 | Scenario | Pre-aim | Corner peeks: how far the crosshair is from the head when the enemy appears, and reaction time | ~2 min |
 | Scenario | One-step / two-step aim | Humanoid target, headshots only: can you land on the head directly, and how long does correcting take | ~1.5 min |
@@ -66,6 +67,7 @@ Each set uses one candidate sensitivity: flick 18 (+3 adaptation), micro 12, sma
 
 | Stage | Method |
 |---|---|
+| Range | Original × [0.6, 1.6], narrowed by the limits check: the upper limit keeps hand jitter + click push within 0.1° (jitter is measured in counts, a physical distance, so it scales with sensitivity); if ≥ 25% of 180° turns need a lift, the lower limit makes a 180° turn fit the distance moved before lifting. The original is always kept in range |
 | Baseline | Original sensitivity × 2 sets; this defines 50 points for speed |
 | Coarse search | Original × 0.70 / 0.84 / 1.00 / 1.19 / 1.41, random order |
 | Narrowing | Region where confidence intervals overlap the best; 3 more points (quadratic vertex first), re-test best and original |
