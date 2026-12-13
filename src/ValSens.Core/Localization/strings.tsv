@@ -185,9 +185,13 @@ Operator / Marshal 開鏡後的甩槍：比較五個開鏡倍率，找出最適�
 追蹤速度：中	Tracking speed: medium	追踪速度：中	トラッキング速度：普通	트래킹 속도: 보통	Velocidad de seguimiento: media	Velocidade do tracking: média	Скорость трекинга: средне
 追蹤速度：快	Tracking speed: fast	追踪速度：快	トラッキング速度：速い	트래킹 속도: 빠름	Velocidad de seguimiento: rápida	Velocidade do tracking: rápida	Скорость трекинга: быстро
 測試模組	Test modules	测试模组	テストモジュール	테스트 모듈	Módulos de prueba	Módulos de teste	Тестовые модули
+測試靈敏度	Test sensitivity	测试灵敏度	テスト感度	테스트 감도	Sensibilidad de prueba	Sensibilidade de teste	Тестовая чувствительность
+用基準 {0:0.###}	Use baseline {0:0.###}	用基准 {0:0.###}	基準を使用 {0:0.###}	기준 사용 {0:0.###}	Usar base {0:0.###}	Usar base {0:0.###}	Базовая {0:0.###}
+依序測試全部（約 20 分鐘）	Run all in order (~20 min)	依序测试全部（约 20 分钟）	すべて順番に（約20分）	전체 순서대로 (약 20분)	Hacer todo en orden (~20 min)	Fazer tudo em ordem (~20 min)	Пройти всё по порядку (~20 мин)
 基礎測試	Basic tests	基础测试	基本テスト	기본 테스트	Pruebas básicas	Testes básicos	Базовые тесты
 VALORANT 情境測試	VALORANT scenarios	VALORANT 情境测试	VALORANT シナリオ	VALORANT 시나리오	Escenarios VALORANT	Cenários VALORANT	Сценарии VALORANT
-基本能力：甩槍、微調、追蹤（約 4.5 分鐘）。靈敏度最佳化的總分就由這三項（加上小目標）組成。	Core skills: flick, micro, tracking (about 4.5 min). The optimization score is made of these three (plus small targets). 	基本能力：甩枪、微调、追踪（约 4.5 分钟）。灵敏度最佳化的总分就由这三项（加上小目标）组成。					
+所有項目使用指定靈敏度 {0:0.###}（基準 {1:0.###}，{2:0.0} cm/360°）。結果頁的歷史會標示每次測試的靈敏度，可以互相比較。	All tests use the chosen sensitivity {0:0.###} (baseline {1:0.###}, {2:0.0} cm/360°). The results history shows the sensitivity of each run, so you can compare them. 	所有项目使用指定灵敏度 {0:0.###}（基准 {1:0.###}，{2:0.0} cm/360°）。结果页的历史会标示每次测试的灵敏度，可以互相比较。					
+基本能力：甩槍、微調、追蹤，以及上下限檢查與開鏡甩槍（約 10 分鐘）。靈敏度最佳化的總分由甩槍、微調、追蹤（加上小目標）組成。	Core skills: flick, micro, tracking, plus the limits check and scoped flick (~10 min). The optimization score is made of flick, micro and tracking (plus small targets). 	基本能力：甩枪、微调、追踪，以及上下限检查与开镜甩枪（约 10 分钟）。灵敏度最佳化的总分由甩枪、微调、追踪（加上小目标）组成。					
 貼近實戰的情境：預瞄、一次 / 二次定位、快速定位、多目標（約 7 分鐘）。結果用來了解自己的瞄準方式。	Game-like scenarios: pre-aim, one-step / two-step aim, speed aim, multi-target (about 7 min). The results show how you aim. 	贴近实战的情境：预瞄、一次 / 二次定位、快速定位、多目标（约 7 分钟）。结果用来了解自己的瞄准方式。					
 {0} · 尚未完成	{0} · not completed yet		{0} · 未完了	{0} · 아직 완료 안 함	{0} · sin completar	{0} · ainda não concluído	{0} · ещё не пройден
 {0} · 最近完成：{1}（Sens {2:0.###}）	{0} · last completed: {1} (Sens {2:0.###})		{0} · 最終完了：{1}（Sens {2:0.###}）	{0} · 최근 완료: {1}(Sens {2:0.###})	{0} · último completado: {1} (Sens {2:0.###})	{0} · último concluído: {1} (Sens {2:0.###})	{0} · последний раз: {1} (Sens {2:0.###})
@@ -518,12 +522,16 @@ VALORANT 每 count 轉 sens × 0.07°（社群量測值）。目前每 count = {
 共 {0} 個目標 + {1} 個暖身。\n\n	{0} targets + {1} warm-up.\n\n	共 {0} 个目标 + {1} 个暖身。\n\n	ターゲット {0} 個 + ウォームアップ {1} 個。\n\n	타깃 {0}개 + 워밍업 {1}개.\n\n	{0} objetivos + {1} de calentamiento.\n\n	{0} alvos + {1} de aquecimento.\n\n	Целей: {0} + разминка: {1}.\n\n
 所有原始輸入已保存。	All raw input has been saved. 	所有原始输入已保存。	すべての生入力を保存しました。	모든 원시 입력을 저장했습니다. 	Se guardó toda la entrada sin procesar. 	Toda a entrada bruta foi salva. 	Весь сырой ввод сохранён. 
 完成 {0} 個有效項目。所有原始輸入已保存。	{0} valid items done. All raw input has been saved. 	完成 {0} 个有效项目。所有原始输入已保存。	有効項目 {0} 個完了。すべての生入力を保存しました。	유효 항목 {0}개 완료. 모든 원시 입력을 저장했습니다. 	{0} elementos válidos completados. Se guardó toda la entrada sin procesar. 	{0} itens válidos concluídos. Toda a entrada bruta foi salva. 	Действительных элементов: {0}. Весь сырой ввод сохранён. 
+（指定靈敏度）	 (chosen sensitivity)	（指定灵敏度）	（指定感度）	 (지정 감도)	 (sensibilidad elegida)	 (sensibilidade escolhida)	 (выбранная чувствительность)
 已暫停	Paused	已暂停	一時停止中	일시 정지	En pausa	Pausado	Пауза
 點回本視窗後按空白鍵繼續；Esc 結束（已完成的資料會保留）	Click back into this window and press Space to continue; Esc to stop (completed data is kept)	点回本窗口後按空格键继续；Esc 结束（已完成的数据会保留）					
+使用指定靈敏度（DPI {0:0} × Sens {1:0.###}，基準為 {2:0.###}）。\n\n	Using the chosen sensitivity (DPI {0:0} × Sens {1:0.###}; baseline {2:0.###}).\n\n	使用指定灵敏度（DPI {0:0} × Sens {1:0.###}，基准为 {2:0.###}）。\n\n					
 使用你目前的設定（DPI {0:0} × Sens {1:0.###}）。\n\n	Using your current settings (DPI {0:0} × Sens {1:0.###}).\n\n	使用你目前的设置（DPI {0:0} × Sens {1:0.###}）。\n\n					
+依序測試全部：第 {0} / {1} 項。\n\n	Running all in order: test {0} / {1}.\n\n	依序测试全部：第 {0} / {1} 项。\n\n					
 \n\n測試中滑鼠游標會被鎖在視窗中央並隱藏，Esc 可隨時離開；視窗失去焦點會自動暫停。	\n\nDuring the test the cursor is locked to the centre of the window and hidden; Esc leaves at any time; losing window focus pauses automatically. 	\n\n测试中鼠标光标会被锁在窗口中央并隐藏，Esc 可随时离开；窗口失去焦点会自动暂停。					
 \n提示：尚未完成 DPI 尺量校準，本次輸入品質會記為「未校準」。	\nNote: DPI ruler calibration is not done yet, so this run's input quality is recorded as "not calibrated". 	\n提示：尚未完成 DPI 尺量校准，本次输入质量会记为「未校准」。					
 {0}：完成	{0}: done		{0}：完了	{0}: 완료	{0}: completado	{0}: concluído	{0}: готово
+\n\n按空白鍵繼續下一項（還有 {0} 項）；按 R 結束依序測試並查看這一項的結果。	\n\nPress Space for the next test ({0} left), or R to stop and view this test's results. 	\n\n按空格键继续下一项（还有 {0} 项）；按 R 结束依序测试并查看这一项的结果。					
 \n\n按空白鍵查看結果。	\n\nPress Space to see the results. 	\n\n按空格键查看结果。					
 追蹤測試	Tracking test	追踪测试	トラッキングテスト	트래킹 테스트	Prueba de seguimiento	Teste de tracking	Тест трекинга
 共 {0} 段 + {1} 段暖身，每段 8 秒。目標速度：{2}（可在設定調整）。\n\n	{0} segments + {1} warm-up, 8 s each. Target speed: {2} (adjustable in settings).\n\n	共 {0} 段 + {1} 段暖身，每段 8 秒。目标速度：{2}（可在设置调整）。\n\n					

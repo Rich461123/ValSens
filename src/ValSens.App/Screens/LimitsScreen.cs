@@ -41,7 +41,7 @@ internal sealed class LimitsScreen : TestScreenBase
     private DrillContext Context()
     {
         var b = App.Baseline!;
-        return new DrillContext(App, b.Dpi, b.Sens, b.PollingRateHz, SessionId, BlockId, Seed);
+        return new DrillContext(App, b.Dpi, App.TestSens, b.PollingRateHz, SessionId, BlockId, Seed);
     }
 
     protected override void OnStart(long now)

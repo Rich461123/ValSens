@@ -30,7 +30,7 @@ internal sealed class TrackingScreen : TestScreenBase
     {
         var b = App.Baseline!;
         var seeds = Enumerable.Range(0, Warmup + Measured).Select(i => unchecked(Seed * 31 + i)).ToList();
-        _drill = new TrackingDrill(new DrillContext(App, b.Dpi, b.Sens, b.PollingRateHz, SessionId, BlockId, Seed), seeds, Warmup,
+        _drill = new TrackingDrill(new DrillContext(App, b.Dpi, App.TestSens, b.PollingRateHz, SessionId, BlockId, Seed), seeds, Warmup,
             Core.Testing.TrackingOptions.For(App.Settings.TrackingLevel), App.Settings.TrackingLevel.ToString().ToLowerInvariant());
         _drill.Start(now);
     }

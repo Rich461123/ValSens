@@ -21,7 +21,7 @@ internal interface IScreen
 /// <summary>全域狀態：資料庫、輸入擷取、目前設定檔、畫面切換。</summary>
 internal sealed class AppHost : IDisposable
 {
-    public const string AppVersion = "0.9.0";
+    public const string AppVersion = "0.9.1";
 
     private readonly ValSensDatabase _db;
     private readonly object _dbLock = new();
@@ -44,6 +44,15 @@ internal sealed class AppHost : IDisposable
 
     public UserProfile? Profile { get; private set; }
     public BaselineSettings? Baseline { get; private set; }
+
+    /// <summary>測試模組使用的指定靈敏度（null = 基準靈敏度）。只在本次執行有效，不寫入設定。</summary>
+    public double? TestSensOverride { get; set; }
+    /// <summary>測試模組實際使用的靈敏度。</summary>
+    public double TestSens => TestSensOverride ?? Baseline!.Sens;
+    /// <summary>「依序測試全部」剩下的項目；回到測試模組頁時清空。</summary>
+    public Queue<Func<AppHost, IScreen>> TestQueue { get; } = new();
+    /// <summary>這次依序測試的總項目數（顯示進度用）。</summary>
+    public int TestQueueTotal { get; set; }
     public DpiCalibrationResult? DpiCalibration { get; private set; }
     public List<CalibrationEntry> Calibrations { get; private set; } = [];
 

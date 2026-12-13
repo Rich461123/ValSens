@@ -41,6 +41,28 @@ internal sealed class ModulesScreen : IScreen
         _app = app;
         var sessions = app.Profile == null ? [] : app.Db(db => db.GetSessions(app.Profile.Id, "baseline"));
         _last = Entries.ToDictionary(e => e.Module, e => sessions.FirstOrDefault(s => s.Module == e.Module && s.Completed));
+        // 回到這一頁代表依序測試已結束（完成或中止）
+        app.TestQueue.Clear();
+        app.TestQueueTotal = 0;
+        _sens = (app.TestSensOverride ?? app.Baseline?.Sens ?? 0).ToString("0.###", CultureInfo.InvariantCulture);
+    }
+
+    private string _sens;
+
+    /// <summary>讀取「測試靈敏度」欄位：合理的數值才套用；等於基準時視為不指定。</summary>
+    private void ApplySens()
+    {
+        if (_app.Baseline is not { } b) return;
+        if (Gui.ParsePositive(_sens) is { } v && v >= Core.Math.SensitivityModel.SensSoftMin && v <= Core.Math.SensitivityModel.SensSoftMax)
+            _app.TestSensOverride = Math.Abs(v - b.Sens) < 1e-9 ? null : v;
+    }
+
+    /// <summary>依序測試全部（基礎 + 情境）：使用目前的測試靈敏度。</summary>
+    private void StartAll()
+    {
+        foreach (var e in Entries) _app.TestQueue.Enqueue(e.Create);
+        _app.TestQueueTotal = _app.TestQueue.Count;
+        _app.Go(_app.TestQueue.Dequeue()(_app));
     }
 
     public void Update()
@@ -58,6 +80,31 @@ internal sealed class ModulesScreen : IScreen
             _app.Go(new HomeScreen(_app));
             return;
         }
+        // 測試靈敏度：所有項目都使用這個值（預設 = 基準）
+        ApplySens();
+        var b = _app.Baseline!;
+        var sx = x + Math.Max(Gui.Measure(L.T("測試模組"), Gui.Large).X + 60 * s, 330 * s);
+        var lab = L.T("測試靈敏度");
+        Gui.Text(lab, sx, 70 * s, Gui.Body, Theme.Text);
+        sx += Gui.Measure(lab, Gui.Body).X + 16 * s;
+        Gui.NumberField("test_sens", new Rectangle(sx, 55 * s, 150 * s, 56 * s), ref _sens);
+        sx += 166 * s;
+        var resetLabel = L.F("用基準 {0:0.###}", b.Sens);
+        var rw = Gui.Measure(resetLabel, Gui.Body).X + 40 * s;
+        if (Gui.Button(new Rectangle(sx, 55 * s, rw, 56 * s), resetLabel, _app.TestSensOverride != null))
+        {
+            _app.TestSensOverride = null;
+            _sens = b.Sens.ToString("0.###", CultureInfo.InvariantCulture);
+        }
+        sx += rw + 16 * s;
+        var allLabel = L.T("依序測試全部（約 20 分鐘）");
+        var aw = Gui.Measure(allLabel, Gui.Body).X + 40 * s;
+        if (Gui.Button(new Rectangle(sx, 55 * s, aw, 56 * s), allLabel, true))
+        {
+            StartAll();
+            return;
+        }
+
         string[] groups = [L.T("基礎測試"), L.T("VALORANT 情境測試")];
         var gx = x;
         for (var i = 0; i < groups.Length; i++)
@@ -66,10 +113,14 @@ internal sealed class ModulesScreen : IScreen
             if (Gui.Button(new Rectangle(gx, 130 * s, gw, 58 * s), groups[i], true, s_group == i)) s_group = i;
             gx += gw + 16 * s;
         }
-        Gui.Text(s_group == 0
-                ? L.T("基本能力：甩槍、微調、追蹤（約 4.5 分鐘）。靈敏度最佳化的總分就由這三項（加上小目標）組成。")
-                : L.T("貼近實戰的情境：預瞄、一次 / 二次定位、快速定位、多目標（約 7 分鐘）。結果用來了解自己的瞄準方式。"),
-            x, 206 * s, Gui.Body, Theme.Muted);
+        if (_app.TestSensOverride is { } ov)
+            Gui.TextFit(L.F("所有項目使用指定靈敏度 {0:0.###}（基準 {1:0.###}，{2:0.0} cm/360°）。結果頁的歷史會標示每次測試的靈敏度，可以互相比較。", ov, b.Sens,
+                Core.Math.SensitivityModel.CmPer360(b.Dpi, ov)), x, 206 * s, AppHost.W - 2 * x, Gui.Body, Theme.Cyan);
+        else
+            Gui.TextFit(s_group == 0
+                    ? L.T("基本能力：甩槍、微調、追蹤，以及上下限檢查與開鏡甩槍（約 10 分鐘）。靈敏度最佳化的總分由甩槍、微調、追蹤（加上小目標）組成。")
+                    : L.T("貼近實戰的情境：預瞄、一次 / 二次定位、快速定位、多目標（約 7 分鐘）。結果用來了解自己的瞄準方式。"),
+                x, 206 * s, AppHost.W - 2 * x, Gui.Body, Theme.Muted);
         var y = 260 * s;
         var w = AppHost.W - 200 * s;
         var h = 120 * s;

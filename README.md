@@ -53,6 +53,8 @@ If you already have the .NET 10 SDK installed you can also run `dotnet run --pro
 
 Basic tests feed the sensitivity optimization. Scenario tests describe *how* you aim and are not part of the optimization score.
 
+**Testing a chosen sensitivity**: on the Test modules screen, enter any value in *Test sensitivity*. Every module then uses it (the header and intro show "chosen sensitivity"); *Use baseline* switches back. *Run all in order* runs all 9 modules one after another (~20 min); press Space for the next one or R to stop. The results history labels each run with its sensitivity, so you can compare values. The value is not saved between launches. The limits check measures physical distance, so it is valid at any test sensitivity; the scoped flick stores the hipfire sensitivity used, so its multiplier conversion stays correct.
+
 ### Module review (v0.7)
 
 Data from real optimization runs showed several modules measuring the same thing:

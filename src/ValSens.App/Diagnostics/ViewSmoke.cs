@@ -46,8 +46,11 @@ internal sealed class ViewSmoke : ISmokeDriver
         }
         Step("modules_basic", () => { ModulesScreen.SelectGroup(0); app.Go(new ModulesScreen(app)); });
         Step("modules_scenario", () => { ModulesScreen.SelectGroup(1); app.Go(new ModulesScreen(app)); });
+        // 指定靈敏度：測試模組頁與測試說明頁的顯示
+        Step("modules_override", () => { ModulesScreen.SelectGroup(0); app.TestSensOverride = Math.Round(app.Baseline!.Sens * 1.2, 3); app.Go(new ModulesScreen(app)); });
+        Step("intro_override", () => { app.TestQueueTotal = 17; app.Go(new TargetTestScreen(app, Drills.TargetModule.Flick)); });
         foreach (var m in new[] { "flick", "micro", "tracking", "limits", "scoped", "preaim", "twostep", "speed", "multi" })
-            Step("results_" + m, () => app.Go(new ResultsScreen(app, null, m)));
+            Step("results_" + m, () => { app.TestSensOverride = null; app.TestQueueTotal = 0; app.Go(new ResultsScreen(app, null, m)); });
         Step("setup", () => app.Go(new SetupScreen(app)));
         Step("calibration", () => app.Go(new CalibrationScreen(app)));
         Step("intro_flick", () => app.Go(new TargetTestScreen(app, Drills.TargetModule.Flick)));

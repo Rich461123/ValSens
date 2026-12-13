@@ -21,8 +21,24 @@ internal interface ISmokeDriver
     string Report { get; }
 }
 
-internal sealed class Smoke(AppHost app, string? only = null) : ISmokeDriver
+internal sealed class Smoke : ISmokeDriver
 {
+    private readonly AppHost app;
+    private readonly string? only;
+    /// <summary>「--smoke flick@0.5」：以指定靈敏度測試（驗證測試模組的指定靈敏度選項）。</summary>
+    private readonly double? _sens;
+
+    public Smoke(AppHost app, string? only = null)
+    {
+        this.app = app;
+        if (only?.Split('@') is [var m, var v] && double.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var sens))
+        {
+            only = m;
+            _sens = sens;
+        }
+        this.only = only;
+    }
+
     private static readonly (string Module, int Expected, Func<AppHost, TestScreenBase> Create)[] Modules =
     [
         ("flick", 27, a => new TargetTestScreen(a, TargetModule.Flick)),
@@ -81,6 +97,7 @@ internal sealed class Smoke(AppHost app, string? only = null) : ISmokeDriver
             case 3 when _frame == 120:
                 Shot("modules");
                 if (only != null) _moduleIndex = Array.FindIndex(Modules, m => m.Module == only);
+                app.TestSensOverride = _sens;
                 app.Go(Modules[_moduleIndex].Create(app));
                 _stage = 4;
                 _frame = 0;
@@ -179,6 +196,13 @@ internal sealed class Smoke(AppHost app, string? only = null) : ISmokeDriver
             pass = measured.Count == expected && hits == measured.Count && scopedOk;
         }
         pass &= events > 0;
+        // 指定靈敏度：一般模組的 trial.sens 應等於指定值（開鏡測試記錄的是等效靈敏度，另外檢查 notes）
+        var expectSens = app.TestSensOverride ?? app.Baseline!.Sens;
+        var trialSens = module == "scoped"
+            ? Reanalysis.Num(app.Db(db => db.GetSessionHeader(sessionId))?.Notes, "baseline_sens")
+            : trials.FirstOrDefault()?.Sens ?? double.NaN;
+        pass &= Math.Abs(trialSens - expectSens) < 1e-6;
+        detail += $", sens {trialSens:0.###} (expected {expectSens:0.###})";
         _allPass &= pass;
         _report.Add($"{module}: session {sessionId}, trials {trials.Count}, valid measured {measured.Count}/{expected}, raw events {events}, " +
                     $"invalid [{string.Join(",", trials.Where(t => !t.Valid).Select(t => t.InvalidReason))}], {detail} => {(pass ? "PASS" : "FAIL")}");

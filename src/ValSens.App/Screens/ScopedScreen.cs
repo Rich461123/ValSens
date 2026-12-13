@@ -119,7 +119,7 @@ internal sealed class ScopedScreen : TestScreenBase
     protected override string Title => L.T("開鏡甩槍");
     protected override double Zoom => ScopedModel.OperatorZoom;
     protected override string? SessionNotes => string.Create(CultureInfo.InvariantCulture,
-        $"{{\"hip_cm\":{_cal.HipCm:0.###},\"scoped_cm\":{_cal.ScopedCm:0.###},\"multiplier\":{_cal.Multiplier:0.###},\"baseline_sens\":{App.Baseline!.Sens:0.######},\"dpi\":{App.Baseline!.Dpi:0.##}}}");
+        $"{{\"hip_cm\":{_cal.HipCm:0.###},\"scoped_cm\":{_cal.ScopedCm:0.###},\"multiplier\":{_cal.Multiplier:0.###},\"baseline_sens\":{App.TestSens:0.######},\"dpi\":{App.Baseline!.Dpi:0.##}}}");
     protected override string IntroText =>
         L.F("五個候選倍率（以代號 A–E 顯示）各測兩組，共 {0} 組，每組 2 題暖身 + {1} 題。畫面放大 {2}×，模擬 Operator / Marshal 開鏡。\n", ScopedPlan.Sets, ScopedPlan.MeasuredPerSet, ScopedModel.OperatorZoom) +
         L.T("每組開始前可以休息；換組後倍率會改變，前兩題是讓你適應的暖身。\n\n") + ModuleGuide.Scoped.Text;
@@ -144,14 +144,14 @@ internal sealed class ScopedScreen : TestScreenBase
         _set++;
         if (_set >= _order.Count)
         {
-            App.Look.Sens = App.Baseline!.Sens;
+            App.Look.Sens = App.TestSens;
             Finish();
             return;
         }
         var b = App.Baseline!;
         var cand = _order[_set];
         var mult = ScopedPlan.Multiplier(b.ScopedMultiplier, cand);
-        var eff = ScopedModel.EffectiveSens(b.Sens, _cal.K, mult);
+        var eff = ScopedModel.EffectiveSens(App.TestSens, _cal.K, mult);
         App.Look.Sens = eff;
         App.Look.Reset();
         var ctx = new DrillContext(App, b.Dpi, eff, b.PollingRateHz, SessionId, BlockId, Seed);

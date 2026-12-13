@@ -35,7 +35,7 @@ internal abstract class TestScreenBase : IScreen
     {
         App = app;
         Seed = Environment.TickCount & 0x7FFFFFFF;
-        app.Look.Sens = app.Baseline!.Sens;
+        app.Look.Sens = app.TestSens;
     }
 
     // ------------------------------------------------------------ 子類別實作
@@ -85,8 +85,14 @@ internal abstract class TestScreenBase : IScreen
                 if (Raylib.IsKeyPressed(KeyboardKey.Space) && App.Focused) Resume(now);
                 return;
             case Phase.Done:
-                if (Raylib.IsKeyPressed(KeyboardKey.Space) || Raylib.IsKeyPressed(KeyboardKey.Enter))
+                // 依序測試全部：空白鍵進下一項，R 看這一項的結果（會結束依序測試）
+                if (App.TestQueue.Count > 0 && Raylib.IsKeyPressed(KeyboardKey.R))
+                {
+                    App.TestQueue.Clear();
                     App.Go(new ResultsScreen(App, SessionId, Module));
+                }
+                else if (Raylib.IsKeyPressed(KeyboardKey.Space) || Raylib.IsKeyPressed(KeyboardKey.Enter))
+                    App.Go(App.TestQueue.Count > 0 ? App.TestQueue.Dequeue()(App) : new ResultsScreen(App, SessionId, Module));
                 return;
         }
         if (!App.Focused)
@@ -112,7 +118,7 @@ internal abstract class TestScreenBase : IScreen
                 RefreshRateHz = Raylib.GetMonitorRefreshRate(Raylib.GetCurrentMonitor()),
                 Notes = SessionNotes,
             });
-            var sensId = db.GetOrCreateSensitivityProfile(App.Profile!.Id, b.Dpi, b.Sens, isBaseline: true);
+            var sensId = db.GetOrCreateSensitivityProfile(App.Profile!.Id, b.Dpi, App.TestSens, isBaseline: App.TestSensOverride == null);
             BlockId = db.InsertBlock(SessionId, sensId, Module, 0, null, false);
         });
         Log.Info($"開始 {Module} 測試 session {SessionId} seed {Seed} quality {quality}");
@@ -181,7 +187,8 @@ internal abstract class TestScreenBase : IScreen
 
         var s = Gui.S;
         var b = App.Baseline!;
-        Gui.Text($"{Title} · DPI {b.Dpi:0} · Sens {b.Sens:0.###} · eDPI {b.Edpi:0}", 30 * s, 24 * s, Gui.Body, Theme.Muted);
+        Gui.Text($"{Title} · DPI {b.Dpi:0} · Sens {App.TestSens:0.###} · eDPI {Core.Math.SensitivityModel.Edpi(b.Dpi, App.TestSens):0}" + (App.TestSensOverride != null ? L.T("（指定靈敏度）") : ""),
+            30 * s, 24 * s, Gui.Body, App.TestSensOverride != null ? Theme.Cyan : Theme.Muted);
         Gui.TextRight($"{MeasuredDone} / {MeasuredTotal}", AppHost.W - 30 * s, 24 * s, Gui.Large, Theme.Text);
         Gui.TextRight($"{Raylib.GetFPS()} FPS · {Gui.F(App.RecentHz, "0")} Hz", AppHost.W - 30 * s, 76 * s, Gui.Small, Theme.Muted);
         if (Stage == Phase.Paused)
@@ -209,7 +216,11 @@ internal abstract class TestScreenBase : IScreen
             var b = App.Baseline!;
             // 說明文字放不下時縮小字級，留空間給底下的「按空白鍵開始」
             ty += Gui.WrappedFit(
-                L.F("使用你目前的設定（DPI {0:0} × Sens {1:0.###}）。\n\n", b.Dpi, b.Sens) + IntroText +
+                (App.TestSensOverride is { } ov
+                    ? L.F("使用指定靈敏度（DPI {0:0} × Sens {1:0.###}，基準為 {2:0.###}）。\n\n", b.Dpi, ov, b.Sens)
+                    : L.F("使用你目前的設定（DPI {0:0} × Sens {1:0.###}）。\n\n", b.Dpi, b.Sens)) +
+                (App.TestQueueTotal > 0 && App.TestQueue.Count + 1 <= App.TestQueueTotal
+                    ? L.F("依序測試全部：第 {0} / {1} 項。\n\n", App.TestQueueTotal - App.TestQueue.Count, App.TestQueueTotal) : "") + IntroText +
                 L.T("\n\n測試中滑鼠游標會被鎖在視窗中央並隱藏，Esc 可隨時離開；視窗失去焦點會自動暫停。") +
                 (App.CurrentQuality() == InputQuality.VerifiedRaw ? "" : L.T("\n提示：尚未完成 DPI 尺量校準，本次輸入品質會記為「未校準」。")),
                 tx, ty, w - 80 * s, y + 720 * s - 110 * s - ty, Gui.Body, Theme.Text);
@@ -220,7 +231,9 @@ internal abstract class TestScreenBase : IScreen
         {
             Gui.Text(L.F("{0}：完成", Title), tx, ty, Gui.Large, Theme.Good);
             ty += 70 * s;
-            Gui.Wrapped(DoneText + L.T("\n\n按空白鍵查看結果。"), tx, ty, w - 80 * s, Gui.Body, Theme.Text);
+            Gui.Wrapped(DoneText + (App.TestQueue.Count > 0
+                ? L.F("\n\n按空白鍵繼續下一項（還有 {0} 項）；按 R 結束依序測試並查看這一項的結果。", App.TestQueue.Count)
+                : L.T("\n\n按空白鍵查看結果。")), tx, ty, w - 80 * s, Gui.Body, Theme.Text);
         }
     }
 

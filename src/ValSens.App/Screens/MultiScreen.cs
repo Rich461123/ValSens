@@ -27,7 +27,7 @@ internal sealed class MultiScreen : TestScreenBase
     protected override void OnStart(long now)
     {
         var b = App.Baseline!;
-        _drill = new MultiDrill(new DrillContext(App, b.Dpi, b.Sens, b.PollingRateHz, SessionId, BlockId, Seed), _plan);
+        _drill = new MultiDrill(new DrillContext(App, b.Dpi, App.TestSens, b.PollingRateHz, SessionId, BlockId, Seed), _plan);
         _drill.Start(now);
     }
 
