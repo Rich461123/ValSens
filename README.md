@@ -12,7 +12,16 @@ ValSens finds the VALORANT sensitivity that suits *you*, using your own mouse in
 - Every raw input event is stored permanently (SQLite), so results are always re-analysed from raw data when the analysis improves.
 - UI languages: 繁體中文, English, 简体中文, 日本語, 한국어, Español, Português (Brasil), Русский.
 
-## Getting started
+## Download and use (no development tools needed)
+
+1. Open the [Releases](../../releases) page and download the latest `ValSens-<version>-win-x64.zip`.
+2. Extract it to any folder, for example `D:\ValSens\` (avoid `Program Files`, the app writes its data next to itself).
+3. Run `ValSens.exe`. No installer and no .NET installation are needed. Windows SmartScreen may warn because the file is not code-signed: choose *More info → Run anyway*.
+4. Your data is stored in the `data\` folder next to `ValSens.exe`. Keep this folder when you update: extract the new version and copy the old `data\` folder into it.
+
+Press **Esc** to go back; the main menu explains each step. To uninstall, delete the folder.
+
+## Build from source
 
 ```powershell
 .\setup.ps1   # once: downloads a portable .NET 10 SDK into .tools\ (no admin rights, nothing installed system-wide)
@@ -121,4 +130,17 @@ docs/                        research and design notes (Traditional Chinese)
 web-prototype/               Phase 1 browser prototype (reference only; the browser is not equivalent to native input)
 ```
 
+### Contributing
+
+Issues and pull requests are welcome, especially:
+
+- translations: edit `src/ValSens.Core/Localization/strings.tsv` (or test your changes without rebuilding through `lang\strings.tsv` next to the exe), then run `--smoke view` to check the layout;
+- new test modules or analysis improvements, with xUnit tests for any change to the math or statistics.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please keep the project's rules: no game memory access, no injection, no automatic changes to game settings, no claims that results guarantee in-game performance.
+
 Dependencies: [Raylib-cs](https://github.com/ChrisDill/Raylib-cs), [Microsoft.Data.Sqlite](https://www.nuget.org/packages/Microsoft.Data.Sqlite), xUnit.
+
+## License
+
+[MIT](LICENSE)

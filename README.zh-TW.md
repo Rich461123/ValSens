@@ -12,7 +12,16 @@
 - 每一筆原始輸入都永久保存（SQLite），分析方法改進後舊資料也會重新分析。
 - 介面語言：繁體中文、English、简体中文、日本語、한국어、Español、Português (Brasil)、Русский。
 
-## 開始使用
+## 下載與使用（不需要任何開發工具）
+
+1. 到 [Releases](../../releases) 頁面下載最新的 `ValSens-<版本>-win-x64.zip`。
+2. 解壓縮到任意資料夾，例如 `D:\ValSens\`（不要放在 `Program Files`，程式會在自己旁邊寫入資料）。
+3. 執行 `ValSens.exe`。不需要安裝，也不需要另外裝 .NET。檔案沒有數位簽章，Windows SmartScreen 可能會跳警告：按「其他資訊 → 仍要執行」。
+4. 資料存在 `ValSens.exe` 旁邊的 `data\` 資料夾。更新版本時：解壓新版後，把舊的 `data\` 資料夾複製過去即可。
+
+按 **Esc** 返回上一頁；主選單會依序說明每個步驟。要移除時直接刪除資料夾。
+
+## 從原始碼建置
 
 ```powershell
 .\setup.ps1   # 第一次：把可攜式 .NET 10 SDK 下載到 .tools\（不需管理員權限、不安裝到系統）
@@ -89,3 +98,16 @@ ValSens.exe --data <資料夾> --smoke view       # 截圖所有畫面並自動�
 ```
 
 `dev.ps1` 讓 .NET / NuGet / MSBuild 只使用 `.tools\` 內的可攜式 SDK，環境變數只在指令執行期間生效；刪除 `.tools\` 即完整移除。
+
+### 參與開發
+
+歡迎提出 Issue 與 Pull Request，特別是：
+
+- 翻譯：修改 `src/ValSens.Core/Localization/strings.tsv`（也可以把 `lang\strings.tsv` 放在 exe 旁邊，免重新建置直接測試），再用 `--smoke view` 檢查排版；
+- 新測試模組或分析改進：動到數學或統計的地方請附 xUnit 測試。
+
+詳見 [CONTRIBUTING.md](CONTRIBUTING.md)。請遵守本專案原則：不讀寫遊戲記憶體、不注入、不自動修改遊戲設定、不宣稱結果保證實戰表現。
+
+## 授權
+
+[MIT](LICENSE)
