@@ -47,10 +47,11 @@ internal static unsafe partial class Win32
     [LibraryImport("user32.dll")]
     private static partial uint SendInput(uint count, Input* inputs, int size);
 
-    public static void InjectMouse(int dx, int dy, uint flags = 0x0001)
+    /// <summary>注入一筆滑鼠輸入（只給 --smoke 用）。回傳 false 表示系統拒絕（例如反作弊程式執行中會擋下模擬輸入）。</summary>
+    public static bool InjectMouse(int dx, int dy, uint flags = 0x0001)
     {
         var input = new Input { Type = 0, Mouse = new MouseInput { Dx = dx, Dy = dy, Flags = flags } };
-        _ = SendInput(1, &input, sizeof(Input));
+        return SendInput(1, &input, sizeof(Input)) == 1;
     }
 
     public const uint MouseLeftDown = 0x0002;

@@ -150,14 +150,21 @@ internal sealed class Smoke : ISmokeDriver
                 _activeShots++;
                 Shot($"{t.Module}_active");
             }
-            Win32.InjectMouse(Math.Clamp(dx, -40, 40), Math.Clamp(dy, -40, 40));
+            if (!Win32.InjectMouse(Math.Clamp(dx, -40, 40), Math.Clamp(dy, -40, 40))) { Blocked(); return; }
             _settleUntilUs = now + 60_000;
             return;
         }
         if (!t.WantsClick || now < _settleUntilUs) return;
-        Win32.InjectMouse(0, 0, Win32.MouseLeftDown);
-        Win32.InjectMouse(0, 0, Win32.MouseLeftUp);
+        if (!Win32.InjectMouse(0, 0, Win32.MouseLeftDown) || !Win32.InjectMouse(0, 0, Win32.MouseLeftUp)) { Blocked(); return; }
         _clickedToken = t.Token;
+    }
+
+    /// <summary>系統拒絕模擬輸入（VALORANT / Vanguard 執行中就會這樣）：直接結束並說明，不要空等逾時。</summary>
+    private void Blocked()
+    {
+        _report.Add("SendInput blocked: Windows rejected simulated mouse input. Close VALORANT (Vanguard blocks injected input while the game runs) and run the smoke test again.");
+        _allPass = false;
+        Finished = true;
     }
 
     private void Verify(string module, long sessionId, int expected)
