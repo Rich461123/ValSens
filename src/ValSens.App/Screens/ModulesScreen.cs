@@ -17,6 +17,7 @@ internal sealed class ModulesScreen : IScreen
         new("micro", L.T("微調"), L.T("0.2°–3° 的小目標、任意方向，測細微控制。"), L.T("約 1.5 分鐘"), a => new TargetTestScreen(a, TargetModule.Micro)),
         new("tracking", L.T("追蹤"), L.T("左右急停變速的移動目標，測跟槍。跟不上可調慢。"), L.T("約 1 分鐘"), a => new TrackingScreen(a)),
         new("limits", L.T("上下限檢查"), L.T("持槍抖動與 180° 轉身：找出適合你的靈敏度範圍，最佳化前先做。"), L.T("約 1.5 分鐘"), a => new LimitsScreen(a)),
+        new("scoped", L.T("開鏡甩槍"), L.T("Operator / Marshal 開鏡後的甩槍：比較五個開鏡倍率，找出最適合你的。需要先在遊戲中量一次。"), L.T("約 4 分鐘"), a => new ScopedSetupScreen(a)),
     ];
 
     private static Entry[] Scenario =>

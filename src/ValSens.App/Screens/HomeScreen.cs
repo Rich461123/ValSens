@@ -11,6 +11,7 @@ internal sealed class HomeScreen(AppHost app) : IScreen
     private readonly Data.SessionInfo? _unfinished = OptimizationRun.FindUnfinished(app);
     private readonly Data.SessionInfo? _completed = OptimizationRun.FindLatestCompleted(app);
     private readonly (double Sens, string? Confidence)? _latestRec = LatestRecommendation(app);
+    private readonly Core.Analysis.ScopedResult? _scoped = Reanalysis.LatestScoped(app);
 
     private static (double, string?)? LatestRecommendation(AppHost app)
     {
@@ -88,7 +89,7 @@ internal sealed class HomeScreen(AppHost app) : IScreen
         var ty = panel.Y + 24 * s;
         var tx = panel.X + 28 * s;
         // 標籤欄寬依最長的標籤（各語言長度差很多）
-        string[] rowLabels = [L.T("cm/360°（實測 DPI）"), L.T("cm/360°（標示 DPI）"), L.T("基準 DPI × Sens"), L.T("建議使用 Sens"), L.T("滑鼠回報率（即時）"), L.T("設定檔"), L.T("輸入品質"), L.T("靈敏度最佳化")];
+        string[] rowLabels = [L.T("cm/360°（實測 DPI）"), L.T("cm/360°（標示 DPI）"), L.T("基準 DPI × Sens"), L.T("建議使用 Sens"), L.T("滑鼠回報率（即時）"), L.T("設定檔"), L.T("輸入品質"), L.T("靈敏度最佳化"), L.T("建議開鏡倍率")];
         var labelW = Math.Max(260 * s, rowLabels.Max(l => Gui.Measure(l, Gui.Body).X) + 30 * s);
         void Row(string k, string v, Color c)
         {
@@ -112,6 +113,9 @@ internal sealed class HomeScreen(AppHost app) : IScreen
             Row(L.T("建議使用 Sens"), L.F("{0:0.###}（信心：{1}）", rec.Sens, Planner.ConfidenceLabel(rec.Confidence)), Theme.Accent);
         else if (_unfinished != null)
             Row(L.T("靈敏度最佳化"), L.T("進行中，可接續"), Theme.Cyan);
+        // 開鏡倍率換算到「建議使用」的靈敏度（沒有建議時用目前基準）
+        if (_scoped != null && app.Baseline is { } bs)
+            Row(L.T("建議開鏡倍率"), $"{_scoped.MultiplierAt(bs.Dpi, _latestRec?.Sens ?? bs.Sens):0.###}", Theme.Accent);
 
         var q = app.CurrentQuality();
         Row(L.T("輸入品質"), q switch

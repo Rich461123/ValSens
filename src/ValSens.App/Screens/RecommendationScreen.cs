@@ -18,6 +18,8 @@ internal sealed class RecommendationScreen : IScreen
     private readonly List<CandidateResult> _cands;
     private readonly RoundSummary _summary;
     private readonly DriftAnalysis _drift;
+    /// <summary>最近一次開鏡甩槍的結果：腰射靈敏度改變時，開鏡倍率依「開鏡轉一圈的距離」換算。</summary>
+    private readonly Core.Analysis.ScopedResult? _scoped;
     private int _tab;
     private static string[] Columns => ["sens", .. ModuleScores.Names, L.T("組")];
 
@@ -29,6 +31,7 @@ internal sealed class RecommendationScreen : IScreen
         _recs = recs ?? (_cands.Count >= 1 ? Planner.Recommend(_run.Context, _run.Done) : []);
         _summary = Planner.Summarize(OptStage.Validation, _run.Context, _run.Done);
         _drift = _run.Drift();
+        _scoped = Reanalysis.LatestScoped(app);
     }
 
     /// <summary>最佳化尚未完成：結果是暫定的（沒有經過盲測驗證）。</summary>
@@ -70,7 +73,7 @@ internal sealed class RecommendationScreen : IScreen
 
         // 三層建議卡：① 測試中表現最好 ② 依全部結果推算的最佳點 ③ 依表現觀察、建議實際使用
         var cardW = (w - 40 * s) / 3;
-        var cardH = (_app.MeasuredDpi != null ? 350 : 316) * s;
+        var cardH = ((_app.MeasuredDpi != null ? 350 : 316) + (_scoped != null ? 34 : 0)) * s;
         string[] kinds = ["overall", "model", "practical"];
         string[] titles = [L.T("① 測試表現最佳"), L.T("② 綜合推算（加減後）"), L.T("③ 建議實際使用")];
         for (var i = 0; i < 3; i++)
@@ -136,6 +139,11 @@ internal sealed class RecommendationScreen : IScreen
         }
         Gui.Text(L.F("相近範圍 {0:0.###}–{1:0.###}", r.RangeLow, r.RangeHigh), tx, ty, Gui.Small, Theme.Text);
         ty += 34 * s;
+        if (_scoped != null)
+        {
+            Gui.TextFit(L.F("開鏡倍率 {0:0.###}（開鏡 {1:0.0} cm/360°）", _scoped.MultiplierAt(_run.Dpi, r.Sens), _scoped.RecommendedScopedCm), tx, ty, rect.Width - 52 * s, Gui.Small, Theme.Text);
+            ty += 34 * s;
+        }
         Gui.Text(Provisional ? L.F("信心：暫定（目前資料：{0}）", Planner.ConfidenceLabel(r.Confidence)) : L.F("信心：{0}", Planner.ConfidenceLabel(r.Confidence)), tx, ty, Gui.Small, r.Confidence.StartsWith('高') ? Theme.Good : r.Confidence.StartsWith('中') ? Theme.Text : Theme.Warn);
     }
 
@@ -290,6 +298,9 @@ internal sealed class RecommendationScreen : IScreen
         var overall = _recs.FirstOrDefault(r => r.Kind == "practical") ?? _recs[0];
         Gui.WrappedFit(
             L.F("• 本工具不會修改遊戲設定。若要嘗試，請自行在 VALORANT 設定 → 一般 → 滑鼠靈敏度輸入 {0:0.###}（③ 建議使用；DPI 維持 {1:0}）。\n", overall.Sens, _run.Dpi) +
+            (_scoped != null
+                ? L.F("• 開鏡倍率：改用 {0:0.###} 時，開鏡倍率請改為 {1:0.###}，開鏡手感（{2:0.0} cm/360°）才會和開鏡甩槍測出的建議一致。每張卡片都列出對應的倍率。\n", overall.Sens, _scoped.MultiplierAt(_run.Dpi, overall.Sens), _scoped.RecommendedScopedCm)
+                : L.T("• 開鏡倍率：腰射靈敏度改變後，開鏡的手感也會跟著改變。做一次「開鏡甩槍」測試，這裡就會列出每個建議對應的開鏡倍率。\n")) +
             L.T("• 三層建議怎麼選：① 是這次測試中分數最高的；② 是把所有候選的分數連成曲線後推算的頂點（可能落在兩個測過的值之間）；") +
             L.T("③ 是在表現相近的候選中，挑過頭 / 不足最少、一次到位最多、點擊偏移最小、分數最穩定、而且離原始最近的值。不確定就用 ③。\n") +
             L.T("• 熱身 / 疲勞：原始靈敏度會在不同時間重測多次；如果分數隨時間明顯上升或下降，各候選分數會依測試時間校正，避免先測或後測的候選吃虧。\n") +

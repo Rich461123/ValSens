@@ -49,6 +49,11 @@ internal sealed record ModuleGuide(string Name, string Focus, string Scoring, st
         L.T("不計分。抖動以 counts（滑鼠回報的物理距離）計算，換算到各靈敏度；上限 = 抖動 + 點擊帶動不超過 0.1°。轉身有 25% 以上要提起滑鼠時，以提起前的移動距離當可用空間，下限 = 轉 180° 剛好用完這段距離。"),
         L.T("用平常的握法。持槍時自然握著不要刻意出力；轉身時用平常被繞後的方式，不要為了測試刻意不提滑鼠。"));
 
+    public static ModuleGuide Scoped => new(L.T("開鏡甩槍"),
+        L.T("找出最適合你的開鏡倍率（Operator / Marshal）：開鏡後畫面放大，同樣的倍率可能讓小幅度甩槍太快或太慢。"),
+        L.T("五個候選倍率（目前的 0.7×–1.42×）各測兩組，順序打亂後再反向，抵銷熱身與疲勞。每題一半看準度、一半看用時；最佳候選比目前倍率高出 2 個標準誤以上才建議更改。"),
+        L.T("像用狙擊槍架點一樣：開鏡後把準心甩到目標上立刻點擊。不知道目前是哪個倍率，照平常的節奏打就好。"));
+
     public static readonly ModuleGuide[] Battery = [Flick, Micro, Precision, Tracking];
 
     public string Text => L.F("重點：{0}\n計分：{1}\n要求：{2}", Focus, Scoring, Goal);

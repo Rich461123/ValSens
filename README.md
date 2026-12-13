@@ -44,6 +44,7 @@ If you already have the .NET 10 SDK installed you can also run `dotnet run --pro
 | Basic | Flick | 3°–90° targets: distance judgement of the first flick and correction | ~2 min |
 | Basic | Micro | 0.2°–3° targets in any direction: fine control | ~1.5 min |
 | Basic | Limits check | Hand jitter and click push while holding still (sets the upper limit), and whether 120°–180° turns need a mouse lift (sets the lower limit). Not scored; limits the optimization search range | ~1.5 min |
+| Basic | Scoped flick | Flicks with a 2.5× zoomed view (Operator / Marshal) at five scoped multipliers to find the one that suits you. Needs one in-game measurement first (see below) | ~4 min |
 | Basic | Tracking | Strafing target with stops and speed changes (slow / medium / fast, up to 12 / 18 / 30°/s) | ~1 min |
 | Scenario | Pre-aim | Corner peeks: how far the crosshair is from the head when the enemy appears, and reaction time | ~2 min |
 | Scenario | One-step / two-step aim | Humanoid target, headshots only: can you land on the head directly, and how long does correcting take | ~1.5 min |
@@ -94,6 +95,15 @@ Each set uses one candidate sensitivity: flick 18 (+3 adaptation), micro 12, sma
 - **Click drift**: crosshair movement in the last 40 ms before the click, counted only when you had already stopped (path ≤ 15% of target radius from 120 to 40 ms before). Shown as % of target radius; "pushed out" = on target 40 ms before the click but off target when it fired.
 - **Warm-up / fatigue in a single test**: accuracy of the first third vs the last third of trials (Welch SE, significant at > 2 SE).
 - **Multi-target**: all-killed rate, double / triple kill time, transfer time vs first shot, transfer one-step rate, misses per kill.
+
+## Scoped multiplier
+
+Riot has not published how scoped sensitivity is converted, and third-party sites disagree, so ValSens does not use any formula from the web. Instead:
+
+1. **In-game measurement**: in the Range with the Operator, measure how many cm of mouse movement turn a full circle, once hipfire and once scoped (first zoom). Only the ratio is used: scoped degrees per count = hipfire degrees per count × (hipfire cm ÷ scoped cm). Using the same ruler for both cancels most ruler and DPI error. The hipfire value is also checked against theory; a difference above 10% triggers a warning.
+2. **Test**: five candidates at 0.7× / 0.84× / 1.00× / 1.19× / 1.42× your current multiplier, two sets each (2 warm-up + 6 targets at 2°–18°), in a shuffled then reversed order to cancel warm-up and fatigue. The view is zoomed 2.5× (the Operator's listed zoom; this only affects the picture, not the conversion). Candidates are shown as codes A–E.
+3. **Recommendation**: each target scores half accuracy and half time (time-outs score 0). A change is suggested only if the best candidate beats your current multiplier by more than 2 standard errors; if a quadratic fit over log(multiplier) peaks next to the best candidate, the peak is used.
+4. **Linked to the sensitivity recommendation**: the result is stored as *scoped cm/360°* (the physical feel), not as a multiplier. Every sensitivity recommendation card, the usage tab and the home screen show the multiplier that keeps that scoped feel at that sensitivity, so changing your hipfire sensitivity never silently changes your scoped aim.
 
 ## Languages and translations
 

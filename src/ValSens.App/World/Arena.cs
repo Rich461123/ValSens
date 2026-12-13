@@ -18,12 +18,18 @@ internal static class Arena
     public const double MinTargetPitchDeg = -3.0;
     private const float PillarRing = 34f;
 
+    /// <summary>畫面放大倍數（開鏡測試時 &gt; 1）。由 TestScreenBase 在每一幀設定，畫完後恢復為 1。</summary>
+    public static double Zoom { get; set; } = 1;
+
+    /// <summary>目前的垂直 FOV（考慮開鏡放大）。</summary>
+    public static double Vfov => Zoom == 1 ? Projection.ValorantVfov : Core.Analysis.ScopedModel.ZoomedVfov(Projection.ValorantVfov, Zoom);
+
     public static Camera3D Camera(Look look) => new()
     {
         Position = Eye,
         Target = Eye + look.Forward,
         Up = Vector3.UnitY,
-        FovY = (float)Projection.ValorantVfov,
+        FovY = (float)Vfov,
         Projection = CameraProjection.Perspective,
     };
 
@@ -84,7 +90,21 @@ internal static class Arena
 
     /// <summary>準心正中央附近一個角度對應的像素數（垂直 FOV 固定）。</summary>
     public static double AngleToPixels(double deg, int screenHeight)
-        => screenHeight / 2.0 / Math.Tan(Projection.ValorantVfov / 2 * Math.PI / 180) * Math.Tan(deg * Math.PI / 180);
+        => screenHeight / 2.0 / Math.Tan(Vfov / 2 * Math.PI / 180) * Math.Tan(deg * Math.PI / 180);
+
+    /// <summary>開鏡遮罩：圓形視野以外塗黑，加上細十字線。</summary>
+    public static void DrawScopeOverlay(int w, int h)
+    {
+        var c = new Vector2(w / 2f, h / 2f);
+        var r = h * 0.47f;
+        Raylib.DrawRing(c, r, Math.Max(w, h), 0, 360, 96, Color.Black);
+        Raylib.DrawRingLines(c, r, r, 0, 360, 96, new Color(60, 60, 60, 255));
+        var line = new Color(0, 0, 0, 200);
+        Raylib.DrawLineEx(new Vector2(c.X - r, c.Y), new Vector2(c.X - 14, c.Y), 1.5f, line);
+        Raylib.DrawLineEx(new Vector2(c.X + 14, c.Y), new Vector2(c.X + r, c.Y), 1.5f, line);
+        Raylib.DrawLineEx(new Vector2(c.X, c.Y - r), new Vector2(c.X, c.Y - 14), 1.5f, line);
+        Raylib.DrawLineEx(new Vector2(c.X, c.Y + 14), new Vector2(c.X, c.Y + r), 1.5f, line);
+    }
 
     /// <summary>
     /// 依使用者設定畫準心。像素以 1080p 為基準等比例縮放。

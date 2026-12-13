@@ -64,6 +64,7 @@ zh-TW	en	zh-CN	ja	ko	es	pt-BR	ru
 大角度轉身	Large turns	大角度转身	大きな振り向き	큰 각도 회전	Giros amplios	Giros amplos	Большие развороты
 目標出現在背後（120°–180°），畫面邊緣有箭頭指示方向。用你平常被繞後時的方式轉過去點擊。	The target appears behind you (120°–180°); an arrow at the screen edge shows the direction. Turn and click the way you normally react to being flanked. 	目标出现在背後（120°–180°），画面边缘有箭头指示方向。用你平常被绕後时的方式转过去点击。					
 轉身	turn	转身	振り向き	회전	giro	giro	разворот
+開鏡甩槍	Scoped flick	开镜甩枪	スコープフリック	스코프 플릭	Flick con mira	Flick com mira	Флик в прицеле
 快速定位	Speed aim		スピードエイム	빠른 조준	Apuntado rápido	Mira rápida	Быстрое наведение
 \n\n目標是頭部大小的圓點，只出現一小段時間就消失；時間會依你的表現自動調整。	\n\nThe target is a head-sized dot that disappears after a short time; the time adapts to your performance. 	\n\n目标是头部大小的圆点，只出现一小段时间就消失；时间会依你的表现自动调整。					
 完成 {0} 個有效目標（補測 {1} 次）。	{0} valid targets done ({1} retakes). 	完成 {0} 个有效目标（补测 {1} 次）。	有効ターゲット {0} 個完了（再テスト {1} 回）。	유효 타깃 {0}개 완료(재측정 {1}회). 	{0} objetivos válidos completados ({1} repeticiones). 	{0} alvos válidos concluídos ({1} repetições). 	Действительных целей: {0} (повторов: {1}). 
@@ -148,6 +149,7 @@ cm/360°（標示 DPI）	cm/360° (labelled DPI)	cm/360°（标示 DPI）	cm/360
 設定檔	Profile	配置文件	プロファイル	프로필	Perfil	Perfil	Профиль
 輸入品質	Input quality	输入质量	入力品質	입력 품질	Calidad de entrada	Qualidade da entrada	Качество ввода
 靈敏度最佳化	Sensitivity optimization	灵敏度最佳化	感度の最適化	감도 최적화	Optimización de sensibilidad	Otimização de sensibilidade	Оптимизация чувствительности
+建議開鏡倍率	Suggested scoped multiplier	建议开镜倍率	推奨スコープ倍率	추천 스코프 배율	Multiplicador con mira sugerido	Multiplicador com mira sugerido	Рекомендуемый множитель прицела
 目前狀態	Current status	目前状态	現在の状態	현재 상태	Estado actual	Status atual	Текущее состояние
 {0:0.0} cm（約 {1:0} DPI）	{0:0.0} cm (about {1:0} DPI)	{0:0.0} cm（约 {1:0} DPI）	{0:0.0} cm（約 {1:0} DPI）	{0:0.0} cm(약 {1:0} DPI)	{0:0.0} cm (unos {1:0} DPI)	{0:0.0} cm (cerca de {1:0} DPI)	{0:0.0} см (около {1:0} DPI)
 尚未建立 — 請先完成步驟 1	Not created yet — complete step 1 first	尚未建立 — 请先完成步骤 1	未作成 — まずステップ 1 を完了してください	아직 없음 — 먼저 1단계를 완료하세요	Aún no creado — completa primero el paso 1	Ainda não criado — conclua primeiro a etapa 1	Ещё не создано — сначала выполните шаг 1
@@ -171,6 +173,8 @@ Raw Input · DPI 未校準	Raw Input · DPI not calibrated	Raw Input · DPI 未�
 約 1 分鐘	About 1 min	约 1 分钟	約 1 分	약 1분	Unos 1 min	Cerca de 1 min	Около 1 мин
 上下限檢查	Limits check	上下限检查	上限・下限チェック	상한·하한 검사	Comprobación de límites	Verificação de limites	Проверка границ
 持槍抖動與 180° 轉身：找出適合你的靈敏度範圍，最佳化前先做。	Hand jitter and 180° turns: finds the sensitivity range that suits you. Do it before optimizing. 	持枪抖动与 180° 转身：找出适合你的灵敏度范围，最佳化前先做。	手のブレと 180° 振り向き：自分に合う感度の範囲を調べます。最適化の前に実施してください。	손 떨림과 180° 회전: 나에게 맞는 감도 범위를 찾습니다. 최적화 전에 먼저 하세요. 	Temblor de la mano y giros de 180°: encuentra tu rango de sensibilidad. Hazlo antes de optimizar. 	Tremor da mão e giros de 180°: encontra sua faixa de sensibilidade. Faça antes de otimizar. 	Дрожание руки и развороты на 180°: подходящий диапазон чувствительности. Пройдите перед оптимизацией. 
+Operator / Marshal 開鏡後的甩槍：比較五個開鏡倍率，找出最適合你的。需要先在遊戲中量一次。	Flicks while scoped (Operator / Marshal): compares five scoped multipliers to find yours. Needs one in-game measurement first. 	Operator / Marshal 开镜後的甩枪：比较五个开镜倍率，找出最适合你的。需要先在游戏中量一次。					
+約 4 分鐘	~4 min	约 4 分钟	約4分	약 4분	~4 min	~4 min	~4 мин
 預瞄	Pre-aim	预瞄	プリエイム	프리에임	Pre-aim	Pre-aim	Преэйм
 牆角預瞄：敵人探出時準心離頭多遠、反應多快。	Corner pre-aim: how far the crosshair is from the head when the enemy peeks, and how fast you react. 	墙角预瞄：敌人探出时准星离头多远、反应多快。					
 人形目標只算爆頭：第一下能否直接到頭、修到頭上要多久。	Humanoid target, headshots only: can you land on the head directly, and how long does correcting take. 	人形目标只算爆头：第一下能否直接到头、修到头上要多久。					
@@ -281,6 +285,7 @@ Esc：先離開　·　空白鍵：繼續	Esc: leave for now　·　Space: conti
 總分 {0}（95% {1}–{2}）	Total {0} (95% {1}–{2})	总分 {0}（95% {1}–{2}）	総合 {0}（95% {1}–{2}）	총점 {0}(95% {1}–{2})	Total {0} (95% {1}–{2})	Total {0} (95% {1}–{2})	Итог {0} (95% {1}–{2})
 （以實測 {0:0} DPI 計：{1:0.0} cm/360°）	(at measured {0:0} DPI: {1:0.0} cm/360°)	（以实测 {0:0} DPI 计：{1:0.0} cm/360°）	（実測 {0:0} DPI で：{1:0.0} cm/360°）	(실측 {0:0} DPI 기준: {1:0.0} cm/360°)	(con {0:0} DPI medidos: {1:0.0} cm/360°)	(com {0:0} DPI medidos: {1:0.0} cm/360°)	(при измеренных {0:0} DPI: {1:0.0} см/360°)
 相近範圍 {0:0.###}–{1:0.###}	Similar range {0:0.###}–{1:0.###}	相近范围 {0:0.###}–{1:0.###}	近い範囲 {0:0.###}–{1:0.###}	비슷한 범위 {0:0.###}–{1:0.###}	Rango similar {0:0.###}–{1:0.###}	Faixa semelhante {0:0.###}–{1:0.###}	Близкий диапазон {0:0.###}–{1:0.###}
+開鏡倍率 {0:0.###}（開鏡 {1:0.0} cm/360°）	Scoped multiplier {0:0.###} (scoped {1:0.0} cm/360°)	开镜倍率 {0:0.###}（开镜 {1:0.0} cm/360°）					
 信心：暫定（目前資料：{0}）	Confidence: provisional (current data: {0})	信心：暂定（目前数据：{0}）	信頼度：暫定（現在のデータ：{0}）	신뢰도: 잠정(현재 데이터: {0})	Confianza: provisional (datos actuales: {0})	Confiança: provisória (dados atuais: {0})	Уверенность: предварительно (текущие данные: {0})
 信心：{0}	Confidence: {0}		信頼度：{0}	신뢰도: {0}	Confianza: {0}	Confiança: {0}	Уверенность: {0}
 總分與 95% 信賴區間（綠 = 整體建議；灰 = 被其他候選在所有模組上超越）	Total score and 95% confidence interval (green = overall recommendation; grey = beaten by another candidate in every module)	总分与 95% 置信区间（绿 = 整体建议；灰 = 被其他候选在所有模组上超越）					
@@ -328,6 +333,8 @@ Esc：先離開　·　空白鍵：繼續	Esc: leave for now　·　Space: conti
 （只測 1 組）	 (only 1 set)	（只测 1 组）	（1 セットのみ）	(1세트만)	 (solo 1 serie)	 (só 1 série)	 (только 1 серия)
 加測一組	Add a set	加测一组	1 セット追加	1세트 추가	Añadir una serie	Adicionar uma série	Добавить серию
 • 本工具不會修改遊戲設定。若要嘗試，請自行在 VALORANT 設定 → 一般 → 滑鼠靈敏度輸入 {0:0.###}（③ 建議使用；DPI 維持 {1:0}）。\n	• This tool never changes game settings. To try it, enter {0:0.###} yourself under VALORANT Settings → General → Mouse sensitivity (③ Recommended; keep DPI at {1:0}).\n	• 本工具不会修改游戏设置。若要尝试，请自行在 VALORANT 设置 → 一般 → 鼠标灵敏度输入 {0:0.###}（③ 建议使用；DPI 维持 {1:0}）。\n					
+• 開鏡倍率：改用 {0:0.###} 時，開鏡倍率請改為 {1:0.###}，開鏡手感（{2:0.0} cm/360°）才會和開鏡甩槍測出的建議一致。每張卡片都列出對應的倍率。\n	• Scoped multiplier: if you switch to {0:0.###}, set the scoped multiplier to {1:0.###} so the scoped feel ({2:0.0} cm/360°) matches the scoped flick result. Each card lists its matching multiplier.\n	• 开镜倍率：改用 {0:0.###} 时，开镜倍率请改为 {1:0.###}，开镜手感（{2:0.0} cm/360°）才会和开镜甩枪测出的建议一致。每张卡片都列出对应的倍率。\n					
+• 開鏡倍率：腰射靈敏度改變後，開鏡的手感也會跟著改變。做一次「開鏡甩槍」測試，這裡就會列出每個建議對應的開鏡倍率。\n	• Scoped multiplier: changing your hipfire sensitivity also changes how scoped aim feels. Run the "Scoped flick" test once and the matching multiplier for each suggestion will be listed here.\n	• 开镜倍率：腰射灵敏度改变後，开镜的手感也会跟着改变。做一次「开镜甩枪」测试，这里就会列出每个建议对应的开镜倍率。\n					
 • 三層建議怎麼選：① 是這次測試中分數最高的；② 是把所有候選的分數連成曲線後推算的頂點（可能落在兩個測過的值之間）；	• Which tier to choose: ① is the highest score in this test; ② is the peak of a curve fitted through all candidates (it may lie between two tested values); 	• 三层建议怎麽选：① 是这次测试中分数最高的；② 是把所有候选的分数连成曲线後推算的顶点（可能落在两个测过的值之间）；					
 ③ 是在表現相近的候選中，挑過頭 / 不足最少、一次到位最多、點擊偏移最小、分數最穩定、而且離原始最近的值。不確定就用 ③。\n	③ is, among candidates with similar performance, the one with the least overshoot / undershoot, the most first-try hits, the least click drift, the most stable scores and the closest to your original. If unsure, use ③.\n	③ 是在表现相近的候选中，挑过头 / 不足最少、一次到位最多、点击偏移最小、分数最稳定、而且离原始最近的值。不确定就用 ③。\n					
 • 熱身 / 疲勞：原始靈敏度會在不同時間重測多次；如果分數隨時間明顯上升或下降，各候選分數會依測試時間校正，避免先測或後測的候選吃虧。\n	• Warm-up / fatigue: your original sensitivity is retested several times. If its score clearly rises or falls over time, every candidate's score is corrected for when it was tested, so candidates tested early or late are not disadvantaged.\n	• 热身 / 疲劳：原始灵敏度会在不同时间重测多次；如果分数随时间明显上升或下降，各候选分数会依测试时间校正，避免先测或後测的候选吃亏。\n					
@@ -338,6 +345,7 @@ Esc：先離開　·　空白鍵：繼續	Esc: leave for now　·　Space: conti
 • 測試場景使用與遊戲相同的換算（counts × sens × 0.07°）和水平 103° 視角，但畫面、目標、壓力都和實戰不同。\n	• The test scene uses the same conversion as the game (counts × sens × 0.07°) and a 103° horizontal FOV, but the visuals, targets and pressure differ from real matches.\n	• 测试场景使用与游戏相同的换算（counts × sens × 0.07°）和水平 103° 视角，但画面、目标、压力都和实战不同。\n					
 • 想更確定：過幾天再做一次最佳化。兩次結果相近，就比較可信。	• To be more certain: run the optimization again in a few days. If both results are close, they are more trustworthy. 	• 想更确定：过几天再做一次最佳化。两次结果相近，就比较可信。					
 上下限	Limits		上限・下限	상한·하한	Límites	Limites	Границы
+開鏡	Scoped	开镜	スコープ	스코프	Mira	Mira	Прицел
 小目標（舊）	Small targets (old)	小目标（旧）	小さいターゲット（旧）	작은 타깃(구)	Objetivos pequeños (antiguo)	Alvos pequenos (antigo)	Маленькие цели (старое)
 A–B 來回（舊）	A–B repeat (old)	A–B 来回（旧）	A–B 往復（旧）	A–B 왕복(구)	Ida y vuelta A–B (antiguo)	Vai e volta A–B (antigo)	Туда-обратно A–B (старое)
 一次定位（舊）	One-step aim (old)	一次定位（旧）	一段エイム（旧）	1단 조준(구)	Apuntado en un paso (antiguo)	Mira em um passo (antigo)	Наведение в один шаг (старое)
@@ -408,6 +416,25 @@ P90 {0:0.00}°，最大 {1:0.00}°	P90 {0:0.00}°, max {1:0.00}°		P90 {0:0.00}�
 Raw Input · 已校準	Raw Input · calibrated	Raw Input · 已校准	Raw Input · 校正済み	Raw Input · 보정됨	Raw Input · calibrado	Raw Input · calibrado	Raw Input · откалибровано
 Raw Input · 未校準	Raw Input · not calibrated	Raw Input · 未校准	Raw Input · 未校正	Raw Input · 미보정	Raw Input · sin calibrar	Raw Input · não calibrado	Raw Input · не откалибровано
 參考等級	Reference level	参考等级	参考レベル	참고 등급	Nivel de referencia	Nível de referência	Справочный уровень
+開鏡甩槍：先在遊戲中量測	Scoped flick: measure in game first	开镜甩枪：先在游戏中量测					
+官方沒有公布開鏡時的靈敏度換算，所以請在 VALORANT 量一次，本工具只用你量到的比例。\n	Riot has not published how scoped sensitivity is converted, so measure it once in VALORANT; this tool only uses the ratio you measure.\n	官方没有公布开镜时的灵敏度换算，所以请在 VALORANT 量一次，本工具只用你量到的比例。\n					
+請確認遊戲內是 DPI {0:0}、靈敏度 {1:0.###}、開鏡倍率 {2:0.###}（與本工具的基準相同）。\n\n	Make sure the game uses DPI {0:0}, sensitivity {1:0.###} and scoped multiplier {2:0.###} (same as this tool's baseline).\n\n	请确认游戏内是 DPI {0:0}、灵敏度 {1:0.###}、开镜倍率 {2:0.###}（与本工具的基准相同）。\n\n					
+1. 進入練習場，拿 Operator，把準心對準一個明顯的地標。\n	1. Go to the Range, take the Operator, and aim at a clear landmark.\n	1. 进入练习场，拿 Operator，把准星对准一个明显的地标。\n					
+2. 滑鼠靠在尺的 0 刻度，慢慢往右移，直到轉完一圈、準心回到同一個地標，記下移動的公分數（腰射）。\n	2. Put the mouse at 0 on a ruler and move slowly right until you have turned a full circle and are back on the landmark. Note the distance in cm (hipfire).\n	2. 鼠标靠在尺的 0 刻度，慢慢往右移，直到转完一圈、准星回到同一个地标，记下移动的公分数（腰射）。\n					
+3. 按右鍵開鏡（第一段），重複一次，記下公分數（開鏡）。距離太長時可以量半圈再乘 2。\n	3. Right-click to scope (first zoom), repeat, and note the cm (scoped). If it is too long, measure half a turn and double it.\n	3. 按右键开镜（第一段），重复一次，记下公分数（开镜）。距离太长时可以量半圈再乘 2。\n					
+參考：依你的設定，腰射理論上約 {0:0.0} cm。兩次用同一把尺，誤差大部分會互相抵消。	For reference, hipfire should be about {0:0.0} cm with your settings. Using the same ruler for both cancels most of the error. 	参考：依你的设置，腰射理论上约 {0:0.0} cm。两次用同一把尺，误差大部分会互相抵消。					
+腰射轉一圈 (cm)	Hipfire 360° (cm)	腰射转一圈 (cm)	腰撃ち 360° (cm)	비조준 360° (cm)	360° sin mira (cm)	360° sem mira (cm)	360° без прицела (см)
+開鏡轉一圈 (cm)	Scoped 360° (cm)	开镜转一圈 (cm)	スコープ 360° (cm)	스코프 360° (cm)	360° con mira (cm)	360° com mira (cm)	360° в прицеле (см)
+開鏡時每 count 轉的角度是腰射的 {0:0.000} 倍；腰射實測與理論差 {1}%。	Scoped turn per count is {0:0.000}× hipfire; measured hipfire differs from theory by {1}%. 	开镜时每 count 转的角度是腰射的 {0:0.000} 倍；腰射实测与理论差 {1}%。					
+腰射的實測與理論差超過 10%，可能量錯或遊戲內設定不同；建議重新量測。	Measured hipfire is more than 10% off theory: a measuring error or different in-game settings. Please measure again. 	腰射的实测与理论差超过 10%，可能量错或游戏内设置不同；建议重新量测。					
+數值不合理：開鏡的距離應該比腰射長（或相近）。請重新量測。	These values don't look right: the scoped distance should be longer than (or close to) hipfire. Please measure again. 	数值不合理：开镜的距离应该比腰射长（或相近）。请重新量测。					
+開始開鏡測試（約 4 分鐘）	Start scoped test (~4 min)	开始开镜测试（约 4 分钟）	スコープテスト開始（約4分）	스코프 테스트 시작 (약 4분)	Iniciar prueba con mira (~4 min)	Iniciar teste com mira (~4 min)	Начать тест прицела (~4 мин)
+請先輸入兩個量測值。	Enter both measurements first. 	请先输入两个量测值。	2つの測定値を入力してください。	두 측정값을 먼저 입력하세요. 	Primero introduce ambas medidas. 	Primeiro insira as duas medidas. 	Сначала введите оба измерения. 
+五個候選倍率（以代號 A–E 顯示）各測兩組，共 {0} 組，每組 2 題暖身 + {1} 題。畫面放大 {2}×，模擬 Operator / Marshal 開鏡。\n	Five candidate multipliers (shown as codes A–E), two sets each, {0} sets in total, each with 2 warm-up + {1} targets. The view is zoomed {2}× like an Operator / Marshal scope.\n	五个候选倍率（以代号 A–E 显示）各测两组，共 {0} 组，每组 2 题暖身 + {1} 题。画面放大 {2}×，模拟 Operator / Marshal 开镜。\n					
+每組開始前可以休息；換組後倍率會改變，前兩題是讓你適應的暖身。\n\n	You can rest before each set. The multiplier changes between sets; the first two targets are warm-up to adapt.\n\n	每组开始前可以休息；换组後倍率会改变，前两题是让你适应的暖身。\n\n					
+第 {0} / {1} 組 · 倍率 {2}	Set {0} / {1} · multiplier {2}	第 {0} / {1} 组 · 倍率 {2}	セット {0} / {1} · 倍率 {2}	세트 {0} / {1} · 배율 {2}	Serie {0} / {1} · multiplicador {2}	Série {0} / {1} · multiplicador {2}	Серия {0} / {1} · множитель {2}
+下一組：倍率 {0}	Next set: multiplier {0}	下一组：倍率 {0}	次のセット：倍率 {0}	다음 세트: 배율 {0}	Siguiente serie: multiplicador {0}	Próxima série: multiplicador {0}	Следующая серия: множитель {0}
+稍微休息；3 秒後自動開始，或按空白鍵	Take a short rest; starts in 3 s, or press Space	稍微休息；3 秒後自动开始，或按空格键					
 一般	General		一般	일반	General	Geral	Общие
 準心	Crosshair	准星	クロスヘア	크로스헤어	Mira	Mira	Прицел
 目標與場景	Targets & scene	目标与场景	ターゲットとシーン	타깃과 장면	Objetivos y escena	Alvos e cena	Цели и сцена
@@ -530,6 +557,9 @@ VALORANT 每 count 轉 sens × 0.07°（社群量測值）。目前每 count = {
 找出適合你的靈敏度範圍：手保持不動時的微小抖動與按鍵帶動（太高的靈敏度會把它放大成準心晃動），以及 180° 轉身是否要中途提起滑鼠（太低的靈敏度需要更大的滑鼠墊）。	Finds the sensitivity range that suits you: small hand jitter and click push while holding still (too high a sensitivity magnifies them into crosshair shake), and whether a 180° turn needs a mouse lift midway (too low a sensitivity needs a larger mousepad). 	找出适合你的灵敏度范围：手保持不动时的微小抖动与按键带动（太高的灵敏度会把它放大成准星晃动），以及 180° 转身是否要中途提起鼠标（太低的灵敏度需要更大的鼠标垫）。					
 不計分。抖動以 counts（滑鼠回報的物理距離）計算，換算到各靈敏度；上限 = 抖動 + 點擊帶動不超過 0.1°。轉身有 25% 以上要提起滑鼠時，以提起前的移動距離當可用空間，下限 = 轉 180° 剛好用完這段距離。	Not scored. Jitter is measured in counts (the physical distance reported by the mouse) and converted to each sensitivity; the upper limit keeps jitter + click push within 0.1°. If 25% or more of the turns need a lift, the distance moved before lifting is taken as your usable space, and the lower limit is the sensitivity whose 180° turn uses exactly that distance. 	不计分。抖动以 counts（鼠标回报的物理距离）计算，换算到各灵敏度；上限 = 抖动 + 点击带动不超过 0.1°。转身有 25% 以上要提起鼠标时，以提起前的移动距离当可用空间，下限 = 转 180° 刚好用完这段距离。					
 用平常的握法。持槍時自然握著不要刻意出力；轉身時用平常被繞後的方式，不要為了測試刻意不提滑鼠。	Use your normal grip. Hold the mouse naturally without tensing; turn the way you normally would when flanked, and don't avoid lifting the mouse just for the test. 	用平常的握法。持枪时自然握着不要刻意出力；转身时用平常被绕後的方式，不要为了测试刻意不提鼠标。					
+找出最適合你的開鏡倍率（Operator / Marshal）：開鏡後畫面放大，同樣的倍率可能讓小幅度甩槍太快或太慢。	Finds the scoped multiplier that suits you (Operator / Marshal): the zoomed view can make small flicks feel too fast or too slow. 	找出最适合你的开镜倍率（Operator / Marshal）：开镜後画面放大，同样的倍率可能让小幅度甩枪太快或太慢。					
+五個候選倍率（目前的 0.7×–1.42×）各測兩組，順序打亂後再反向，抵銷熱身與疲勞。每題一半看準度、一半看用時；最佳候選比目前倍率高出 2 個標準誤以上才建議更改。	Five candidates (0.7×–1.42× your current multiplier), two sets each, in a shuffled then reversed order to cancel warm-up and fatigue. Each target scores half accuracy, half time. A change is suggested only if the best beats your current multiplier by more than 2 standard errors. 	五个候选倍率（目前的 0.7×–1.42×）各测两组，顺序打乱後再反向，抵销热身与疲劳。每题一半看准度、一半看用时；最佳候选比目前倍率高出 2 个标准误以上才建议更改。					
+像用狙擊槍架點一樣：開鏡後把準心甩到目標上立刻點擊。不知道目前是哪個倍率，照平常的節奏打就好。	Like holding an angle with a sniper: flick onto the target and click right away. You won't know which multiplier is active; just play at your normal pace. 	像用狙击枪架点一样：开镜後把准星甩到目标上立刻点击。不知道目前是哪个倍率，照平常的节奏打就好。					
 重點：{0}\n計分：{1}\n要求：{2}	Focus: {0}\nScoring: {1}\nGoal: {2}	重点：{0}\n计分：{1}\n要求：{2}	ポイント：{0}\n採点：{1}\nやること：{2}	핵심: {0}\n채점: {1}\n요구 사항: {2}	Enfoque: {0}\nPuntuación: {1}\nObjetivo: {2}	Foco: {0}\nPontuação: {1}\nMeta: {2}	Суть: {0}\nОценка: {1}\nЗадача: {2}
 0° 起點	0° start	0° 起点	0° 起点	0° 시작점	0° inicio	0° início	0° старт
 90° 右	90° right		90° 右	90° 오른쪽	90° derecha	90° direita	90° вправо
@@ -635,6 +665,26 @@ VALORANT 每 count 轉 sens × 0.07°（社群量測值）。目前每 count = {
 空槍偏多：準心還沒停穩就開槍。先停、再點，整體反而更快。	Many missed shots: you fire before the crosshair has stopped. Stop first, then click — it ends up faster overall. 	空枪偏多：准星还没停稳就开枪。先停、再点，整体反而更快。					
 轉移幾乎和第一槍一樣慢：明明目標很近卻花了不少時間，練習擊殺後直接把準心帶到下一個頭的高度。	Switching is almost as slow as the first shot even though the targets are close: practise moving the crosshair straight to the next head at head height after each kill. 	转移几乎和第一枪一样慢：明明目标很近却花了不少时间，练习击杀後直接把准星带到下一个头的高度。					
 轉移快、到位穩、空槍少：多目標處理得很好。	Fast switches, clean stops, few missed shots: great multi-target handling. 	转移快、到位稳、空枪少：多目标处理得很好。					
+目前 {0:0.###}；開鏡轉一圈 {1:0.0} cm	Current {0:0.###}; scoped 360° {1:0.0} cm	目前 {0:0.###}；开镜转一圈 {1:0.0} cm					
+維持目前倍率；開鏡轉一圈 {0:0.0} cm	Keep current; scoped 360° {0:0.0} cm	维持目前倍率；开镜转一圈 {0:0.0} cm					
+表現最佳的候選	Best candidate	表现最佳的候选	最良の候補	최고 후보	Mejor candidato	Melhor candidato	Лучший кандидат
+分數 {0:0.0}（目前倍率 {1:0.0}）	Score {0:0.0} (current {1:0.0})	分数 {0:0.0}（目前倍率 {1:0.0}）					
+差異	Difference	差异	差	차이	Diferencia	Diferença	Разница
+標準誤 {0:0.0}；超過 2 倍才建議更改	SE {0:0.0}; change only above 2×	标准误 {0:0.0}；超过 2 倍才建议更改					
+目前倍率就是最佳	Current is best		現在の倍率が最良	현재 배율이 최고	El actual es el mejor	O atual é o melhor	Текущий — лучший
+開鏡 / 腰射	Scoped / hipfire	开镜 / 腰射	スコープ / 腰撃ち	스코프 / 비조준	Con mira / sin mira	Com mira / sem mira	Прицел / без прицела
+依你的實測：開鏡時每 count 轉的角度是腰射的 {0:0.000} 倍	Measured: scoped turn per count is {0:0.000}× hipfire	依你的实测：开镜时每 count 转的角度是腰射的 {0:0.000} 倍					
+倍率 {0:0.###}（{1:0.0} cm）	Multiplier {0:0.###} ({1:0.0} cm)		倍率 {0:0.###}（{1:0.0} cm）	배율 {0:0.###} ({1:0.0} cm)	Multiplicador {0:0.###} ({1:0.0} cm)	Multiplicador {0:0.###} ({1:0.0} cm)	Множитель {0:0.###} ({1:0.0} см)
+{0} ± {1} 分 · {2} ms · 命中 {3}%	{0} ± {1} pts · {2} ms · hit {3}%						
+參考：畫面同速倍率	Reference: same on-screen speed	参考：画面同速倍率	参考：画面同速倍率	참고: 화면 동일 속도 배율	Referencia: misma velocidad en pantalla	Referência: mesma velocidade na tela	Справка: та же скорость на экране
+腰射實測與理論差	Hipfire vs theory	腰射实测与理论差	腰撃ち実測と理論の差	비조준 실측-이론 차이	Sin mira vs teoría	Sem mira vs teoria	Без прицела vs теория
+倍率 {0:0.###} 的表現明顯比目前的 {1:0.###} 好（高出 {2:0.0} 分，標準誤 {3:0.0}）。	Multiplier {0:0.###} did clearly better than your current {1:0.###} (+{2:0.0} points, SE {3:0.0}). 	倍率 {0:0.###} 的表现明显比目前的 {1:0.###} 好（高出 {2:0.0} 分，标准误 {3:0.0}）。					
+倍率 {0:0.###} 分數略高，但差異在誤差範圍內，維持目前的 {1:0.###}。	Multiplier {0:0.###} scored slightly higher, but within the error range; keep your current {1:0.###}. 	倍率 {0:0.###} 分数略高，但差异在误差范围内，维持目前的 {1:0.###}。					
+目前的開鏡倍率在測試的五個候選中表現最好。	Your current scoped multiplier did best of the five candidates. 	目前的开镜倍率在测试的五个候选中表现最好。					
+最佳候選在測試範圍的邊緣，真正的最佳值可能更遠；套用後可以再測一次。	The best candidate is at the edge of the tested range, so the true best may lie further out; test again after applying it. 	最佳候选在测试范围的边缘，真正的最佳值可能更远；套用後可以再测一次。					
+你的腰射靈敏度從 {0:0.###} 改為 {1:0.###}，開鏡倍率已依「開鏡轉一圈的距離」換算，維持相同的開鏡手感。	Your hipfire sensitivity changed from {0:0.###} to {1:0.###}; the scoped multiplier was converted by scoped cm/360° to keep the same scoped feel. 	你的腰射灵敏度从 {0:0.###} 改为 {1:0.###}，开镜倍率已依「开镜转一圈的距离」换算，维持相同的开镜手感。					
+腰射的實測距離與理論值差 {0:0}%，尺量可能不準；建議重新量測後再測一次。	Measured hipfire distance is {0:0}% off theory, so the ruler measurement may be inaccurate; measure again and retest. 	腰射的实测距离与理论值差 {0:0}%，尺量可能不准；建议重新量测後再测一次。					
+開鏡換算來自你在遊戲中的實測，不是官方公式；改了開鏡設定或 DPI 請重新量測。	The scoped conversion comes from your in-game measurement, not an official formula; measure again if you change scoped settings or DPI. 	开镜换算来自你在游戏中的实测，不是官方公式；改了开镜设置或 DPI 请重新量测。					
 後段比前段準確 {0:0} 分（前 1/3 平均 {1:0}、後 1/3 平均 {2:0}）：前幾題可能還沒熱身，正式測試前建議先暖身 1–2 分鐘。	The last part was {0:0} pts more accurate than the first (first third {1:0}, last third {2:0}): you were probably not warmed up yet. Warm up for 1–2 minutes before testing. 	後段比前段准确 {0:0} 分（前 1/3 平均 {1:0}、後 1/3 平均 {2:0}）：前几题可能还没热身，正式测试前建议先暖身 1–2 分钟。					
 後段比前段下降 {0:0} 分（前 1/3 平均 {1:0}、後 1/3 平均 {2:0}）：可能疲勞或專注度下降，建議休息後再測。	The last part was {0:0} pts lower than the first (first third {1:0}, last third {2:0}): probably fatigue or loss of focus. Rest before testing again. 	後段比前段下降 {0:0} 分（前 1/3 平均 {1:0}、後 1/3 平均 {2:0}）：可能疲劳或专注度下降，建议休息後再测。					
 前後段表現穩定，沒有明顯的熱身或疲勞效應。	Performance was stable from start to finish, with no clear warm-up or fatigue effect. 	前後段表现稳定，没有明显的热身或疲劳效应。					

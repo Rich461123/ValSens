@@ -46,6 +46,10 @@ internal abstract class TestScreenBase : IScreen
     /// <summary>暫停或中止時呼叫：進行中的 trial 應標記無效。</summary>
     protected abstract void OnInterrupt(string reason);
     protected abstract void OnResume(long now);
+    /// <summary>畫面放大倍數（開鏡測試覆寫）。</summary>
+    protected virtual double Zoom => 1;
+    /// <summary>寫入 session.notes 的 JSON（開鏡測試保存量測值）。</summary>
+    protected virtual string? SessionNotes => null;
     protected virtual string DoneText => L.F("完成 {0} 個有效項目。所有原始輸入已保存。", MeasuredDone);
 
     // ------------------------------------------------------------ 自動測試（--smoke）用
@@ -106,6 +110,7 @@ internal abstract class TestScreenBase : IScreen
                 ScreenWidth = AppHost.W,
                 ScreenHeight = AppHost.H,
                 RefreshRateHz = Raylib.GetMonitorRefreshRate(Raylib.GetCurrentMonitor()),
+                Notes = SessionNotes,
             });
             var sensId = db.GetOrCreateSensitivityProfile(App.Profile!.Id, b.Dpi, b.Sens, isBaseline: true);
             BlockId = db.InsertBlock(SessionId, sensId, Module, 0, null, false);
@@ -169,8 +174,10 @@ internal abstract class TestScreenBase : IScreen
             DrawPanel();
             return;
         }
+        Arena.Zoom = Zoom;
         var cam = Arena.Camera(App.Look);
         RunDraw(cam);
+        Arena.Zoom = 1;
 
         var s = Gui.S;
         var b = App.Baseline!;

@@ -41,6 +41,9 @@ internal sealed record TargetModule(
         L.T("目標出現在背後（120°–180°），畫面邊緣有箭頭指示方向。用你平常被繞後時的方式轉過去點擊。"),
         L.T("轉身"), seed => TurnPlan.Create(seed), 6_000_000, false);
 
+    public static TargetModule Scoped => new("scoped", L.T("開鏡甩槍"), ModuleGuide.Scoped.Text,
+        L.T("甩槍"), seed => ScopedPlan.SetTargets(seed, 0), 4_000_000, false);
+
     public static TargetModule Speed => new("speed", L.T("快速定位"),
         ModuleGuide.Speed.Text + L.T("\n\n目標是頭部大小的圓點，只出現一小段時間就消失；時間會依你的表現自動調整。"),
         L.T("甩槍"), seed => ScenarioPlans.Speed(seed), 2_500_000, false) { Scenario = true, TimeLimited = true };
@@ -86,6 +89,10 @@ internal sealed class TargetDrill : Drill
     public int SeqBase { init => _seq = value; }
     /// <summary>回饋文字是否顯示 over / under 判定（盲測時仍可顯示，因為不透露 sens）。</summary>
     public bool ShowFeedback { get; init; } = true;
+    /// <summary>附加到每題 extra_json 的欄位（不含大括號，例如 "\"cand\":2"）。</summary>
+    public string? ExtraJsonFields { get; init; }
+    /// <summary>開鏡畫面：不畫一般準心（由開鏡遮罩的十字線代替），且以小圓點標示準心中心。</summary>
+    public bool Scoped { get; init; }
 
     public TargetDrill(DrillContext ctx, TargetModule cfg, IReadOnlyList<TargetSpec>? plan = null, int maxRetries = 12) : base(ctx)
     {
@@ -221,7 +228,7 @@ internal sealed class TargetDrill : Drill
             Valid = invalid == null,
             InvalidReason = invalid,
             ExtraJson = string.Create(CultureInfo.InvariantCulture,
-                $"{{\"module\":\"{Module}\",\"plan_index\":{spec.Index},\"start_yaw\":{_startYaw:0.####},\"start_pitch\":{_startPitch:0.####},\"seed\":{Ctx.Seed},\"window_ms\":{_timeoutUs / 1000.0:0.#}}}"),
+                $"{{\"module\":\"{Module}\",\"plan_index\":{spec.Index},\"start_yaw\":{_startYaw:0.####},\"start_pitch\":{_startPitch:0.####},\"seed\":{Ctx.Seed},\"window_ms\":{_timeoutUs / 1000.0:0.#}{(ExtraJsonFields == null ? "" : "," + ExtraJsonFields)}}}"),
         };
     }
 
@@ -337,7 +344,12 @@ internal sealed class TargetDrill : Drill
         Raylib.EndMode3D();
         Arena.DrawDirectionLabels(cam, App.Look);
 
-        Arena.DrawCrosshair(AppHost.W, AppHost.H, hollowCenter: _cfg.SmallTargets);
+        if (Scoped)
+        {
+            Arena.DrawScopeOverlay(AppHost.W, AppHost.H);
+            Raylib.DrawCircle(AppHost.W / 2, AppHost.H / 2, Math.Max(1.5f, 2 * s), Theme.Crosshair);
+        }
+        else Arena.DrawCrosshair(AppHost.W, AppHost.H, hollowCenter: _cfg.SmallTargets);
         if (_cfg.SmallTargets && _step is Step.Active or Step.Feedback && _spec != null)
             DrawSmallTarget(cam, _step == Step.Feedback ? (_lastHit ? Theme.Good : Theme.Bad) : Theme.Target);
         if (_step == Step.Active) ArrowIfOffscreen(cam, _targetYaw, _targetPitch);

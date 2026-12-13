@@ -29,11 +29,20 @@ internal sealed class Smoke(AppHost app, string? only = null) : ISmokeDriver
         ("micro", 24, a => new TargetTestScreen(a, TargetModule.Micro)),
         ("tracking", 4, a => new TrackingScreen(a)),
         ("limits", HoldPlan.Measured + 10, a => new LimitsScreen(a)),
+        ("scoped", ScopedPlan.Sets * ScopedPlan.MeasuredPerSet, a => new ScopedScreen(a, SmokeScopedCalibration(a))),
         ("preaim", 16, a => new PreAimScreen(a)),
         ("twostep", 20, a => new TargetTestScreen(a, TargetModule.TwoStep)),
         ("speed", 24, a => new TargetTestScreen(a, TargetModule.Speed)),
         ("multi", 30, a => new MultiScreen(a)),
     ];
+
+    /// <summary>自動測試用的開鏡量測值：腰射 = 理論值，開鏡 = 2.5 倍距離（K = 0.4 ÷ 倍率）。</summary>
+    internal static ScopedCalibration SmokeScopedCalibration(AppHost a)
+    {
+        var b = a.Baseline!;
+        var hip = SensitivityModel.CmPer360(b.Dpi, b.Sens);
+        return new ScopedCalibration(hip, hip * 2.5, b.ScopedMultiplier);
+    }
 
     private int _frame, _stage, _moduleIndex, _shots, _activeShots, _clickedToken = -1;
     private long _settleUntilUs;
@@ -140,6 +149,7 @@ internal sealed class Smoke(AppHost app, string? only = null) : ISmokeDriver
         var measured = trials.Where(t => t.Valid && !t.IsWarmup && !t.TimedOut).ToList();
         var events = trials.Sum(t => t.Input.Events.Count);
         bool pass;
+        var scopedOk = true;
         string detail;
         if (module == "tracking")
         {
@@ -160,7 +170,13 @@ internal sealed class Smoke(AppHost app, string? only = null) : ISmokeDriver
             detail = $"hits {hits}/{measured.Count}";
             if (module == "limits" && Reanalysis.Limits(app, sessionId) is { } lim)
                 detail += $", jitter {lim.JitterCounts:0.0} counts, lift rate {lim.LiftRate:P0}, max {lim.MaxSens?.ToString("0.###") ?? "-"}, min {lim.MinSens?.ToString("0.###") ?? "-"}";
-            pass = measured.Count == expected && hits == measured.Count;
+            if (module == "scoped")
+            {
+                var sr = Reanalysis.Scoped(app, sessionId);
+                detail += sr == null ? ", scoped result null" : $", K {sr.K:0.###}, candidates {string.Join("/", sr.Candidates.Select(c => c.N))}, best {sr.Candidates[sr.BestIndex].Multiplier:0.###}, recommended {sr.MultiplierAt(sr.Dpi, sr.Sens0):0.###}, changed {sr.Changed}";
+                scopedOk = sr != null && sr.Candidates.All(c => c.N == ScopedPlan.MeasuredPerSet * 2);
+            }
+            pass = measured.Count == expected && hits == measured.Count && scopedOk;
         }
         pass &= events > 0;
         _allPass &= pass;

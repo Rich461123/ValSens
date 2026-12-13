@@ -470,7 +470,9 @@ public sealed class ValSensDatabase : IDisposable
             SELECT s.id, s.kind, s.started_at, s.ended_at, s.completed, s.input_quality,
                    (SELECT count(*) FROM trial t WHERE t.session_id = s.id AND t.valid = 1 AND t.is_warmup = 0),
                    (SELECT t.dpi FROM trial t WHERE t.session_id = s.id LIMIT 1),
-                   (SELECT t.sens FROM trial t WHERE t.session_id = s.id LIMIT 1),
+                   -- 開鏡測試的 trial.sens 是等效靈敏度；顯示用 notes 裡的原始腰射靈敏度
+                   COALESCE(CASE WHEN json_valid(s.notes) THEN json_extract(s.notes, '$.baseline_sens') END,
+                            (SELECT t.sens FROM trial t WHERE t.session_id = s.id LIMIT 1)),
                    (SELECT b.module FROM block b WHERE b.session_id = s.id ORDER BY b.order_index LIMIT 1) AS module
             FROM session s
             WHERE s.profile_id = $p AND ($k IS NULL OR s.kind = $k)

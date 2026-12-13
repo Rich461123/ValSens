@@ -46,6 +46,45 @@ internal static class Reanalysis
         return s == null ? null : Limits(app, s.Id);
     }
 
+    /// <summary>開鏡甩槍 session 的量測值（存在 session.notes）。</summary>
+    public static ScopedCalibration? ScopedCalibrationOf(AppHost app, long sessionId)
+    {
+        var notes = app.Db(db => db.GetSessionHeader(sessionId))?.Notes;
+        var hip = Num(notes, "hip_cm");
+        var sc = Num(notes, "scoped_cm");
+        var m = Num(notes, "multiplier");
+        return double.IsFinite(hip) && double.IsFinite(sc) && double.IsFinite(m) ? new ScopedCalibration(hip, sc, m) : null;
+    }
+
+    /// <summary>開鏡甩槍的一個 session → 各候選倍率的結果與推薦。</summary>
+    public static ScopedResult? Scoped(AppHost app, long sessionId)
+    {
+        if (ScopedCalibrationOf(app, sessionId) is not { } cal) return null;
+        var stored = app.Db(db => db.GetSessionTrials(sessionId)).Where(t => t.Valid && !t.IsWarmup).ToList();
+        if (stored.Count == 0) return null;
+        // trial.sens 是等效靈敏度；原始腰射靈敏度存在 notes（舊資料以 等效 ÷ (K × 倍率) 推回）
+        var first = stored[0];
+        var sens0 = Num(app.Db(db => db.GetSessionHeader(sessionId))?.Notes, "baseline_sens", first.Sens / (cal.K * Num(first.ExtraJson, "mult")));
+        var trials = stored.Select(t => new ScopedTrial((int)Num(t.ExtraJson, "cand"), TrialAnalyzer.Analyze(t.Input), t.TimedOut)).ToList();
+        return ScopedResult.Compute(first.Dpi, sens0, cal.Multiplier, cal, trials);
+    }
+
+    /// <summary>最近一次完成的開鏡甩槍（結果以「開鏡轉一圈的距離」保存，換 DPI 或靈敏度後仍可換算）。</summary>
+    public static ScopedResult? LatestScoped(AppHost app)
+    {
+        if (app.Profile == null) return null;
+        var s = app.Db(db => db.GetSessions(app.Profile.Id, "baseline", "scoped")).FirstOrDefault(x => x.Completed);
+        return s == null ? null : Scoped(app, s.Id);
+    }
+
+    /// <summary>最近一次輸入的開鏡量測值（不論是否完成測試），用來預先填入。</summary>
+    public static ScopedCalibration? LatestScopedCalibration(AppHost app)
+    {
+        if (app.Profile == null) return null;
+        var s = app.Db(db => db.GetSessions(app.Profile.Id, "baseline", "scoped")).FirstOrDefault();
+        return s == null ? null : ScopedCalibrationOf(app, s.Id);
+    }
+
     public static double Num(string? json, string key, double fallback = double.NaN)
     {
         if (string.IsNullOrEmpty(json)) return fallback;
