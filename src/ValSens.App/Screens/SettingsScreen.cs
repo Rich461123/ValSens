@@ -157,7 +157,7 @@ internal sealed class SettingsScreen(AppHost app) : IScreen
         var s = Gui.S;
         Section(L.T("測試"), lx, ref y);
         var reset = app.Settings.ResetViewAfterTrial ? 0 : 1;
-        Row(L.T("每題後視角回 0°"), lx, ref y, w => { if (Gui.Cycle(new Rectangle(lx + 260 * s, y - 6 * s, w, 52 * s), OnOff(), ref reset)) app.Settings.ResetViewAfterTrial = reset == 0; });
+        Row(L.T("每題後移回起點"), lx, ref y, w => { if (Gui.Cycle(new Rectangle(lx + 260 * s, y - 6 * s, w, 52 * s), OnOff(), ref reset)) app.Settings.ResetViewAfterTrial = reset == 0; });
         y += Gui.Wrapped(L.T("開啟時，每一題結束後視角自動回到 0° 起點，不用自己找回去；滑鼠可以拿起來放回墊子中央。"), lx, y, cw, Gui.Small, Theme.Muted) + 20 * s;
         var level = (int)app.Settings.TrackingLevel;
         string[] levelNames = [L.T("慢（最高 12°/s）"), L.T("中（最高 18°/s）"), L.T("快（最高 30°/s）")];

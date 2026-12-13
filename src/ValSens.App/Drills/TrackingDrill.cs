@@ -96,6 +96,7 @@ internal sealed class TrackingDrill : Drill
     public override void Start(long now)
     {
         _lastMotionUs = now;
+        RequireHome();
         Enter(Step.WaitStill, now);
     }
 
@@ -125,7 +126,7 @@ internal sealed class TrackingDrill : Drill
         switch (_step)
         {
             case Step.WaitStill:
-                if (Math.Abs(App.Look.Pitch) < 30 && now - _lastMotionUs >= StillUs && now - _stepUs >= StillUs) Spawn(now);
+                if (HomeReady && Math.Abs(App.Look.Pitch) < 30 && now - _lastMotionUs >= StillUs && now - _stepUs >= StillUs) Spawn(now);
                 break;
             case Step.Active:
                 if (now - _startUs >= _path!.DurationMs * 1000) Complete();
@@ -137,7 +138,7 @@ internal sealed class TrackingDrill : Drill
                     Finished = true;
                     break;
                 }
-                if (AppSettings.Current.ResetViewAfterTrial) App.Look.Reset();
+                RequireHome();
                 Enter(Step.WaitStill, now);
                 break;
         }
@@ -147,6 +148,7 @@ internal sealed class TrackingDrill : Drill
     {
         _path = TrackingPath.Generate(PathSeed, _options);
         if (Mirror) _path = _path.Mirrored();
+        ClearHome();
         _startYaw = App.Look.Yaw;
         _startPitch = App.Look.Pitch;
         _events.Clear();
@@ -239,7 +241,8 @@ internal sealed class TrackingDrill : Drill
         else
         {
             if (_lastText != null) Gui.TextCentered(_lastText, cx, AppHost.H * 0.70f, Gui.Body, Theme.Text);
-            Gui.TextCentered(_step == Step.WaitStill ? L.T("保持滑鼠靜止，目標會出現在準心上…") : L.T("休息一下…"), cx, AppHost.H * 0.62f, Gui.Body, Theme.Muted);
+            DrawHomeGuide(cam);
+            if (!ReturningHome) Gui.TextCentered(_step == Step.WaitStill ? L.T("保持滑鼠靜止，目標會出現在準心上…") : L.T("休息一下…"), cx, AppHost.H * 0.62f, Gui.Body, Theme.Muted);
             if (CanRedo) Gui.TextCentered(L.T("這段有失誤？按 Backspace 作廢並重測"), cx, AppHost.H * 0.75f, Gui.Small, Theme.Muted);
         }
     }

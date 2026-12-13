@@ -126,8 +126,8 @@ internal sealed class ScopedScreen : TestScreenBase
     protected override int MeasuredDone => _doneBefore + (_drill?.MeasuredDone ?? 0);
     protected override int MeasuredTotal => ScopedPlan.Sets * ScopedPlan.MeasuredPerSet;
 
-    internal override (double Yaw, double Pitch)? AimPoint => Stage == Phase.Running && !_resting ? _drill?.AimPoint : null;
-    internal override bool WantsClick => true;
+    internal override (double Yaw, double Pitch)? AimPoint => Stage == Phase.Running && !_resting ? _drill?.SmokeAim : null;
+    internal override bool WantsClick => _drill?.SmokeClick ?? false;
     internal override int Token => _set * 1000 + (_drill?.Token ?? 0);
 
     private static string Code(int candidate) => ((char)('A' + candidate)).ToString();
@@ -153,7 +153,6 @@ internal sealed class ScopedScreen : TestScreenBase
         var mult = ScopedPlan.Multiplier(b.ScopedMultiplier, cand);
         var eff = ScopedModel.EffectiveSens(App.TestSens, _cal.K, mult);
         App.Look.Sens = eff;
-        App.Look.Reset();
         var ctx = new DrillContext(App, b.Dpi, eff, b.PollingRateHz, SessionId, BlockId, Seed);
         _drill = new TargetDrill(ctx, TargetModule.Scoped, ScopedPlan.SetTargets(Seed, _set), maxRetries: 4)
         {
@@ -175,7 +174,6 @@ internal sealed class ScopedScreen : TestScreenBase
             if (now >= _restUntil || Raylib.IsKeyPressed(KeyboardKey.Space))
             {
                 _resting = false;
-                App.Look.Reset();
                 _drill!.Start(now);
             }
             return;

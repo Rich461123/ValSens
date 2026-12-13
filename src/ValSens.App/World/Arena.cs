@@ -172,8 +172,9 @@ internal static class Arena
     }
 
     /// <summary>目標不在畫面內時，在左右邊緣畫方向箭頭。</summary>
-    public static void DrawOffscreenArrow(int w, int h, double relativeYaw)
+    public static void DrawOffscreenArrow(int w, int h, double relativeYaw, Color? color = null)
     {
+        var c = color ?? Theme.Target;
         var right = relativeYaw > 0;
         var x = right ? w - 60 * Gui.S : 60 * Gui.S;
         var y = h / 2f;
@@ -182,7 +183,7 @@ internal static class Arena
         var a = new Vector2(x, y - s);
         var b = new Vector2(x, y + s);
         // raylib 只畫逆時針三角形；兩種順序都畫，必有一個可見
-        Raylib.DrawTriangle(a, b, tip, Theme.Target);
-        Raylib.DrawTriangle(a, tip, b, Theme.Target);
+        Raylib.DrawTriangle(a, b, tip, c);
+        Raylib.DrawTriangle(a, tip, b, c);
     }
 }

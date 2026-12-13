@@ -47,8 +47,8 @@ internal sealed class OptimizationScreen : IScreen
     internal bool IsPaused => _state == State.Paused;
     internal bool IsFinished => _state == State.Done;
     internal string StateName => _state.ToString();
-    internal (double Yaw, double Pitch)? AimPoint => _state == State.Running ? _drill?.AimPoint : null;
-    internal bool WantsClick => _drill?.WantsClick ?? false;
+    internal (double Yaw, double Pitch)? AimPoint => _state == State.Running ? _drill?.SmokeAim : null;
+    internal bool WantsClick => _drill?.SmokeClick ?? false;
     internal int Token => (_battery?.BatteryIndex ?? 0) * 100000 + (_battery?.ModuleIndex ?? 0) * 10000 + (_drill?.Token ?? 0);
     internal string? DrillModule => _drill?.Module;
     /// <summary>在任何「按空白鍵繼續」的畫面上前進一步。</summary>
@@ -110,7 +110,6 @@ internal sealed class OptimizationScreen : IScreen
                 StartModule();
                 break;
             case State.ModuleIntro:
-                _app.Look.Reset();
                 _state = State.Running;
                 _drill!.Start(now);
                 break;
@@ -314,7 +313,7 @@ internal sealed class OptimizationScreen : IScreen
             Gui.Text(label, tx, ty, Gui.Body, color);
             ty += Gui.Wrapped(text, tx + 90 * s, ty, tw - 90 * s, Gui.Body, Theme.Text) + 12 * s;
         }
-        ty += Gui.Wrapped((AppSettings.Current.ResetViewAfterTrial ? L.T("視角：每題結束後自動回到 0°（正前方，柱子上標「0° 起點」）。") : L.T("視角：目標方向以你當下的準心為準；轉遠了可以對著「0° 起點」柱子轉回來。")) + L.T("誤點可按 Backspace 作廢上一題重測。"), tx, ty, tw, Gui.Small, Theme.Muted) + 24 * s;
+        ty += Gui.Wrapped((AppSettings.Current.ResetViewAfterTrial ? L.T("視角：每題結束後請自己把準心移回起點（青色圓圈，在畫面外時跟著箭頭），回到起點才會出下一題。") : L.T("視角：目標方向以你當下的準心為準；轉遠了可以對著「0° 起點」柱子轉回來。")) + L.T("誤點可按 Backspace 作廢上一題重測。"), tx, ty, tw, Gui.Small, Theme.Muted) + 24 * s;
         Gui.Text(_app.Focused ? L.T("按空白鍵開始") : L.T("請先點一下本視窗"), tx, ty, Gui.Large, Theme.Accent);
     }
 

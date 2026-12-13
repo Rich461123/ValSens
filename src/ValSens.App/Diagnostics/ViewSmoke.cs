@@ -63,6 +63,9 @@ internal sealed class ViewSmoke : ISmokeDriver
         Step("intro_twostep", () => app.Go(new TargetTestScreen(app, Drills.TargetModule.TwoStep)));
         Step("intro_speed", () => app.Go(new TargetTestScreen(app, Drills.TargetModule.Speed)));
         Step("intro_multi", () => app.Go(new MultiScreen(app)));
+        // 每題後的「移回起點」提示：起點在畫面內（圓圈）與在畫面外（邊緣箭頭）
+        Step("home_guide_near", () => { var t = new TargetTestScreen(app, Drills.TargetModule.Flick); app.Go(t); t.StartForTest(); app.Look.Reset(12, 0); });
+        Step("home_guide_far", () => app.Look.Reset(150, 0));
         if (s != null)
         {
             // 最佳化流程的說明頁（用加測模式開啟，不會開始測試）；再前進一步看第一個模組的說明

@@ -86,7 +86,7 @@ internal sealed class MultiDrill : Drill
 
     private void Begin(long now)
     {
-        if (AppSettings.Current.ResetViewAfterTrial) App.Look.Reset();
+        RequireHome();
         _alive = [];
         Enter(Step.WaitStill, now);
     }
@@ -118,7 +118,7 @@ internal sealed class MultiDrill : Drill
         switch (_step)
         {
             case Step.WaitStill:
-                if (now - _lastMotionUs >= StillUs)
+                if (HomeReady && now - _lastMotionUs >= StillUs)
                 {
                     _foreEndUs = now + _rng.Next(300_000, 700_001);
                     Enter(Step.Foreperiod, now);
@@ -138,6 +138,7 @@ internal sealed class MultiDrill : Drill
 
     private void Spawn(long now)
     {
+        ClearHome();
         _baseYaw = App.Look.Yaw;
         _alive = Enumerable.Repeat(true, Spec.Count).ToArray();
         _spawnUs = now;
@@ -310,7 +311,8 @@ internal sealed class MultiDrill : Drill
 
         if (_lastText != null && _step is Step.Feedback or Step.WaitStill)
             Gui.TextCentered(_lastText, cx, AppHost.H * 0.70f, Gui.Body, _lastOk ? Theme.Good : Theme.Warn);
-        if (_step is Step.WaitStill or Step.Foreperiod)
+        DrawHomeGuide(cam);
+        if (_step is Step.WaitStill or Step.Foreperiod && !ReturningHome)
             Gui.TextCentered(L.T("保持滑鼠靜止，目標會成群出現"), cx, AppHost.H * 0.62f, Gui.Body, Theme.Muted);
         if (_step == Step.Active)
             Gui.TextCentered(L.F("剩 {0}  ·  空槍 {1}", _alive.Count(x => x), _misses), cx, AppHost.H * 0.70f, Gui.Body, Theme.Muted);

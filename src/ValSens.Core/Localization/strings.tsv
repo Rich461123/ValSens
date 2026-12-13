@@ -14,6 +14,8 @@ zh-TW	en	zh-CN	ja	ko	es	pt-BR	ru
 紅（預設）	Red (default)	红（默认）	赤（デフォルト）	빨강(기본)	Rojo (predeterminado)	Vermelho (padrão)	Красный (по умолчанию)
 紫	Purple		紫	보라	Morado	Roxo	Фиолетовый
 青	Cyan		シアン	시안	Cian	Ciano	Голубой
+起點	Start	起点	スタート	시작점	Inicio	Início	Старт
+請把準心移回起點（青色圓圈；在畫面外時跟著箭頭）	Move the crosshair back to the start (cyan circle; follow the arrow if it is off screen)	请把准星移回起点（青色圆圈；在画面外时跟着箭头）					
 完成 {0} 題。	{0} trials done. 	完成 {0} 题。	{0} 問完了。	{0}문제 완료. 	{0} intentos completados. 	{0} tentativas concluídas. 	Попыток завершено: {0}. 
 太久沒有點擊，重來這一題	No click for too long; this one restarts	太久没有点击，重来这一题					
 這次輸入無效，重來這一題	This input was invalid; this one restarts	这次输入无效，重来这一题					
@@ -234,7 +236,7 @@ Esc：離開（進度已保存，可從首頁接續）	Esc: leave (progress is s
 重點	Focus	重点	ポイント	핵심	Enfoque	Foco	Суть
 計分	Scoring	计分	採点	채점	Puntuación	Pontuação	Оценка
 要求	Goal		やること	요구 사항	Objetivo	Meta	Задача
-視角：每題結束後自動回到 0°（正前方，柱子上標「0° 起點」）。	View: after every trial the view returns to 0° (straight ahead, the pillar marked "0° start"). 	视角：每题结束後自动回到 0°（正前方，柱子上标「0° 起点」）。					
+視角：每題結束後請自己把準心移回起點（青色圓圈，在畫面外時跟著箭頭），回到起點才會出下一題。	View: after each target, move the crosshair back to the start yourself (cyan circle; follow the arrow if it is off screen). The next target appears only once you are back. 	视角：每题结束後请自己把准星移回起点（青色圆圈，在画面外时跟着箭头），回到起点才会出下一题。					
 視角：目標方向以你當下的準心為準；轉遠了可以對著「0° 起點」柱子轉回來。	View: target directions are relative to your current crosshair; if you turn far away, use the "0° start" pillar to come back. 	视角：目标方向以你当下的准星为准；转远了可以对着「0° 起点」柱子转回来。					
 誤點可按 Backspace 作廢上一題重測。	Misclicked? Press Backspace to void the last trial and redo it. 	误点可按 Backspace 作废上一题重测。					
 {0}完成	{0} done		{0} 完了	{0} 완료	{0} completado	{0} concluído	{0}: готово
@@ -469,7 +471,7 @@ Raw Input · 未校準	Raw Input · not calibrated	Raw Input · 未校准	Raw In
 對應 VALORANT 的敵人外框顏色（紅 / 黃 / 紫）。建議和遊戲中使用的顏色相同。場景中的柱子都是冷色系，不會和目標混淆。	Matches VALORANT's enemy highlight colors (red / yellow / purple). Use the same color as in game. Pillars in the scene are all cool colors so they are not confused with targets. 	对应 VALORANT 的敌人外框颜色（红 / 黄 / 紫）。建议和游戏中使用的颜色相同。场景中的柱子都是冷色系，不会和目标混淆。					
 方向標示	Direction markers	方向标示	方向の目印	방향 표시	Marcas de dirección	Marcadores de direção	Метки направлений
 場景每 15° 一根柱子；0°（起點，頂端金色）、90° 右、180° 後、270° 左的柱子較亮，上方有角度標籤。目標方向永遠以當下準心為準。	There is a pillar every 15°; the 0° (start, gold top), 90° right, 180° back and 270° left pillars are brighter and labelled with their angle. Target directions are always relative to the current crosshair. 	场景每 15° 一根柱子；0°（起点，顶端金色）、90° 右、180° 後、270° 左的柱子较亮，上方有角度标签。目标方向永远以当下准星为准。					
-每題後視角回 0°	Reset view to 0° after each trial	每题後视角回 0°	各問題の後に視点を 0° に戻す	문제마다 시야를 0°로 되돌리기	Volver la vista a 0° tras cada intento	Voltar a visão para 0° após cada tentativa	Возвращать вид на 0° после каждой попытки
+每題後移回起點	Return to start after each	每题後移回起点	毎回スタートに戻る	매번 시작점으로 복귀	Volver al inicio	Voltar ao início	Возврат к старту
 開啟時，每一題結束後視角自動回到 0° 起點，不用自己找回去；滑鼠可以拿起來放回墊子中央。	When on, the view returns to the 0° start after every trial so you do not have to find it yourself; you can lift the mouse back to the middle of the pad. 	开启时，每一题结束後视角自动回到 0° 起点，不用自己找回去；鼠标可以拿起来放回垫子中央。					
 慢（最高 12°/s）	Slow (max 12°/s)		遅い（最大 12°/s）	느림(최대 12°/s)	Lenta (máx. 12°/s)	Lenta (máx. 12°/s)	Медленно (до 12°/с)
 中（最高 18°/s）	Medium (max 18°/s)		普通（最大 18°/s）	보통(최대 18°/s)	Media (máx. 18°/s)	Média (máx. 18°/s)	Средне (до 18°/с)

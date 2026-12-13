@@ -79,8 +79,8 @@ internal sealed class PreAimDrill : Drill
 
     private void Begin(long now)
     {
-        if (AppSettings.Current.ResetViewAfterTrial) App.Look.Reset();
-        _startYaw = App.Look.Yaw;
+        // 不自動跳回：牆角放在起點方向（設定開啟時）或目前方向，使用者自己移到牆角
+        _startYaw = AppSettings.Current.ResetViewAfterTrial ? HomeYaw(App.Look.Yaw) : App.Look.Yaw;
         _cornerYaw = _startYaw + Spec.CornerYaw;
         _headPitch = Spec.HeadPitch;
         _token++;

@@ -117,6 +117,7 @@ internal sealed class TargetDrill : Drill
     public override void Start(long now)
     {
         _lastMotionUs = now;
+        RequireHome();
         Enter(Step.WaitStill, now);
     }
 
@@ -175,6 +176,7 @@ internal sealed class TargetDrill : Drill
         switch (_step)
         {
             case Step.WaitStill:
+                if (!HomeReady) break;
                 if (!TargetPlacement.StartPitchOk(App.Look.Pitch, Arena.MinTargetPitchDeg))
                 {
                     _notice = L.T("請把準心移回地平線附近");
@@ -204,6 +206,7 @@ internal sealed class TargetDrill : Drill
     private void Spawn(long now)
     {
         _spec = _queue[_queueIndex];
+        ClearHome();
         _startYaw = App.Look.Yaw;
         _startPitch = App.Look.Pitch;
         _relPitch = TargetPlacement.SafeRelativePitch(_startPitch, _spec.TargetPitch, Arena.MinTargetPitchDeg);
@@ -316,8 +319,8 @@ internal sealed class TargetDrill : Drill
             Finished = true;
             return;
         }
-        // 每題結束後視角回到正前方（0°），不必自己找回去；滑鼠可以拿起來放回墊子中間
-        if (AppSettings.Current.ResetViewAfterTrial) App.Look.Reset();
+        // 每題結束後請使用者自己把準心移回起點（不自動跳回，滑鼠位置與視角保持一致）
+        RequireHome();
         Enter(Step.WaitStill, now);
     }
 
@@ -356,7 +359,8 @@ internal sealed class TargetDrill : Drill
 
         if (_lastText != null && _step is Step.Feedback or Step.WaitStill or Step.Foreperiod)
             Gui.TextCentered(_lastText, cx, AppHost.H * 0.70f, Gui.Body, _lastHit ? Theme.Good : Theme.Warn);
-        if (_step == Step.WaitStill)
+        DrawHomeGuide(cam);
+        if (_step == Step.WaitStill && !ReturningHome)
             Gui.TextCentered(_notice ?? L.T("保持滑鼠靜止…"), cx, AppHost.H * 0.62f, Gui.Body, _notice != null ? Theme.Warn : Theme.Muted);
         if (CanRedo)
             Gui.TextCentered(L.T("誤點了？按 Backspace 作廢上一題並重測"), cx, AppHost.H * 0.75f, Gui.Small, Theme.Muted);

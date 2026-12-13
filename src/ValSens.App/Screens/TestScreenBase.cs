@@ -122,7 +122,6 @@ internal abstract class TestScreenBase : IScreen
             BlockId = db.InsertBlock(SessionId, sensId, Module, 0, null, false);
         });
         Log.Info($"開始 {Module} 測試 session {SessionId} seed {Seed} quality {quality}");
-        App.Look.Reset();
         Stage = Phase.Running;
         OnStart(now);
     }

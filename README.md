@@ -35,7 +35,7 @@ If you already have the .NET 10 SDK installed you can also run `dotnet run --pro
 3. **Test modules**: basic tests and VALORANT scenarios (see below).
 4. **Find the best sensitivity**: about 19 sets × 90 s (30–40 min, can be paused and resumed). Recommendations are shown when it finishes.
 5. **Results**: per-module history, always re-analysed from raw input.
-6. **Settings**: language, resolution, crosshair (style, length, thickness, gap, dot, colour, outline), targets and scene, reset view to 0° after each trial, tracking speed. Stored in `data\settings.json`.
+6. **Settings**: language, resolution, crosshair (style, length, thickness, gap, dot, colour, outline), targets and scene, move back to the start point after each trial (the view is never snapped back: a cyan ring, or an edge arrow when it is off screen, shows where the start point is, and the next trial waits until you are within 2°), tracking speed. Stored in `data\settings.json`.
 
 ## Test modules
 

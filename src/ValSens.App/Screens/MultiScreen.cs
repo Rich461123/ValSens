@@ -20,8 +20,8 @@ internal sealed class MultiScreen : TestScreenBase
     protected override int MeasuredDone => _drill?.MeasuredDone ?? 0;
     protected override int MeasuredTotal => Measured;
 
-    internal override (double Yaw, double Pitch)? AimPoint => Stage == Phase.Running ? _drill?.AimPoint : null;
-    internal override bool WantsClick => _drill?.WantsClick ?? false;
+    internal override (double Yaw, double Pitch)? AimPoint => Stage == Phase.Running ? _drill?.SmokeAim : null;
+    internal override bool WantsClick => _drill?.SmokeClick ?? false;
     internal override int Token => _drill?.Token ?? 0;
 
     protected override void OnStart(long now)

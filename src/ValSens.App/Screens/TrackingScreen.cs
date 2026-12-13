@@ -22,7 +22,7 @@ internal sealed class TrackingScreen : TestScreenBase
     protected override int MeasuredDone => _drill?.MeasuredDone ?? 0;
     protected override int MeasuredTotal => Measured;
 
-    internal override (double Yaw, double Pitch)? AimPoint => Stage == Phase.Running ? _drill?.AimPoint : null;
+    internal override (double Yaw, double Pitch)? AimPoint => Stage == Phase.Running ? _drill?.SmokeAim : null;
     internal override bool WantsClick => false;
     internal override int Token => _drill?.Token ?? 0;
 

@@ -34,8 +34,8 @@ internal sealed class LimitsScreen : TestScreenBase
     protected override int MeasuredDone => (_holdDrill?.MeasuredDone ?? 0) + (_turnDrill?.MeasuredDone ?? 0);
     protected override int MeasuredTotal => HoldMeasured + TurnMeasured;
 
-    internal override (double Yaw, double Pitch)? AimPoint => Stage == Phase.Running ? Current?.AimPoint : null;
-    internal override bool WantsClick => Current?.WantsClick ?? false;
+    internal override (double Yaw, double Pitch)? AimPoint => Stage == Phase.Running ? Current?.SmokeAim : null;
+    internal override bool WantsClick => Current?.SmokeClick ?? false;
     internal override int Token => (_turnDrill != null ? 10_000 : 0) + (Current?.Token ?? 0);
 
     private DrillContext Context()
@@ -56,7 +56,6 @@ internal sealed class LimitsScreen : TestScreenBase
         {
             _holdDrill!.Update(now);
             if (!_holdDrill.Finished) return;
-            if (AppSettings.Current.ResetViewAfterTrial) App.Look.Reset();
             _turnDrill = new TargetDrill(Context(), TargetModule.Turn, _turn, maxRetries: 4) { SeqBase = 100 };
             _turnDrill.Start(now);
             return;

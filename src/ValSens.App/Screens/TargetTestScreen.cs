@@ -25,8 +25,8 @@ internal sealed class TargetTestScreen : TestScreenBase
     protected override int MeasuredTotal => Measured;
     protected override string DoneText => (_drill?.Summary ?? "") + L.T("所有原始輸入已保存。");
 
-    internal override (double Yaw, double Pitch)? AimPoint => Stage == Phase.Running ? _drill?.AimPoint : null;
-    internal override bool WantsClick => true;
+    internal override (double Yaw, double Pitch)? AimPoint => Stage == Phase.Running ? _drill?.SmokeAim : null;
+    internal override bool WantsClick => _drill?.SmokeClick ?? false;
     internal override int Token => _drill?.Token ?? 0;
 
     protected override void OnStart(long now)
